@@ -1,6 +1,7 @@
 ---
 zh: 图片预览（灯箱）
 en: Lightbox
+aka: 双指缩放 图片放大
 order: 120
 ---
 

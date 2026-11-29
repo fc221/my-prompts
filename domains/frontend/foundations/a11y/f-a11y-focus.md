@@ -1,6 +1,7 @@
 ---
 zh: 焦点样式
 en: Focus ring
+aka: 焦点可见 焦点环 键盘焦点 focus ring
 order: 20
 ---
 

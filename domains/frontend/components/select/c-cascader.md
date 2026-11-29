@@ -24,6 +24,7 @@ order: 60
 - 跨级搜索要显式打开（filterable / filterable / showSearch）：输入“西湖”直接列出“浙江 / 杭州 / 西湖区”，匹配字高亮；Ant Design Vue 的 showSearch 和 loadData 不能同时用
 - 绑定值和后端对齐：Element Plus 和 Ant Design Vue 默认给整条路径数组，Naive UI 给末级值；只要末级编码时 Element Plus 设 props.emitPath=false，Ant Design Vue 取数组最后一项
 - 数据量大时按需加载（lazy + lazyLoad / remote + on-load / loadData），每级只取下一级
+- 下一级默认点击展开；改成悬停展开（Element Plus props.expandTrigger 设 'hover'、Naive UI expand-trigger="hover"、Ant Design Vue expandTrigger="hover"）时，指针斜着移向下一列会误切到路过的项：Element Plus 用 props.hoverThreshold 调悬停多久才展开，另两家没有这个延迟；还会误切就加方向判断，见「防止子菜单误切换」。Naive UI 开了 remote 时悬停展开不生效
 - 窄屏改为底部面板逐级推进，顶部显示已选路径：Element Plus 有独立的 el-cascader-panel 可以放进「底部面板」；另两家没有独立面板，要么直接用弹出面板，要么自己做
 
 ## 提示词

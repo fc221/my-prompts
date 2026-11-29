@@ -1,6 +1,7 @@
 ---
 zh: 列表
 en: List
+aka: 单列列表 列表项 list
 order: 30
 ---
 
@@ -20,7 +21,7 @@ order: 30
 
 - 用组件库的列表：Naive UI n-list + n-list-item（hoverable、clickable、show-divider，子项 prefix / suffix 插槽，内容用 n-thing 的 title、description、avatar / header-extra / action 插槽）、Ant Design Vue a-list + a-list-item + a-list-item-meta（dataSource、renderItem 插槽、itemLayout、split、loading、pagination、loadMore 插槽，子项 actions / extra 插槽，meta 的 title、description、avatar）；Element Plus 没有现成的列表，用 ul / li 自己排，空态用 el-empty、加载用 el-skeleton
 - 结构固定：前置（头像 32–40px 或图标 20px）→ 主文字 14–16px + 次要文字 12–14px 次要色 → 尾部（时间、状态、操作）；行内边距和分割线跟组件（show-divider / split），不另画
-- 主文字单行省略，次要文字最多两行；尾部不换行，时间用等宽数字
+- 主文字单行省略，次要文字最多两行；尾部不换行，时间用等宽数字；文件名、编号这类差异在结尾的主文字改用中间省略，保住结尾，见「长文本截断」
 - 整行可点时用一个链接或按钮包住主区域（Naive UI 开 clickable + hoverable），行内另有操作放 action / actions 插槽，不嵌套可点元素
 - 未读用左侧小圆点 + 加粗，并给读屏写“未读”，不只靠颜色
 - 长列表用分页或“加载更多”（Ant Design Vue 的 pagination 属性或 loadMore 插槽，Naive UI 在 footer 插槽放按钮）：加载中、到底“没有更多了”、失败重试三态；空列表说明原因并给入口（el-empty / n-empty / a-empty）

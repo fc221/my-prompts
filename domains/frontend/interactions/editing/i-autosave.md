@@ -1,6 +1,7 @@
 ---
 zh: 自动保存与保存状态
 en: Autosave status
+aka: 自动存草稿 草稿
 order: 20
 ---
 

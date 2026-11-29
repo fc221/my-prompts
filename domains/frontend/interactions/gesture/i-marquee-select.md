@@ -1,6 +1,7 @@
 ---
 zh: 空白处拉框多选
 en: Rubber-band selection
+aka: 框选 拉框选择
 order: 130
 tab: 拉框
 ---

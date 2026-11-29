@@ -22,7 +22,7 @@ order: 230
 1. 删掉每个区块都一样的淡入上移、每张卡片的悬停上浮、循环的脉冲和闪烁；全页只保留一处主动效（{首屏入场或某个关键场景}）。
 2. 弹层从触发它的元素位置长出（transform-origin 设在触发点），关闭时沿原路收回，不在屏幕中央凭空出现。
 3. 按钮变加载再变结果、加号变面板这类变化，用同一个元素连续改变宽高和圆角，不换成另一个元素。
-4. 全站只用 3–4 条缓动曲线：进入先快后慢、退出先慢后快、轻微回弹只给小元素的确认反馈；时长 150–300ms，退出比进入快约 30%。
+4. 全站只用 3–4 条缓动曲线：进入先快后慢、退出先慢后快、轻微回弹只给小元素的确认反馈；时长只取 100 / 160 / 240 / 320ms（颜色与透明度、下拉与提示、弹窗、抽屉各一档），退出比进入快约 30%。
 5. 只在有因果关系的地方错开 50–100ms（先让位再退场、计数逐层更新），其余同时动。
 6. 高频操作（列表切换、快捷键、表格选择）不加进出动画，只做颜色变化。
 7. 只动 transform 和 opacity；开启减少动态效果时直接切换。
@@ -54,10 +54,10 @@ order: 230
 @keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 0 4px rgba(59,91,219,.25)}}
 .bad .pp{left:14px;right:14px;top:44px;opacity:0;transform:scale(.5);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .bad .pop .pp{opacity:1;transform:none}
-/* 改后：内容直接就位，只留顶栏待办数一处入场；菜单从加号的位置长出来（transform-origin 在触发点），200ms 缓出 */
-.good .tb b{opacity:0;transition:opacity .3s}
+/* 改后：内容直接就位，只留顶栏待办数一处入场；菜单从加号的位置长出来（transform-origin 在触发点），160ms 缓出 */
+.good .tb b{opacity:0;transition:opacity .24s}
 .good .on .tb b{opacity:1}
-.good .pp{right:8px;bottom:30px;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.good .pp{right:8px;bottom:30px;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:transform .16s cubic-bezier(0,0,.2,1),opacity .16s}
 .good .pop .pp{opacity:1;transform:none}
 .rst *{transition:none!important}
 @media (prefers-reduced-motion:reduce){.bad .cd,.bad .pp,.good .tb b,.good .pp{transition:none}.bad .fab{animation:none}}

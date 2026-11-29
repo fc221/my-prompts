@@ -1,7 +1,7 @@
 ---
 zh: 官网首屏
 en: Website hero
-aka: 首屏 hero 官网头图 首屏布局
+aka: 首屏 hero 官网头图 首屏布局 首屏大图区 首屏主视觉
 order: 5
 tab: 选型
 ---

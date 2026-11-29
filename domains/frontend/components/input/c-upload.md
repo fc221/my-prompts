@@ -27,6 +27,7 @@ order: 70
 - 上传前写清类型、大小和数量（“PDF、JPG，单个不超过 20 MB，最多 5 个”）：放在 tip 插槽或拖拽区文案里，并用 accept 限定类型、limit / max / maxCount 限定数量
 - 大小和类型校验在 before-upload / on-before-upload / beforeUpload 里返回 false 并就地说明原因；Ant Design Vue 返回 false 文件仍会留在列表里，不想显示就返回 Upload.LIST_IGNORE
 - 失败的行写原因（“超过 20 MB”“网络中断”）并给“重试”：Naive UI 自带 show-retry-button 和 on-retry；另两家没有，在 file 插槽 / itemRender 里加重试按钮，只重传那一个文件；一个失败不清空其他文件
+- 文件名过长时用中间省略，保住结尾的序号和扩展名，聚焦或悬停能看全名，见「长文本截断」
 - 拖入时的高亮、进度按真实字节推进、完成后的成功态由组件负责；图片要缩略图开列表类型（Element Plus 和 Ant Design Vue list-type="picture"，Naive UI list-type="image"）
 - 还有文件没传完时，提交按钮写明“还有 2 个文件在上传”，看 file-list 里的 status；文件误投到页面其他位置时阻止浏览器直接打开它（window 的 dragover / drop 上 preventDefault）
 - 窄屏拖拽区改成“选择文件”按钮，拖拽只是增强

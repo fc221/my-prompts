@@ -2,6 +2,7 @@
 zh: 拆开信封
 en: Opening envelope
 order: 20
+tab: 拆信封
 ---
 
 ## 是什么

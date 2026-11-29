@@ -1,6 +1,7 @@
 ---
 zh: 导航悬停滑块
 en: Sliding nav highlight
+aka: 滑动高亮 高亮滑块 选中滑块 菜单高亮动画
 order: 30
 tab: 滑块
 ---
@@ -17,9 +18,18 @@ tab: 滑块
 
 底色是装饰，当前页仍要有文字层面的标识（aria-current）。
 
+## 要点
+
+- 底色是导航项后面一块绝对定位的圆角块：位置用 transform 移，宽度跟着目标项变，240ms 标准缓出；导航项自己的位置和尺寸不动。
+- 目标位置读导航项实际的 offsetLeft 和 offsetWidth，不假设各项等宽；首次渲染和容器尺寸变化时直接对齐，不播动画。
+- 悬停和键盘聚焦都带动底色；指针移出导航、焦点离开后，底色回到当前页那一项。
+- 底色被带走时，当前页靠 600 字重和 aria-current="page" 仍然认得出。
+- 竖向分组的侧栏菜单里，高亮只在同一组内滑动，换组时淡出淡入，见「分组菜单的高亮滑块」。
+- 减少动态效果时底色直接到位。
+
 ## 提示词
 
-给{顶部导航}加「导航悬停滑块」：导航项后面放一块绝对定位的圆角底色，鼠标悬停或键盘聚焦某一项时，底色用 250ms 缓动移动到该项并改变宽度；移出导航后回到当前页对应的项；减少动态效果时直接跳到位。
+给{顶部导航}加「导航悬停滑块」：导航项后面放一块绝对定位的圆角底色，鼠标悬停或键盘聚焦某一项时，底色用 240ms 缓动移动到该项并改变宽度；移出导航后回到当前页对应的项；减少动态效果时直接跳到位。
 
 ## 示例
 
@@ -28,7 +38,7 @@ tab: 滑块
 nav{position:relative;display:flex;gap:4px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 a{position:relative;z-index:1;padding:8px 14px;border-radius:999px;font:500 14px system-ui;color:#3f4147;text-decoration:none}
 a[aria-current]{color:#18181b;font-weight:600}
-.pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#ececf0;transition:transform .25s cubic-bezier(.2,0,0,1),width .25s cubic-bezier(.2,0,0,1)}
+.pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:#ececf0;transition:transform .24s cubic-bezier(.2,0,0,1),width .24s cubic-bezier(.2,0,0,1)}
 @media (prefers-reduced-motion:reduce){.pill{transition:none}
 }
 </style>

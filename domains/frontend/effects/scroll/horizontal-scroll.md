@@ -1,6 +1,7 @@
 ---
 zh: 横向滚动区
 en: Pinned horizontal scroll
+aka: 横向滚动 钉住横移
 order: 80
 ---
 

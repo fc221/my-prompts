@@ -21,7 +21,7 @@ order: 10
 
 - 用组件库的表格：Element Plus el-table + el-table-column（data、row-key、height、v-loading，列 prop、label、width、min-width、fixed、sortable、align）、Naive UI n-data-table（columns、data、loading、row-key、max-height、scroll-x、remote、pagination，列 key、title、width、fixed、sorter、ellipsis、align）、Ant Design Vue a-table（columns、dataSource、loading、rowKey、scroll、sticky、rowSelection，列 dataIndex、title、width、fixed、sorter、ellipsis、align）；不手写 table 标签
 - 密度用表格的 size 档（Element Plus size="small" 是紧凑，Naive UI size="small"，Ant Design Vue size="middle" 或 "small"），不自己改行高；表头次要色、不加重底色
-- 文本左对齐，数值和金额用列的 align="right" 右对齐（表头跟着右对齐）并用等宽数字；编号、日期、金额、状态、操作列给定宽 width 且不换行；只留一列描述性文字用 min-width 伸缩，溢出省略并能看全文（Element Plus show-overflow-tooltip、Naive UI ellipsis 配 tooltip、Ant Design Vue ellipsis）；次要信息放主信息下一行，小一号次要色
+- 文本左对齐，数值和金额用列的 align="right" 右对齐（表头跟着右对齐）并用等宽数字；编号、日期、金额、状态、操作列给定宽 width 且不换行；只留一列描述性文字用 min-width 伸缩，溢出省略并能看全文（Element Plus show-overflow-tooltip、Naive UI ellipsis 配 tooltip、Ant Design Vue ellipsis）；文件名、编号这类差异在结尾的列用中间省略，保住结尾，见「长文本截断」；次要信息放主信息下一行，小一号次要色
 - 排序走服务端时把排序交回去：Element Plus sortable="custom" + @sort-change，Naive UI remote + on-update:sorter，Ant Design Vue @change 的 sorter 参数；只在当前排序列常显方向箭头是组件默认，不要另画
 - 勾选用自带的选择列（Element Plus type="selection"，Naive UI type: 'selection'，Ant Design Vue rowSelection），勾选后表格上方出现批量操作栏“已选 3 条”，区分“全选本页”和“全选筛选结果”；跨页保留勾选（Element Plus reserve-selection + row-key、Naive UI checked-row-keys、Ant Design Vue preserveSelectedRowKeys）
 - 行操作最多露出 2 个文字按钮，其余收进“更多”；行内删除用中性色；宽表的操作列固定在右侧（fixed="right" / fixed: 'right'，Naive UI 固定列要给数字 width 并设 scroll-x）

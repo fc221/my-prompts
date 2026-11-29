@@ -1,6 +1,7 @@
 ---
 zh: 吸附分页滑动
 en: Snap paging
+aka: 滚动吸附 横滑卡片栏 scroll-snap
 order: 80
 ---
 

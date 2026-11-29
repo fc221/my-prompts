@@ -1,6 +1,7 @@
 ---
 zh: 表单校验与错误提示
 en: Form validation
+aka: 实时校验 错误定位 表单报错
 order: 60
 ---
 

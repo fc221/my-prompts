@@ -1,6 +1,7 @@
 ---
 zh: Bento 网格
 en: Bento grid
+aka: 便当网格 便当盒
 order: 20
 ---
 

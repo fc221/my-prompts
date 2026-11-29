@@ -1,6 +1,7 @@
 ---
 zh: 页脚分组
 en: Grouped footer
+aka: 页脚 版权 备案 footer
 order: 110
 ---
 

@@ -1,7 +1,7 @@
 ---
 zh: 优化暗色模式
 en: Ugly dark mode
-aka: 暗色模式难看
+aka: 暗色模式难看 深色模式难看 夜间模式发灰
 order: 240
 ---
 
@@ -14,13 +14,14 @@ order: 240
 - 把当前亮色的颜色变量一起贴进去。
 - 暗色单独定义，不许用滤镜反相。
 - 改完逐项核对文字对比度。
+- 字重不跟着主题整体改，见「字重与层级」。
 
 ## 提示词
 
 暗色模式很难看，请单独设计一套暗色，不要用滤镜或简单反相：
-1. 背景不用纯黑，用很深的灰（如 #111216）；卡片、弹层逐级变亮（相邻层只差一点明度），靠表面明度区分层级，而不是到处加边框。
-2. 边框用低对比的细线；暗色下阴影基本看不见，浮层改用更亮的表面加细边框。
-3. 文字不用纯白：主文字约 #eceef2，次要文字约 #9aa0ab，都核对对比度 ≥ 4.5:1。
+1. 背景不用纯黑，用很深的灰（如 #111317）；卡片、浮层逐级变亮（相邻层只差一点明度），卡片靠表面明度和页面分开。
+2. 分隔线用低对比的细线；暗色下阴影基本看不见，下拉、弹窗这类浮层在更亮的表面上再加一道 1px 细边。
+3. 文字不用纯白：主文字约 #e8eaee，次要文字约 #9aa0ab，都核对对比度 ≥ 4.5:1。字重不跟着主题整体改：标题、正文、说明分别和亮色版并排对照，只调显粗的那一类，并说明调了哪一类、从几到几。
 4. 强调色：主按钮仍用饱和的品牌色；链接和小字用提亮后的品牌色以保证可读。
 5. 状态色、图表色按暗色背景重新调亮度，不直接沿用亮色值。
 6. 图片和插图避免大片纯白，必要时降低亮度。
@@ -51,10 +52,10 @@ order: 240
 .bad .mt{color:#666}
 .bad .im{background:#f4f4f4}
 .bad .pp{background:#242424;border:1px solid #5a5a5a;box-shadow:0 8px 20px rgba(0,0,0,.6)}
-/* 改后的暗色：深灰底，卡片、浮层逐级变亮，细边框，文字 #eceef2 / #9aa0ab，链接用提亮的品牌色，状态色和图片按暗色重调 */
-.good{background:#111216;color:#eceef2}
+/* 改后的暗色：深灰底 #111317，卡片只靠更亮的表面，浮层再加一道细边，文字 #e8eaee / #9aa0ab，链接用提亮的品牌色，状态色和图片按暗色重调 */
+.good{background:#111317;color:#e8eaee}
 .good .lk{color:#8ab4ff}
-.good .cd{background:#1a1c22;border:1px solid rgba(255,255,255,.08)}
+.good .cd{background:#1a1d23;border:1px solid transparent}
 .good .st{color:#e6b85c}
 .good .st::before{content:'';display:inline-block;width:5px;height:5px;margin-right:4px;border-radius:50%;background:#e6b85c;vertical-align:1px}
 .good .mt{color:#9aa0ab}

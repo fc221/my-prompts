@@ -1,6 +1,7 @@
 ---
 zh: 拖动对比前后
 en: Before-after slider
+aka: 前后对比 对比滑块 图片对比
 order: 10
 ---
 

@@ -1,6 +1,7 @@
 ---
 zh: 图表与表格联动
 en: Chart-table linking
+aka: 图表联动 联动高亮
 order: 30
 ---
 

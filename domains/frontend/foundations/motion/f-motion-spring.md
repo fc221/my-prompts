@@ -1,7 +1,7 @@
 ---
 zh: 弹簧动画
 en: Spring animation
-aka: 弹性动画 spring 物理动画 跟手回弹 刚度 阻尼 linear()
+aka: 弹性动画 spring 物理动画 跟手回弹 刚度 阻尼 linear() 阻尼比 松手速度
 order: 40
 ---
 

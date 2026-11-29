@@ -1,7 +1,7 @@
 ---
 zh: 会拉伸的选中块
 en: Stretchy indicator
-order: 30
+order: 31
 of: nav-pill
 tab: 拉伸
 ---

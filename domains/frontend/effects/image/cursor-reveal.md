@@ -1,6 +1,7 @@
 ---
 zh: 指针擦出另一张图
 en: Scratch reveal
+aka: 涂抹显影 刮刮乐 擦除显影
 order: 20
 ---
 

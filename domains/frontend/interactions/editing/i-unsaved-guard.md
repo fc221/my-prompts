@@ -1,6 +1,7 @@
 ---
 zh: 离开前未保存提示
 en: Unsaved changes guard
+aka: 离开提醒 未保存提醒
 order: 40
 ---
 

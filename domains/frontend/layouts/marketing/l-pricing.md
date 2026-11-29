@@ -1,6 +1,7 @@
 ---
 zh: 价格对比
 en: Pricing table
+aka: 定价区 定价页 套餐价格 pricing
 order: 70
 ---
 

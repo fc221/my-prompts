@@ -1,6 +1,7 @@
 ---
 zh: 3D 倾斜卡片
 en: 3D tilt card
+aka: 3D 倾斜 悬停倾斜 透视卡片
 order: 10
 tab: 倾斜
 ---

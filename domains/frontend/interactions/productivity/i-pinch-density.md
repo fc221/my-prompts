@@ -1,6 +1,7 @@
 ---
 zh: 捏合换密度
 en: Pinch to change density
+aka: 双指缩放 捏合
 order: 140
 of: i-view-keep
 tab: 捏合换密度

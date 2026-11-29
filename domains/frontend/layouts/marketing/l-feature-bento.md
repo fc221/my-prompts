@@ -1,6 +1,7 @@
 ---
 zh: 功能区 Bento 网格
 en: Bento grid
+aka: 便当网格 便当盒
 order: 50
 of: l-features
 ---

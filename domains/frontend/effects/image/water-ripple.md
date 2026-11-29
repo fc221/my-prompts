@@ -1,6 +1,7 @@
 ---
 zh: 图片上的水纹
 en: Water ripple
+aka: 液态扭曲 画面扭曲
 order: 90
 ---
 

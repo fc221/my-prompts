@@ -1,6 +1,7 @@
 ---
 zh: 从屏幕边拖回上一页
 en: Edge swipe back
+aka: 边缘返回 侧滑返回 手势返回
 order: 10
 of: i-gesture-transition
 tab: 边缘返回

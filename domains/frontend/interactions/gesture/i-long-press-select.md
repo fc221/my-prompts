@@ -1,6 +1,7 @@
 ---
 zh: 长按多选
 en: Long-press multi-select
+aka: 多选操作栏 批量选择模式
 order: 90
 ---
 

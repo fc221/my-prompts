@@ -1,6 +1,7 @@
 ---
 zh: 共享元素过渡
 en: Shared element transition
+aka: 共享元素转场 无缝转场
 order: 30
 tab: 共享元素
 ---

@@ -23,7 +23,7 @@ order: 30
 - 徽标上下 2、左右 6；标签上下 2–4、左右 8；Tooltip 6 / 8；Toast 12 / 16
 - 卡片、面板 20–24px，紧凑或窄屏 16；卡片头和卡片体左右内边距相同
 - 弹窗头部 20 / 24，正文左右 24，底部 16 / 24 / 20
-- 文字垂直居中用 inline-flex + align-items: center，高度用 min-height 加上下内边距撑出来，不写死 height，也不靠 padding-top 微调
+- 文字垂直居中用 inline-flex + align-items: center，高度用 min-height 加上下内边距撑出来，不写死 height，也不靠 padding-top 微调；要再精确，在包文字的块级元素上加 text-box 裁切作渐进增强，写法见「视觉对齐」
 - 内边距不叠加：贴边的图片、表格用负边距或满宽区域，内层容器的内边距小于外层
 
 ## 提示词

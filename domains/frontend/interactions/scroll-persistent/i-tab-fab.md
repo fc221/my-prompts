@@ -1,6 +1,7 @@
 ---
 zh: 标签栏正中的主按钮
 en: Center action tab
+aka: 中间加号 悬浮主按钮 发布按钮
 order: 80
 ---
 

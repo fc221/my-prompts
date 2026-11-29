@@ -1,6 +1,7 @@
 ---
 zh: 操作后撤销
 en: Undo after action
+aka: 删除可撤销 撤销删除
 order: 50
 ---
 

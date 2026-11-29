@@ -1,6 +1,7 @@
 ---
 zh: 图标窄栏导航
 en: Icon rail
+aka: 图标栏 迷你侧栏 侧栏收起态 rail
 order: 15
 ---
 
@@ -25,10 +26,11 @@ order: 15
 - 在组件库菜单的收起态基础上做：Element Plus el-menu collapse（子菜单悬停弹出）、Naive UI n-menu collapsed（collapsed-width、collapsed-icon-size）、Ant Design Vue a-menu mode="inline" inlineCollapsed（放在 a-layout-sider collapsedWidth 里）；分组收成一个图标、悬停弹出该组子菜单是它们自带的，不重写
 - 宽 56–64px，图标 20px；当前项（或当前页所在的组）用实心强调底 + 白色图标，由路由驱动（default-active / value / selectedKeys）
 - 单个入口悬停或聚焦时在旁边显示名称；收起后组件给的提示和每项的无障碍名称核对一遍，缺的用 Tooltip 补
-- 子菜单移出后延迟约 200ms 再关（Element Plus hide-timeout、Ant Design Vue subMenuCloseDelay、Naive UI 在 dropdown-props 里设 duration），指针从图标移到子菜单的途中不关；点击可开关，点外面关闭
+- 子菜单移出后延迟约 200ms 再关（Element Plus hide-timeout、Ant Design Vue subMenuCloseDelay（单位是秒）、Naive UI 在 dropdown-props 里设 duration），指针从图标移到子菜单的途中不关；点击可开关，点外面关闭
+- 指针斜着移向子菜单会路过别的图标：先用上面的展开、关闭延迟顶住；延迟不够或菜单是自己画的，再加方向判断，见「防止子菜单误切换」
 - 子菜单浮层挂到顶层（Element Plus 一级 el-sub-menu 的 teleported 默认开），不被侧栏的 overflow 裁切，别为了样式改回内嵌；减少动态效果时只淡入
 - 编辑器、属性面板类工具可以把窄栏放在右侧，子菜单朝左弹出；同一产品只用一侧
-- 和展开的「侧栏导航」互相切换时宽度一次到位，收起状态记住，见「侧栏导航」
+- 和展开的「侧栏导航」互相切换时宽度一次到位，组件默认的宽度过渡要关掉，收起状态记住，见「侧栏导航」
 
 ## 提示词
 

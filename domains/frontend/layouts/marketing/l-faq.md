@@ -1,6 +1,7 @@
 ---
 zh: 常见问题
 en: FAQ
+aka: FAQ 问答
 order: 90
 ---
 

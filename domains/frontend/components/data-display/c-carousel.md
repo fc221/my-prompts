@@ -1,6 +1,7 @@
 ---
 zh: 轮播
 en: Carousel
+aka: 轮播图 走马灯 swiper carousel
 order: 140
 ---
 

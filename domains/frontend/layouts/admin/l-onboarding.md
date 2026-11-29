@@ -1,6 +1,7 @@
 ---
 zh: 新手引导清单
 en: Onboarding checklist
+aka: 启用清单 上手清单 开始使用
 order: 100
 ---
 

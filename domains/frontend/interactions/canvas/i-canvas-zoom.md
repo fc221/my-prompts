@@ -1,6 +1,7 @@
 ---
 zh: 围绕指针缩放的画布
 en: Cursor-anchored zoom
+aka: 画布平移 画布拖动 缩放画布
 order: 10
 tab: 画布
 ---

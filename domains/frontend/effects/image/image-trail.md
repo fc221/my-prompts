@@ -1,6 +1,7 @@
 ---
 zh: 指针后面跟一串图
 en: Image trail
+aka: 图片拖尾 鼠标拖尾
 order: 80
 ---
 

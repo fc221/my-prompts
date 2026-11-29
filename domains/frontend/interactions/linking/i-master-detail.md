@@ -1,6 +1,7 @@
 ---
 zh: 主从联动
 en: Master-detail
+aka: 列表联动详情
 order: 20
 ---
 

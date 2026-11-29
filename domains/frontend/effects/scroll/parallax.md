@@ -1,6 +1,7 @@
 ---
 zh: 视差滚动
 en: Parallax layers
+aka: 视差 景深滚动 parallax
 order: 40
 ---
 
