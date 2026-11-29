@@ -1,7 +1,7 @@
 ---
-zh: 五种对齐怎么用
+zh: 五种对齐的用法
 en: Choosing alignment
-aka: 左对齐 居中 基线对齐 两端对齐 右对齐 金额对齐 tabular-nums
+aka: 五种对齐怎么用 左对齐 居中 基线对齐 两端对齐 右对齐 金额对齐 tabular-nums
 order: 50
 ---
 

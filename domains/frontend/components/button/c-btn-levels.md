@@ -1,6 +1,6 @@
 ---
-zh: 按钮层级
-en: Button hierarchy
+zh: 按钮层级与状态
+en: Button hierarchy and states
 aka: 按钮状态 按钮六态 主按钮 次按钮 危险按钮
 order: 10
 ---

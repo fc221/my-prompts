@@ -1,7 +1,7 @@
 ---
-zh: 触控目标
-en: Touch targets
-aka: 点击热区 点击区域 热区 触摸目标 tap target
+zh: 点击热区
+en: Hit targets
+aka: 触控目标 点击区域 热区 触摸目标 tap target
 order: 30
 tab: 尺寸
 ---

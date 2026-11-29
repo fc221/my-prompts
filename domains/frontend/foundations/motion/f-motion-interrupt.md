@@ -1,6 +1,7 @@
 ---
-zh: 可打断、轻退场
-en: Interruptible, light exits
+zh: 可打断的开关动画
+en: Interruptible open and close
+aka: 可打断、轻退场
 order: 30
 ---
 
@@ -32,7 +33,7 @@ order: 30
 
 ## 提示词
 
-把{产品}里会反复开关的{下拉、菜单、抽屉等组件}改成「可打断、轻退场」：开关状态只切 aria-expanded 或 data-open，动画全部用 CSS transition（JS 驱动的用 Web Animations，被打断时从当前进度反向，不从头重播），不用 @keyframes 做开关；打开 180ms，opacity 0→1、translateY(-4px) scale(.97) 回到原样，缓出曲线；关闭 120ms、先慢后快，只退 8–12px 并淡出，只动 transform 和 opacity、不加 blur，不整块飞出屏幕；visibility 打开时立即可见，关闭时延迟到过渡结束再隐藏；连点时以最后一次为准，aria-expanded 立即更新；Esc 关闭并把焦点还给触发按钮；减少动态效果时只保留 150ms 淡入淡出。
+把{产品}里会反复开关的{下拉、菜单、抽屉等组件}改成「可打断的开关动画」：开关状态只切 aria-expanded 或 data-open，动画全部用 CSS transition（JS 驱动的用 Web Animations，被打断时从当前进度反向，不从头重播），不用 @keyframes 做开关；打开 180ms，opacity 0→1、translateY(-4px) scale(.97) 回到原样，缓出曲线；关闭 120ms、先慢后快，只退 8–12px 并淡出，只动 transform 和 opacity、不加 blur，不整块飞出屏幕；visibility 打开时立即可见，关闭时延迟到过渡结束再隐藏；连点时以最后一次为准，aria-expanded 立即更新；Esc 关闭并把焦点还给触发按钮；减少动态效果时只保留 150ms 淡入淡出。
 
 ## 示例
 

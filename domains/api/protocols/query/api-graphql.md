@@ -15,7 +15,7 @@ App、小程序、后台多端共用一份数据；页面要一次拿到订单�
 
 ## 不适合
 
-对外开放平台和简单 CRUD 用 REST，见「REST、GraphQL、gRPC 怎么选」；文件上传走单独的 REST 上传接口，再把文件 id 传进 mutation；服务之间的调用用「gRPC 与 Protobuf」。
+对外开放平台和简单 CRUD 用 REST，见「REST、GraphQL、gRPC 选型」；文件上传走单独的 REST 上传接口，再把文件 id 传进 mutation；服务之间的调用用「gRPC 与 Protobuf」。
 
 ## 注意
 

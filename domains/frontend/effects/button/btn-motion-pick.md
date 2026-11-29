@@ -1,6 +1,7 @@
 ---
-zh: 按钮动效怎么选
+zh: 按钮动效选型
 en: Choosing button motion
+aka: 按钮动效怎么选
 order: 10
 ---
 

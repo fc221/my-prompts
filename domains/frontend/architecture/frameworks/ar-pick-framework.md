@@ -1,7 +1,7 @@
 ---
-zh: 前端框架怎么选
+zh: 前端框架选型
 en: Choosing a frontend framework
-aka: 技术选型 框架选型 React 还是 Vue 元框架 技术栈
+aka: 前端框架怎么选 技术选型 框架选型 React 还是 Vue 元框架 技术栈
 order: 10
 ---
 
