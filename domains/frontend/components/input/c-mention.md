@@ -23,7 +23,7 @@ order: 25
 ## 要点
 
 - 用组件库的提及输入：Element Plus el-mention（options、prefix、split、filter-option、whole、loading、@search、@select、label 插槽），Naive UI n-mention（options、prefix、separator、filter、loading、render-label、type="textarea" + autosize、@search、@select、empty 插槽），Ant Design Vue a-mentions（options、prefix、split、filterOption、loading、notFoundContent、@search、@select、option 插槽）；候选贴着光标、上下键选择、Enter 插入、输入法组字不触发由组件负责
-- 触发符：prefix 传数组同时支持 @ 和 #（['@', '#']），在 @search 里按 prefix 给两份不同的候选；邮箱里的 @ 不触发，组件按前一个字符判断
+- 触发符：prefix 传数组同时支持 @ 和 #（['@', '#']），在 @search 里按 prefix 给两份不同的候选；邮箱里的 @ 要不触发，得自己读光标前一个字符来判断，三家组件都不管
 - 组件插进文字的是纯文本“@名字 ”，不是不可编辑的块：在 @select 里记下选中的 option（id、名字、前缀），提交前把文本里的“@名字”按这份记录换成 <@u_102>、<#d_7>，没记录的保持原文；重名在 label 里带部门区分
 - 整块删除只有 Element Plus 有（whole），另两家按字符退格；不要为了整块删除自己写 contenteditable
 - 候选最多 6 条：头像或图标 + 名称 + 次要信息（部门、所在目录），用 label / render-label / option 插槽渲染；没有匹配时显示“没有找到”并保留已输入的文字（Naive UI empty 插槽，Ant Design Vue notFoundContent；Element Plus 没有对应插槽，让下拉收起）

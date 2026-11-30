@@ -54,6 +54,6 @@ export default function demo(root) {
     { t: '权限密码 owner', items: ['管打印、复制、修改', '只是请阅读器配合', 'qpdf 一条命令就能去掉'], dash: true },
     { t: 'qpdf', items: ['--encrypt 打开 权限 256', '密码走 @参数文件，不进 ps'] },
     { t: 'pypdf', items: ['algorithm="AES-256"', '不写就是不安全的 RC4'] },
-  ], { cols: 2, note: '只设权限密码 = 谁都能打开 · 密码和文件分渠道发' }), { title: '加密与权限 · AES-256' });
+  ], { cols: 2, note: '只设权限密码 = 谁都能打开 · 密码和文件分渠道发' }), { title: 'AES-256' });
 }
 </script>

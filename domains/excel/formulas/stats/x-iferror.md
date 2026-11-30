@@ -67,6 +67,6 @@ export default function demo(root) {
     fx: ok ? ['D3', '=IF(B3=0,"",C3/B3)'] : ['D3', '=C3/B3'],
     marks: ok ? { E3: 'warn' } : { D3: 'bad', E3: 'bad' },
   });
-  draw(root, tag('✗ 新店没有目标、没有店长', false) + sheet(spec(false)) + '<div class="m-gap"></div>' + tag('✓ 分母用 IF 判断，查不到用 IFNA 给默认值', true) + sheet(spec(true)), { title: '错误值处理 · 店长列 =IFNA(VLOOKUP(A3,门店表!A:C,3,FALSE),"待任命")', min: 0.45 });
+  draw(root, tag('✗ 新店没有目标、没有店长', false) + sheet(spec(false)) + '<div class="m-gap"></div>' + tag('✓ 分母用 IF 判断，查不到用 IFNA 给默认值', true) + sheet(spec(true)), { title: '店长列 =IFNA(VLOOKUP(A3,门店表!A:C,3,FALSE),"待任命")', min: 0.45 });
 }
 </script>

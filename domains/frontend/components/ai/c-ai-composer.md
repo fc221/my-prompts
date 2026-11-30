@@ -1,6 +1,7 @@
 ---
 zh: 对话输入框
 en: Chat composer
+aka: 聊天输入框 发送框
 order: 10
 ---
 

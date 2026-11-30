@@ -34,13 +34,9 @@ const color = computed(() => sectionOf(props.entry).color ?? 'var(--accent)');
     </div>
     <div class="body">
       <CaseTabs v-if="cases.length" :items="cases" :active="cur.id" @pick="chosen = $event" />
-      <div class="head">
-        <h2>
-          <button type="button" class="title" @click="openDetail(cur.id)">{{ entry.zh }}</button>
-        </h2>
-        <span class="tag">{{ entry.cat }}</span>
-      </div>
-      <p v-if="entry.en" class="en">{{ entry.en }}</p>
+      <h2>
+        <button type="button" class="title" @click="openDetail(cur.id)">{{ entry.zh }}</button>
+      </h2>
       <p class="look">{{ cur.look }}</p>
       <div class="actions">
         <button type="button" class="btn ghost sm more" @click="openDetail(cur.id)">查看详情</button>
@@ -101,15 +97,8 @@ const color = computed(() => sectionOf(props.entry).color ?? 'var(--accent)');
   flex: 1;
   min-width: 0;
 }
-.head {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
 h2 {
   margin: 0;
-  flex: 1;
-  min-width: 0;
   font-size: 16px;
   line-height: 24px;
 }
@@ -127,21 +116,6 @@ h2 {
   .title:hover {
     color: var(--accent-text);
   }
-}
-.tag {
-  flex: none;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--sec) 12%, var(--surface-raised));
-  color: color-mix(in srgb, var(--sec) 58%, var(--text-primary));
-  font-size: 12px;
-  line-height: 22px;
-  white-space: nowrap;
-}
-.en {
-  margin: -4px 0 0;
-  color: var(--text-secondary);
-  font: 12px/20px var(--mono);
 }
 .look {
   display: -webkit-box;

@@ -111,8 +111,7 @@ watch(mini, () => {
   <div class="side" :class="{ mini }">
     <div class="brand">
       <span class="mark" aria-hidden="true"><AppIcon name="book" :size="20" /></span>
-      <span v-if="!mini" class="bt"><b>提示词知识库</b><small>规范要点 · 可复制提示词</small></span>
-      <span v-else class="sr-only">提示词知识库</span>
+      <b :class="mini ? 'sr-only' : 'bt'">提示词知识库</b>
     </div>
 
     <nav class="nav" aria-label="板块">
@@ -279,16 +278,9 @@ watch(mini, () => {
   box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .bt {
-  display: grid;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-.bt b {
   font-size: 16px;
-}
-.bt small {
-  color: var(--text-secondary);
-  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
 }
 /* overflow-x 必须写 hidden：只写 overflow-y: auto 时横向也按 auto 算，展开动画里文字先于面板变宽，会闪出横向滚动条 */
 .nav {

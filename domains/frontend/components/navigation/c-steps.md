@@ -1,6 +1,7 @@
 ---
 zh: 步骤条
 en: Steps
+aka: 步骤进度条 流程条
 order: 50
 ---
 

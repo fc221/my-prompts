@@ -73,7 +73,7 @@ export default function demo(root) {
       { t: '毛利率', items: ['0.0%'] },
       { t: '更新日期', items: ['yyyy-mm-dd aaaa'] },
     ], { cols: 1 }),
-  ], { title: '数字格式 · B2 显示 12.3万，编辑栏里的值仍是 123456', min: 0.45 });
+  ], { title: 'B2 显示 12.3万，编辑栏里的值仍是 123456', min: 0.45 });
   // 格式化后的数字在表格里靠右，负的环比标红
   root.querySelectorAll('.xc').forEach((c) => {
     const t = c.textContent;

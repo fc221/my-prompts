@@ -1,6 +1,7 @@
 ---
 zh: 下拉菜单
 en: Dropdown menu
+aka: 更多菜单 操作菜单 右键菜单
 order: 60
 ---
 
@@ -24,6 +25,7 @@ order: 60
 - 最多 7–9 项，用分割线分组（divided、{ type: 'divider' }、a-menu-divider）；禁用项保留并写原因，不直接藏掉
 - 删除这类危险项放最后、单独一组，文字用中性色；点了进「确认对话框（危险操作）」，确认按钮才用危险色；Ant Design Vue 的 a-menu-item danger 菜单里不开
 - 执行集中在一个事件里按 key 分发：Element Plus 的 command 事件配每项的 command、Naive UI 的 on-select、Ant Design Vue 在 a-menu 的 click 里读 key，不在每一项上单独绑点击
+- 菜单带悬停展开的二级子菜单时（Naive UI 的 options 带 children、Ant Design Vue 在 a-menu 里放 a-sub-menu），先用组件自带的展开、关闭延迟顶住斜移（Ant Design Vue 是 a-menu 的 subMenuOpenDelay / subMenuCloseDelay，单位是秒）；延迟不够或菜单是自己画的，再加方向判断，见「防止子菜单误切换」
 - 位置翻转、键盘移动、Esc 关闭和焦点回到触发器组件已处理，不重写
 
 ## 提示词

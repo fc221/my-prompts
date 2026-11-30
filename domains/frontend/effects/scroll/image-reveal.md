@@ -1,6 +1,7 @@
 ---
 zh: 图片滚动揭幕
 en: Image reveal on scroll
+aka: 遮罩揭开 揭示 幕布展开
 order: 30
 ---
 

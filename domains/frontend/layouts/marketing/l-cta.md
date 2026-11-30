@@ -1,6 +1,7 @@
 ---
 zh: 收尾行动区
 en: Closing CTA
+aka: 行动按钮 行动号召 CTA
 order: 100
 ---
 

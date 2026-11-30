@@ -1,6 +1,7 @@
 ---
 zh: 靠近就放大的图标栏
 en: Magnifying dock
+aka: 鱼眼放大 图标栏放大
 order: 50
 tab: 悬停放大
 ---

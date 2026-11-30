@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 板块头：图标、名称、介绍、统计，以及本板块内的筛选框和分类
+// 板块头：图标、名称、介绍，以及本板块内的筛选框和分类（数量写在分类按钮上）
 import { computed } from 'vue';
 import { domainOf, listed } from '../kb';
 import { state } from '../state';
@@ -13,7 +13,6 @@ const cats = computed(() => {
   for (const e of inSec.value) m.set(e.cat, (m.get(e.cat) ?? 0) + 1);
   return [['全部', inSec.value.length] as const, ...m.entries()];
 });
-const withDemo = computed(() => inSec.value.filter((e) => e.demo || e.wire).length);
 </script>
 
 <template>
@@ -27,20 +26,6 @@ const withDemo = computed(() => inSec.value.filter((e) => e.demo || e.wire).leng
         <p class="intro">{{ section.intro }}</p>
       </div>
     </div>
-    <dl class="stats">
-      <div>
-        <dt>条目</dt>
-        <dd>{{ inSec.length }}</dd>
-      </div>
-      <div>
-        <dt>分类</dt>
-        <dd>{{ cats.length - 1 }}</dd>
-      </div>
-      <div v-if="withDemo">
-        <dt>带示例</dt>
-        <dd>{{ withDemo }}</dd>
-      </div>
-    </dl>
     <div class="tools">
       <label class="filter">
         <AppIcon name="search" :size="16" />
@@ -129,26 +114,6 @@ h1 {
   color: var(--text-secondary);
   font-size: 14px;
 }
-.stats {
-  display: flex;
-  gap: var(--space-8);
-  margin: 0;
-}
-.stats div {
-  display: grid;
-  gap: 2px;
-}
-.stats dt {
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-.stats dd {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 32px;
-  font-variant-numeric: tabular-nums;
-}
 .tools {
   display: flex;
   flex-wrap: wrap;
@@ -232,8 +197,7 @@ h1 {
     padding: var(--space-4);
     gap: var(--space-4);
   }
-  .deco,
-  .stats {
+  .deco {
     display: none;
   }
   .tile {
@@ -243,10 +207,6 @@ h1 {
   h1 {
     font-size: 24px;
     line-height: 32px;
-  }
-  .stats dd {
-    font-size: 20px;
-    line-height: 28px;
   }
   .filter {
     flex: 1 1 100%;

@@ -20,7 +20,7 @@ order: 20
 
 - 用组件库的按钮和提示：Element Plus el-button（icon、circle、text）+ el-tooltip（content、placement、show-after）、Naive UI n-button（quaternary、circle，图标放 #icon 插槽）+ n-tooltip（trigger、placement、delay）、Ant Design Vue a-button（shape="circle"、type="text"，图标放 #icon 插槽）+ a-tooltip（title、placement、mouseEnterDelay）
 - 每个按钮都要有无障碍名称（aria-label）和同名提示；提示延迟约 500ms（show-after 500 / delay 500 / mouseEnterDelay 0.5），键盘聚焦也要出现
-- 尺寸用组件的档位，和同行控件等高；触屏用 large 或把点击区补到 44px，见「触控目标」
+- 尺寸用组件的档位，和同行控件等高；触屏用 large 或把点击区补到 44px，见「点击热区」
 - 工具栏里用无边框的文字型（el-button text / n-button quaternary / a-button type="text"），悬停浅底是组件自带的；放在有边框的容器里不再给按钮加边框
 - 切换类（加粗、收藏、置顶）三家都没有按下态属性：自己加 aria-pressed，按下态换成主色图标 + 浅主色底
 - 同一组用同一套线性图标、同一线宽，用组件库配套的图标包（@element-plus/icons-vue、@vicons、@ant-design/icons-vue），不用 emoji 当图标

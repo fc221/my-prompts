@@ -15,7 +15,7 @@ order: 10
 
 ## 不适合
 
-本来就从数据生成、不需要 Word 中间稿的单据，直接生成 PDF 更快，看「生成方案怎么选」；转完还要合并、加水印、加密的，接着看「合并、拆分与重排」「加水印」「加密与权限」。
+本来就从数据生成、不需要 Word 中间稿的单据，直接生成 PDF 更快，看「PDF 生成方案选型」；转完还要合并、加水印、加密的，接着看「合并、拆分与重排」「加水印」「加密与权限」。
 
 ## 注意
 
@@ -68,6 +68,6 @@ soffice -env:UserInstallation=file:///tmp/lo-2 --headless \\
 pdfinfo out/合同_0012.pdf | grep Pages    # 和 docx 里记录的页数对比
 pdffonts out/合同_0012.pdf                 # 嵌入的应是宋体、黑体等原字体
 ` }]);
-  draw(root, '<div class="m-col">' + f + c + '</div>', { title: '批量转 PDF · 先装字体，转完核对页数', min: 0.45 });
+  draw(root, '<div class="m-col">' + f + c + '</div>', { title: '先装字体，转完核对页数', min: 0.45 });
 }
 </script>

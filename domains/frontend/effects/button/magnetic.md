@@ -1,6 +1,7 @@
 ---
 zh: 磁吸按钮
 en: Magnetic button
+aka: 磁吸 磁性按钮 magnetic
 order: 20
 ---
 
@@ -18,15 +19,15 @@ order: 20
 
 ## 提示词
 
-给{页面上最重要的那个按钮}加「磁吸按钮」效果：鼠标进入按钮周围约 60px 时，按钮朝鼠标方向偏移（偏移量为鼠标相对按钮中心距离的 0.3 倍，最多 8px），按钮里的文字或图标再多跟一点；离开后用回弹曲线 cubic-bezier(.34,1.56,.64,1) 回到原位；只在鼠标设备上启用，触屏和减少动态效果时不动。
+给{页面上最重要的那个按钮}加「磁吸按钮」效果：鼠标进入按钮周围约 60px 时，按钮朝鼠标方向偏移（偏移量为鼠标相对按钮中心距离的 0.3 倍，最多 8px），按钮里的文字或图标再多跟一点；离开后用回弹曲线 cubic-bezier(.34,1.4,.64,1) 回到原位；只在鼠标设备上启用，触屏和减少动态效果时不动。
 
 ## 示例
 
 <style>
 :host{display:block;height:100%}
 .zone{height:100%;display:grid;place-items:center;background:#f7f5f2}
-.btn{font:600 15px system-ui;color:#fff;background:#18181b;border:0;border-radius:999px;padding:12px 26px;transition:transform .5s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
-.btn span{display:inline-block;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.btn{font:600 15px system-ui;color:#fff;background:#18181b;border:0;border-radius:999px;padding:12px 26px;transition:transform .5s cubic-bezier(.34,1.4,.64,1);cursor:pointer}
+.btn span{display:inline-block;transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
 </style>
 
 <div class="zone"><button class="btn"><span>开始使用</span></button></div>

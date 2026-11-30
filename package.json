@@ -3,9 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "imports": {
-    "#kb": "./src/adapter/index.ts"
-  },
   "description": "提示词知识库：按领域整理的规范要点与可复制提示词",
   "license": "MIT",
   "scripts": {

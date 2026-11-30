@@ -58,6 +58,6 @@ CREATE TABLE sales_order (
   -- 时间一律存 UTC
   created_at DATETIME(3) NOT NULL
 ) DEFAULT CHARSET = utf8mb4;
-` }]), { title: '表设计约定 · 表名避开保留字 order' });
+` }]), { title: '表名避开保留字 order' });
 }
 </script>

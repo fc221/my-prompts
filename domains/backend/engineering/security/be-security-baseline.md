@@ -1,7 +1,7 @@
 ---
 zh: 后端安全基线
 en: Backend security baseline
-aka: SQL 注入 SSRF 反序列化 命令注入 路径穿越 批量赋值 XXE 依赖漏洞 安全自查
+aka: SQL 注入 SSRF 反序列化 命令注入 路径穿越 批量赋值 XXE 依赖漏洞 安全自查 上线前安全检查
 order: 40
 ---
 

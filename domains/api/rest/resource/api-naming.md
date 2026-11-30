@@ -15,7 +15,7 @@ order: 10
 
 ## 不适合
 
-字段组合多变、以聚合查询为主的页面看「REST、GraphQL、gRPC 怎么选」或「前端专用后端（BFF）」；服务之间的高频内部调用看「gRPC 与 Protobuf」。
+字段组合多变、以聚合查询为主的页面看「REST、GraphQL、gRPC 选型」或「前端专用后端（BFF）」；服务之间的高频内部调用看「gRPC 与 Protobuf」。
 
 ## 注意
 

@@ -72,6 +72,6 @@ with pd.ExcelWriter('10月门店销售汇总.xlsx', engine='xlsxwriter') as w:
     m[m['_merge'] == 'left_only'].to_excel(w, sheet_name='未匹配', index=False)
     w.sheets['明细'].freeze_panes('A2')
 ` }]);
-  draw(root, steps + '<div style="height:10px"></div>' + py, { title: '用 pandas 清洗合并 · 每步核对行数和金额合计', min: 0.45 });
+  draw(root, steps + '<div style="height:10px"></div>' + py, { title: '每步核对行数和金额合计', min: 0.45 });
 }
 </script>

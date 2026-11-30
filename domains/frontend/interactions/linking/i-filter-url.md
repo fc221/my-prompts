@@ -1,6 +1,7 @@
 ---
 zh: 筛选联动与 URL 同步
 en: Filter sync
+aka: 筛选写进网址 地址栏参数 可分享筛选
 order: 10
 ---
 

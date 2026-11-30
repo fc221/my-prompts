@@ -58,6 +58,6 @@ modules/
   membership/       表前缀 mbr_
 app/                启动、组装、路由汇总
 shared/             只放 Money、ID、错误基类
-`), { title: '模块化单体 · 一个部署单元，模块各管各的表' });
+`), { title: '一个部署单元，模块各管各的表' });
 }
 </script>

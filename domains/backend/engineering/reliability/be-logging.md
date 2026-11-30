@@ -58,6 +58,6 @@ export default function demo(root) {
 "amount_cent": 12800,
 // 手机号掩码，密码和令牌不进日志
 "phone": "138****5678"
-` }]), { title: '结构化日志 · 下单成功' });
+` }]), { title: '下单成功' });
 }
 </script>

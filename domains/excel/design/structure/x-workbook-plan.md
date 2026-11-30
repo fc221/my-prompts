@@ -66,6 +66,6 @@ export default function demo(root) {
     ],
     marks: { C4: 'warn', C5: 'acc', C6: 'acc' },
     tabs: ['说明', '门店表', '商品表', '订单', '月汇总', '看板'],
-  }), { title: '工作簿分表 · 数据只朝一个方向流', min: 0.45 });
+  }), { title: '数据只朝一个方向流', min: 0.45 });
 }
 </script>

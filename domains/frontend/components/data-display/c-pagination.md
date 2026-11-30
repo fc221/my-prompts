@@ -29,7 +29,7 @@ order: 20
 
 ## 提示词
 
-在{用户表格}底部右侧加分页：用项目组件库自带的分页（Element Plus el-pagination layout="total, sizes, prev, pager, next, jumper" :page-sizes="[10, 20, 50, 100]"；Naive UI n-pagination item-count、show-size-picker、:page-sizes="[10, 20, 50, 100]"、show-quick-jumper，总数写在 prefix 插槽；Ant Design Vue a-pagination showTotal、showSizeChanger、:pageSizeOptions="['10', '20', '50', '100']"、showQuickJumper；表格自带 pagination 属性的直接用它），不手写页码。最前面“共 {1,284} 条”；页码折叠和首末页禁用用组件默认；每页条数记住选择；跳页越界时提示；筛选或条数变化回到第 1 页；翻页保留旧数据并显示加载；不到一页时隐藏页码只留总数；相邻页码至少隔 8px；窄屏用 simple 模式（Element Plus 改 layout="prev, pager, next"）。
+在{用户表格}底部右侧加分页：用项目组件库自带的分页（Element Plus el-pagination layout="total, sizes, prev, pager, next, jumper" :page-sizes="[10, 20, 50, 100]"；Naive UI n-pagination item-count、show-size-picker、:page-sizes="[10, 20, 50, 100]"、show-quick-jumper，总数写在 prefix 插槽；Ant Design Vue a-pagination showTotal、showSizeChanger、:pageSizeOptions="['10', '20', '50', '100']"、showQuickJumper；表格自带 pagination 属性的直接用它），不手写页码。最前面“共 N 条”；页码折叠和首末页禁用用组件默认；每页条数记住选择；跳页越界时提示；筛选或条数变化回到第 1 页；翻页保留旧数据并显示加载；不到一页时隐藏页码只留总数；相邻页码至少隔 8px；窄屏用 simple 模式（Element Plus 改 layout="prev, pager, next"）。
 
 ## 示例
 

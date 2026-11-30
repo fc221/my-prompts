@@ -1,6 +1,7 @@
 ---
 zh: 顶栏
 en: Top bar
+aka: 页头 导航栏 header navbar
 order: 20
 tab: 顶栏
 ---

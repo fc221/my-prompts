@@ -93,7 +93,7 @@ export default function demo(root) {
     ],
     foot: ['合计', '', '', '256', '', '8,918.00'],
   }), 2, '第 2 页：顶端标题行 $1:$1 自动重复，合计和签字栏不拆页', '<p class="m-sign"><span>制表：</span><span>审核：</span><span>店长：</span></p>');
-  draw(root, '<div class="m-pages">' + p1 + p2 + '</div>', { title: '打印设置 · 调整为 1 页宽，表头每页重复，页脚 第 &[页码] 页，共 &[总页数] 页', center: true, min: 0.3 });
+  draw(root, '<div class="m-pages">' + p1 + p2 + '</div>', { title: '调整为 1 页宽，表头每页重复，页脚 第 &[页码] 页，共 &[总页数] 页', center: true, min: 0.3 });
   // 第 2 页：重复的表头标“续”，行号接着第 1 页往下数
   root.querySelector('.m-p2 .xc.h').insertAdjacentHTML('afterbegin', '<i class="m-xu">续</i>');
   root.querySelectorAll('.m-p2 .xn').forEach((n, i) => { if (i >= 2) n.textContent = String(i + 7); });

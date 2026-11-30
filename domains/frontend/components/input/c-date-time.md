@@ -28,7 +28,7 @@ order: 62
 
 ## 提示词
 
-在{定时发布}加日期时间选择：用组件库自带的日期时间选择器（Element Plus el-date-picker type="datetime"；Naive UI n-date-picker type="datetime"；Ant Design Vue a-date-picker show-time），绑定值 YYYY-MM-DD HH:mm；分钟步长 {5 或 15} 分钟；面板上的“此刻 / 确定”用组件自带的，确定才写回，中途关闭不改原值；不可选时间用禁用回调置灰并说明；写明时区；窄屏改底部面板。
+在{定时发布}加日期时间选择：用组件库自带的日期时间选择器（Element Plus el-date-picker type="datetime"；Naive UI n-date-picker type="datetime" v-model:formatted-value value-format="yyyy-MM-dd HH:mm"；Ant Design Vue a-date-picker show-time），绑定值 YYYY-MM-DD HH:mm；分钟步长 {5 或 15} 分钟；面板上的“此刻 / 确定”用组件自带的，确定才写回，中途关闭不改原值；不可选时间用禁用回调置灰并说明；写明时区；窄屏改底部面板。
 
 ## 示例
 

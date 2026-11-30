@@ -26,7 +26,7 @@ order: 72
 ## 要点
 
 - 先对到组件库：单日和区间用日期选择器（Element Plus el-date-picker type="date" / "daterange"，Naive UI n-date-picker type="date" / "daterange"，Ant Design Vue a-date-picker / a-range-picker），月份网格用月份类型（type="month" / type="month" / a-date-picker picker="month"）；滚轮、横滑日期带、时段预约三家都没有现成的，前两种见「滚轮时间选择」「横滑日期带」，时段预约自己做
-- 手机上三家的面板都是弹出层，不是底部面板：Naive UI 可以 n-date-picker panel 只渲染面板，放进「底部面板」；Element Plus 和 Ant Design Vue 没有独立面板（el-calendar / a-calendar 是整页日历），要么直接用弹出面板，要么自己做。输入框设成只读免得弹键盘（Element Plus editable=false，Naive UI input-readonly，Ant Design Vue inputReadOnly）
+- 手机上三家的面板都是弹出层，不是底部面板：Naive UI 可以 n-date-picker panel 只渲染面板，放进「底部面板」；Element Plus 用 el-date-picker-panel（beta）同样只渲染面板；Ant Design Vue 没有独立面板（a-calendar 是整页日历），要么直接用弹出面板，要么自己做。输入框设成只读免得弹键盘（Element Plus editable=false，Naive UI input-readonly，Ant Design Vue inputReadOnly）
 - 单日日历：订票、挂号、约交付日，要对照星期和前后几天。打开时定位到今天或已选日期，过去的日期用禁用回调置灰（disabled-date / is-date-disabled / disabledDate）但仍显示
 - 区间：订酒店、租车。第一下定开始，第二下定结束，中间连成一片是组件自带的；“共 N 晚”自己算，写在面板下或框下
 - 滚轮：生日、入职年份，离今天很远、用户心里早有答案。年月日三列，换年月后日的上限跟着变（2 月只到 28 或 29），默认停在常见年龄段

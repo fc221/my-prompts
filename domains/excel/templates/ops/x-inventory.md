@@ -71,6 +71,6 @@ export default function demo(root) {
     marks,
     tabs: ['库存', '入库', '出库', '预警清单', '盘点', '商品表'],
     freeze: true,
-  }), { title: '进销存 · 当前库存 = 期初 + 入库 − 出库，低于安全库存进预警', min: 0.45 });
+  }), { title: '当前库存 = 期初 + 入库 − 出库，低于安全库存进预警', min: 0.45 });
 }
 </script>

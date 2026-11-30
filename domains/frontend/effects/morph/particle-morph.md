@@ -1,6 +1,7 @@
 ---
 zh: 粒子聚散成形
 en: Particle morph
+aka: 粒子聚合 粒子成形
 order: 50
 ---
 

@@ -1,6 +1,7 @@
 ---
 zh: 滑动操作
 en: Swipe actions
+aka: 侧滑操作 左滑删除 滑动删除
 order: 60
 ---
 

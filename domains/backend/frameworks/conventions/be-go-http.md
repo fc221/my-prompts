@@ -32,7 +32,7 @@ tab: HTTP 服务
 - 校验：请求结构体用 go-playground/validator 的 validate 标签（Gin 的 binding 标签底层就是它）写 required、min、max、oneof 等规则，或者给请求结构体写 Validate() error 方法；失败统一返回 422 和字段错误列表（请求体解析不了才是 400），字段名用 JSON 字段名（给 validator 注册 RegisterTagNameFunc）。
 - 错误：handler 写成返回 error 的函数类型，由一个适配器统一把 error 写成响应；Gin 里调用 c.Error(err) 后交给错误中间件；用 errors.As 把业务错误映射成状态码和错误码，其他错误一律 500，记日志，不把内部信息返回给客户端。
 - 服务器：http.Server 设 ReadHeaderTimeout（如 5s）、ReadTimeout、WriteTimeout 和 IdleTimeout；用 signal.NotifyContext 监听 SIGINT、SIGTERM，收到后调用 srv.Shutdown，给 10–30 秒宽限，再关数据库连接池；r.Context() 一路传到数据库调用，客户端断开后查询能被取消。
-- 测试：用 httptest.NewRequest 加 httptest.NewRecorder 直接调用 mux.ServeHTTP（Gin 的 engine 同样实现了 ServeHTTP），覆盖 2xx、400、404、500；端到端测试用 httptest.NewServer；service 依赖的 Store 用手写的假实现替换。
+- 测试：用 httptest.NewRequest 加 httptest.NewRecorder 直接调用 mux.ServeHTTP（Gin 的 engine 同样实现了 ServeHTTP），覆盖 2xx、400、422、404、500；端到端测试用 httptest.NewServer；service 依赖的 Store 用手写的假实现替换。
 
 ## 提示词
 

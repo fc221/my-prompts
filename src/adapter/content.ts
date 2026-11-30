@@ -1,7 +1,7 @@
 // 内容解析：把 domains/ 下的 Markdown 条目、示例 HTML、目录元信息组装成网页用的 Domain。
 // 网页加载器（src/kb.ts，Vite）和校验脚本（scripts/validate.mjs，Node）共用这一份，所以只用可以直接擦除的 TS 写法。
 //
-//   domains/<领域>/_domain.md                    头部 name / icon / order / searchHint；正文“## 说明”“## 通用要求”
+//   domains/<领域>/_domain.md                    头部 name / icon / order；正文“## 说明”“## 通用要求”
 //   domains/<领域>/<板块>/_section.md            头部 name / icon / color / order；正文是板块介绍
 //   domains/<领域>/<板块>/<分类>/_category.md    头部 name / order
 //   domains/<领域>/<板块>/<分类>/<id>.md         一条一个文件：头部 zh / en / aka（别名，搜索用）/ order / of / tab / preview；
@@ -142,6 +142,15 @@ export function parseDemoHtml(
   return { html: rest.trim(), css, script: script.trim() };
 }
 
+/**
+ * 示例宿主的样式，网页（DemoHost.vue）和测试台（scripts/demo-harness.mjs）共用，两边看到的才一样。
+ * 宿主是尺寸容器：示例在 @container 里写根元素本身（如 .st）时才有容器可查。
+ * 重播、模拟操作这类控制按钮统一用 class="ctl"（只认 button），外观和网页的次要按钮一致；排在示例自己的样式之前，示例可以覆盖位置。
+ */
+export const DEMO_HOST_CSS =
+  ':host{display:block;height:100%;overflow:hidden;color-scheme:light;container-type:size}*{box-sizing:border-box}[hidden]{display:none!important}' +
+  ':where(button).ctl{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border:1px solid #868c98;border-radius:6px;background:#fff;color:#1f2937;font:500 13px/1 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06);transition:background-color .1s,border-color .1s}:where(button).ctl:hover{background:#f5f6f8;border-color:#c4cad4}:where(button).ctl:active{background:#eceff3}:where(button).ctl:focus-visible{outline:2px solid #2563eb;outline-offset:2px}';
+
 const toOrder = (v?: string) => (v && Number.isFinite(+v) ? +v : Infinity);
 const byOrder = <T extends { order: number; key: string }>(a: T, b: T) =>
   a.order - b.order || a.key.localeCompare(b.key);
@@ -210,7 +219,6 @@ export function buildDomains(src: ContentSource): { domains: Domain[]; problems:
     };
     if (meta.order) domain.order = toOrder(meta.order);
     if (meta.icon) domain.icon = meta.icon;
-    if (meta.searchHint) domain.searchHint = meta.searchHint;
     if (parts.get('通用要求')) domain.tail = parts.get('通用要求');
     return domain;
   });

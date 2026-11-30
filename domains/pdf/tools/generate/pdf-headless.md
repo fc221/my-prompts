@@ -25,13 +25,13 @@ order: 11
 
 ## 要点
 
-- 调用：page.pdf 传 format: 'A4'、printBackground: true（不开时背景色和底纹都不印）、preferCSSPageSize: true 让 CSS 里的 @page size 和 margin 生效；默认按 print 媒体渲染，要屏幕样式时先调 page.emulateMedia。
+- 调用：page.pdf 传 printBackground: true（不开时背景色和底纹都不印）、preferCSSPageSize: true 让 CSS 里的 @page size 和 margin 生效；默认按 print 媒体渲染，要屏幕样式时先切媒体类型：Puppeteer 用 page.emulateMediaType('screen')，Playwright 用 page.emulateMedia({ media: 'screen' })。
 - Playwright 的 page.pdf 只在无头 Chromium 下可用，Firefox、WebKit 会直接报错；Puppeteer 的 tagged 默认开（带结构标签，见「无障碍 PDF」），Playwright 默认关，需要时显式传 tagged: true；按标题生成书签可以试 outline: true（实验性）。
 - 等内容就绪再打印：setContent 或 goto 时等 networkidle0（Playwright 是 networkidle），再确认 document.fonts.ready（Puppeteer 的 waitForFonts 默认已经在等）；有图表就等表示“渲染完成”的标记元素出现，动画全部关掉。
 - 中文字体：镜像里装 Noto Sans CJK SC 等字体并执行 fc-cache，或用 @font-face 指向项目里的 ttf / woff2；font-family 明确写字体名，不依赖系统回退。开发机正常、服务器出现方框（豆腐块），几乎都是服务器缺字体。
 - 部署：Docker 默认 /dev/shm 只有 64MB，给 --shm-size=1g 或浏览器加 --disable-dev-shm-usage；以非 root 运行并保留沙箱，--no-sandbox 只在容器本身已隔离时用；固定 TZ 和 LANG。
 - 内存与并发：Chromium 常驻 100–200MB，每页再占几十到几百 MB；复用同一个浏览器、每份新开页面用完关闭，并发不超过 CPU 核数。热浏览器出 1–5 页的单据约 100–500 毫秒，冷启动浏览器另加 0.5–2 秒。
-- 安全：HTML 里的用户输入先转义；Puppeteer 用 page.setRequestInterception、Playwright 用 page.route，只放行模板自己的资源，拦掉外网和 file:// 请求，防止被注入的标签读内网或本地文件；模板不需要脚本就用 page.setJavaScriptEnabled(false) 关掉。
+- 安全：HTML 里的用户输入先转义；Puppeteer 用 page.setRequestInterception、Playwright 用 page.route，只放行模板自己的资源，拦掉外网和 file:// 请求，防止被注入的标签读内网或本地文件；模板不需要脚本就关掉：Puppeteer 用 page.setJavaScriptEnabled(false)，Playwright 在建上下文时传 javaScriptEnabled: false。
 
 ## 提示词
 
@@ -68,11 +68,10 @@ await page.setContent(html,
 await page.evaluate(
   () => document.fonts.ready)
 await page.pdf({
-  format: 'A4',
   printBackground: true,
   preferCSSPageSize: true,
 })
 ` },
-  ]), { title: '无头浏览器打印 · 页脚写在 @page 里' });
+  ]), { title: '页脚写在 @page 里' });
 }
 </script>

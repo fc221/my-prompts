@@ -261,7 +261,6 @@ order: 11
     width: 94px;
     padding: 4px;
     border-right: 1px solid #e8ebf0;
-    transition: width 0.2s;
   }
   .x-rail.mini {
     width: 36px;

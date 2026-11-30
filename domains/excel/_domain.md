@@ -2,7 +2,6 @@
 name: Excel
 icon: table
 order: 6
-searchHint: 搜索 Excel 条目，如 记账、XLOOKUP、考勤表
 ---
 
 ## 说明

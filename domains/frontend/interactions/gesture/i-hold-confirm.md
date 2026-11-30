@@ -1,6 +1,7 @@
 ---
 zh: 按住确认
 en: Hold to confirm
+aka: 长按确认
 order: 110
 tab: 按住
 ---

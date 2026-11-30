@@ -1,6 +1,7 @@
 ---
 zh: 竖卡叠放翻看
 en: Upright card deck
+aka: 堆叠卡片 卡片堆
 order: 60
 of: l-app-home
 ---

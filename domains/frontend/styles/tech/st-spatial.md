@@ -29,12 +29,12 @@ order: 70
 - 影子和环境光：主窗口投影 0 30px 60px -12px rgba(0,0,0,.45)，下方再放一团 rgba(255,220,180,.18) 的径向光晕，像窗口照亮了地面；窗口下方 8px 处一根 36×5px 的抓手条
 - 文字：system-ui / PingFang SC，标题 17–20px / 600，正文 13–15px；白字 #ffffff，次要信息 rgba(255,255,255,.72)，按灰玻璃最亮处核对对比度 ≥ 4.5:1
 - 视差：指针相对画面中心的偏移乘以各层系数（远层 4px、主层 10px、工具条 16px），再加最多 3° 的 rotateX / rotateY，用 300ms 缓动追过去；只动 transform
-- 悬停：按钮背景提亮到 rgba(255,255,255,.18) 并放大到 1.04，点击区 ≥ 44px；减少动态效果时去掉视差和放大，prefers-reduced-transparency 时窗口改为 #3a3a40 实底
+- 悬停：按钮背景提亮到 rgba(255,255,255,.18) 并放大到 1.04，点击区 ≥ 44px；减少动态效果时去掉视差和放大；不支持 backdrop-filter 或开启减少透明度（prefers-reduced-transparency）时窗口改为 #3a3a40 实底
 - 窄屏：只留主窗口和工具条，远层隐藏，工具条从侧边移到窗口下方横排
 
 ## 提示词
 
-把{产品}的{首屏或控制面板}做成空间界面风：背景是一片深色虚化的{环境}，用大半径渐变画，亮度中低；画三层悬浮窗口：远层 scale(.86)、blur(2px)、透明度 .7，只展示不操作；主窗口用 rgba(118,118,128,.32) 灰玻璃加 backdrop-filter: blur(32px) saturate(150%)，顶边 1px rgba(255,255,255,.35) 亮线，圆角 28px，投影 0 30px 60px -12px rgba(0,0,0,.45)，下方放一团暖色径向光晕和一根 36×5px 抓手条；工具条单独悬浮在主窗口外侧 14px，胶囊形，按钮至少 44px；白字标题 18px / 600、次要文字 72% 白，对比度 ≥ 4.5:1；指针移动时各层按远近平移 4 / 10 / 16px，加最多 3° 的旋转，300ms 缓动追随，只动 transform；按钮悬停提亮并放大到 1.04；减少动态效果时去掉视差，开启减少透明度时窗口改实底；窄屏隐藏远层，工具条移到窗口下方。
+把{产品}的{首屏或控制面板}做成空间界面风：背景是一片深色虚化的{环境}，用大半径渐变画，亮度中低；画三层悬浮窗口：远层 scale(.86)、blur(2px)、透明度 .7，只展示不操作；主窗口用 rgba(118,118,128,.32) 灰玻璃加 backdrop-filter: blur(32px) saturate(150%)，顶边 1px rgba(255,255,255,.35) 亮线，圆角 28px，投影 0 30px 60px -12px rgba(0,0,0,.45)，下方放一团暖色径向光晕和一根 36×5px 抓手条；工具条单独悬浮在主窗口外侧 14px，胶囊形，按钮至少 44px；白字标题 18px / 600、次要文字 72% 白，对比度 ≥ 4.5:1；指针移动时各层按远近平移 4 / 10 / 16px，加最多 3° 的旋转，300ms 缓动追随，只动 transform；按钮悬停提亮并放大到 1.04；减少动态效果时去掉视差，不支持模糊或开启减少透明度时窗口改实底；窄屏隐藏远层，工具条移到窗口下方。
 
 ## 示例
 
@@ -96,6 +96,8 @@ button{cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){.w,.orn,.env,.pl,.ob{transition:none}
 .pl:hover,.ob:hover{transform:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.w,.orn{background:#3a3a40}
 }
 @media (prefers-reduced-transparency:reduce){.w,.orn{background:#3a3a40;-webkit-backdrop-filter:none;backdrop-filter:none}
 }

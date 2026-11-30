@@ -65,6 +65,6 @@ export default function demo(root) {
     marks: { I2: 'bad', G2: 'bad', I3: 'warn', I5: 'warn', I6: 'warn' },
     tabs: ['执行表', '预算表', '调整记录', '实际', '参数'],
     freeze: true,
-  }), { title: '预算执行表 · 当前月 10，时间进度 83%', min: 0.45 });
+  }), { title: '当前月 10，时间进度 83%', min: 0.45 });
 }
 </script>

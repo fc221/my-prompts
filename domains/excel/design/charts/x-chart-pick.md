@@ -1,7 +1,7 @@
 ---
-zh: 图表怎么选
+zh: 图表选型
 en: Choosing a chart type
-aka: 图表选型 选图表 柱形图 条形图 折线图 饼图 圆环图 瀑布图 散点图 组合图
+aka: 图表怎么选 图表选型 选图表 柱形图 条形图 折线图 饼图 圆环图 瀑布图 散点图 组合图
 order: 10
 ---
 
@@ -95,6 +95,6 @@ export default function demo(root) {
     ${card('看增减来源', '瀑布图', waterfall)}
     ${card('看分布', '直方图', hist)}
     ${card('看关系', '散点图 + 趋势线', scatter)}
-  </div>`, { title: '图表怎么选 · 先问这张图要回答什么', min: 0.45 });
+  </div>`, { title: '先问这张图要回答什么', min: 0.45 });
 }
 </script>

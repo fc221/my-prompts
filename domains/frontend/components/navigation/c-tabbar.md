@@ -1,7 +1,8 @@
 ---
 zh: 底部标签栏
 en: Bottom tab bar
-aka: 底部导航 tab bar
+aka: 底部导航 tab bar 标签栏 底栏
+tab: 标签栏
 order: 80
 ---
 

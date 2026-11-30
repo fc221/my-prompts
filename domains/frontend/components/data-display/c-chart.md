@@ -1,6 +1,7 @@
 ---
 zh: 图表选型与规范
 en: Chart choice & style
+aka: 图表类型 桑基图 漏斗图 瀑布图 矩形树图 子弹图 哑铃图
 order: 110
 ---
 
@@ -19,7 +20,8 @@ order: 110
 ## 要点
 
 - 用项目的图表库（如 ECharts），下面是选型和配置要求；三家 UI 组件库都不带图表，不要用 div 柱子或手画 SVG 拼图表
-- 选型：趋势用折线（series.type: 'line'），比较用条形或柱状（'bar'，类目名长时横向条形，类目放在 yAxis），占比用环形（'pie' + radius 数组，≤ 5 类，多的合并为“其他”），分布用直方图
+- 选型：图形由数据之间的关系决定，这一步定了再做样式。趋势用折线（series.type: 'line'），比较用条形或柱状（'bar'，类目名长时横向条形，类目放在 yAxis），占比用环形（'pie' + radius 数组，≤ 5 类，多的合并为“其他”），分布用直方图
+- 更细的关系：流向和去向用桑基图（'sankey'）；有层级的占比用矩形树图（'treemap'）；一步步流失用漏斗图（'funnel'）；起点到终点的增减分解用瀑布图（两个 'bar' 系列设同一个 stack，垫在下面的那个设成透明当占位）；同一对象两个时点的差距用哑铃图（没有现成类型，用 'custom' 系列画两个点加一条连线）；实际值对目标用子弹图（'bar' 加 markLine 标出目标）；按日的密度用日历热力图（'heatmap' 的 coordinateSystem 设 'calendar'，配 calendar 组件）
 - 标注完整：标题写指标、单位和时间范围，必要时注明数据来源和口径，写在图表外的页面标题里
 - 折线 2px、不平滑（smooth: false）、默认不画数据点（showSymbol: false）；网格线 3–5 条且很淡（splitLine 的 lineStyle），不画 y 轴线（axisLine.show: false）；单系列不放图例
 - 只有两组对比（本期 / 上期）用品牌色 + 中性灰；多分类按固定顺序取色（color 数组），同一维度在所有图表同色，一屏不超过 4–6 个色相
@@ -28,7 +30,7 @@ order: 110
 - 和上期对比：上期是等长的前一段，本月对比上月同期，今天比到同一时刻，并写出上期的起止日期；本期 2px 品牌色实线，上期 1–1.5px 灰色虚线（lineStyle.type: 'dashed'），不配 areaStyle 做面积填充
 - 环形图用细环，扇区上不写标签（label.show: false），旁边列出数值和占比；点某一段外移（selectedMode: 'single'，selectedOffset），中心显示它的名称和占比
 - 计划、预测、待定的数值用同色斜纹（aria.decal 或 itemStyle.decal），实际值用实心；折线的预测段用同色虚线；图例画同样的斜纹或虚线色块
-- 仪表盘（'gauge'）分三段色区（axisLine.lineStyle.color 的分段数组），载入时指针从 0 扫到读数；完成度圆环用 gauge 的 progress，超过 100% 时用深一档的颜色画第二圈
+- 仪表盘（'gauge'）分三段色区（axisLine.lineStyle.color 的分段数组），载入时指针从 0 扫到读数；完成度圆环用 gauge 的 progress，超过 100% 时用深一档的颜色画第二圈；页面上只有一个任务的完成度时用「进度条」的环形，不为它引图表库
 - 切换周 / 月这类维度时用 setOption 合并更新，已有的柱和点平滑过渡到新值，不 clear 后重画；按住某根柱子时其余变淡（emphasis.focus: 'series'）；减少动态效果时 animation: false
 
 ## 提示词

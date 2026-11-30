@@ -19,7 +19,7 @@ order: 80
 ## 要点
 
 - 用组件库的头像和头像组：Element Plus el-avatar（size、shape、src、error 事件，默认插槽放首字）+ el-avatar-group（size、shape、collapse-avatars、max-collapse-avatars、collapse-avatars-tooltip，2.13 起）、Naive UI n-avatar（size、round、src、fallback-src、color、render-fallback）+ n-avatar-group（options、max、max-style、size，rest 插槽写“+N”）、Ant Design Vue a-avatar（size、shape、src、gap、loadError）+ a-avatar-group（maxCount、maxStyle、maxPopoverTrigger、size、shape）；不手写圆形 img 和负边距
-- 尺寸档 24 / 32 / 40（资料页 64），size 直接传数字；人员圆形（默认），组织和应用方形（Element Plus / Ant Design Vue shape="square"，Naive UI 不开 round）
+- 尺寸档 24 / 32 / 40（资料页 64），size 直接传数字；人员圆形（Element Plus、Ant Design Vue 默认就是，Naive UI 要写 round），组织和应用方形（Element Plus / Ant Design Vue shape="square"，Naive UI 不开 round）
 - 图片加载失败回退为姓名首字或默认图标：Element Plus 在 error 事件里切到默认插槽的首字，Naive UI fallback-src 或 render-fallback，Ant Design Vue 默认回退到插槽内容（loadError 返回 false 才关掉）；底色从固定的 6–8 色里按名字取（Naive UI color，其余 style），同一个人始终同色
 - 首字白色，与底色对比度 ≥ 4.5:1；首字大小跟组件按尺寸缩放（Ant Design Vue 的 gap 调留白），不自己算
 - 头像组叠放和描边由组件处理；最多显示 3–5 个，其余收成“+N”（max-collapse-avatars / max / maxCount），点开或悬停看完整名单（collapse-avatars-tooltip、Ant Design Vue 默认气泡、Naive UI 在 rest 插槽自己加气泡）

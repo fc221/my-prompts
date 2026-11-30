@@ -27,7 +27,7 @@ order: 68
 
 ## 提示词
 
-给{账单筛选}加月份选择：用组件库自带的月份类型（Element Plus el-date-picker type="month" value-format="YYYY-MM"；Naive UI n-date-picker type="month"；Ant Design Vue a-date-picker picker="month" valueFormat="YYYY-MM"），需要时切季度或年份类型；绑定值带粒度（YYYY-MM / YYYY-Qn / YYYY），不混用同一字段；未来月份用禁用回调置灰；窄屏改底部面板。
+给{账单筛选}加月份选择：用组件库自带的月份类型（Element Plus el-date-picker type="month" value-format="YYYY-MM"；Naive UI n-date-picker type="month" v-model:formatted-value value-format="yyyy-MM"；Ant Design Vue a-date-picker picker="month" valueFormat="YYYY-MM"），需要时切季度或年份类型；绑定值带粒度（YYYY-MM / YYYY-Qn / YYYY），不混用同一字段；未来月份用禁用回调置灰；窄屏改底部面板。
 
 ## 示例
 

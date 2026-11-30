@@ -63,6 +63,6 @@ Font.registerHyphenationCallback((w) =>
   <Text fixed render={({ pageNumber, totalPages }) =>
     '第 ' + pageNumber + ' 页 / 共 ' + totalPages + ' 页'} />
 </Page>
-` }]), { title: '组件式生成 · fixed 每页重复' });
+` }]), { title: 'fixed 每页重复' });
 }
 </script>

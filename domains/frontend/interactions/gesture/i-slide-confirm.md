@@ -1,6 +1,7 @@
 ---
 zh: 滑到头才执行
 en: Slide to commit
+aka: 滑动确认 滑动解锁
 order: 120
 of: i-hold-confirm
 tab: 滑到头

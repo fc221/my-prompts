@@ -1,6 +1,7 @@
 ---
 zh: 拉过头会回弹
 en: Rubber-band overscroll
+aka: 橡皮筋 边界回弹 越界回弹 overscroll
 order: 30
 ---
 

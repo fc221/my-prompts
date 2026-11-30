@@ -74,6 +74,6 @@ Location: /orders/ord_8F3k2
 "status": "PENDING_PAYMENT"
 // 不再建单，原样返回第一次的响应
 ` },
-  ]), { title: '幂等键 · 同一个键返回同样的结果' });
+  ]), { title: '同一个键返回同样的结果' });
 }
 </script>

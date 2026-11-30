@@ -1,6 +1,7 @@
 ---
 zh: 引导浮层
 en: Product tour
+aka: 新手引导 功能引导 界面巡游 分步引导 tour
 order: 110
 ---
 

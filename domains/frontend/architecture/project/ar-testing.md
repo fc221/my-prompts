@@ -27,7 +27,7 @@ order: 60
 - 组件测试（Vitest 加 Testing Library，或 Vitest 浏览器模式）：用 getByRole、getByLabelText 查元素，用 user-event 操作，断言用户能看到的结果；每个数据组件覆盖加载中、空、错误、成功四种状态。
 - 请求统一用 MSW 在网络层拦截，处理函数和真实接口共用类型；业务里的请求函数和 fetch 保持原样不 mock。
 - 端到端（Playwright）：只覆盖出错代价最高的主流程（登录、下单、支付结果、报销提交），一般 5–15 条；每条从干净数据开始，依赖自动等待，不写固定 sleep。
-- 测试文件放在被测文件旁边：order-list.tsx 配 order-list.test.tsx；端到端用例放 e2e/ 或 tests/ 目录。
+- 测试文件放在被测文件旁边：OrderList.tsx 配 OrderList.test.tsx；端到端用例放 e2e/ 或 tests/ 目录。
 - 命令统一：test（单元和组件，watch 模式）、test:run（CI 一次性运行）、test:e2e；CI 先跑类型检查和单元测试，通过后再跑端到端。
 - 不稳定的用例当缺陷处理：标记、建单、一周内修好或删除，全局自动重试只作为临时手段。
 - 覆盖率作参考：金额计算、权限判断这类核心模块要求 90% 以上，其余不设硬门槛。

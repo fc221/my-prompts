@@ -24,8 +24,8 @@ order: 30
 ## 要点
 
 - 规则：列表和批量接口的查询次数与返回条数无关，是一个常数（主表 1 次加每种关联 1 次）；循环体里不出现查询和远程调用。
-- 多对一（订单的会员、门店）用 JOIN 一次取回：JPA 的 JOIN FETCH 或 @EntityGraph，Django select_related，SQLAlchemy joinedload，GORM Joins，ActiveRecord eager_load，Laravel with。
-- 一对多（订单的商品明细）用第二条 IN 查询批量取：Django prefetch_related，SQLAlchemy selectinload，Hibernate @BatchSize 或 hibernate.default_batch_fetch_size，GORM Preload，ActiveRecord preload，EF Core AsSplitQuery；IN 列表超过 1000 个时分批。
+- 多对一（订单的会员、门店）用 JOIN 一次取回：JPA 的 JOIN FETCH 或 @EntityGraph，Django select_related，SQLAlchemy joinedload，GORM Joins，ActiveRecord eager_load。
+- 一对多（订单的商品明细）用第二条 IN 查询批量取：Laravel with（它对多对一也是这样取，不走 JOIN），Django prefetch_related，SQLAlchemy selectinload，Hibernate @BatchSize 或 hibernate.default_batch_fetch_size，GORM Preload，ActiveRecord preload，EF Core AsSplitQuery；IN 列表超过 1000 个时分批。
 - 默认懒加载：JPA 的 @ManyToOne 默认是 EAGER，统一改为 LAZY，需要时在查询里显式抓取；接口返回 DTO 而不是实体，避免序列化时触发懒加载（见「接口模型与领域模型分开」）。
 - 开发期就报错：Rails strict_loading、Laravel Model::preventLazyLoading()、SQLAlchemy lazy='raise'、Hibernate 开 generate_statistics；Spring Boot 项目关闭 spring.jpa.open-in-view（默认开启，启动时会打警告）。
 - 测试里断言查询次数：Django assertNumQueries，Java 用 Hibernate Statistics 或数据源代理计数，其他框架用查询日志计数；同一接口在 1 条和 50 条数据下的查询次数相同。

@@ -19,11 +19,12 @@ order: 10
 ## 要点
 
 - 下方区块深浅差别大时，栏里文字和图标跟着换黑白：区块标 data-tone，按导航栏下面是哪个区块切换配色，做法见「跟着背景换黑白」。
+- 对比度在有模糊的默认状态下就要达标，换背景、停用模糊后栏里的文字和图标仍读得清，验收口径见「玻璃拟态」。
 - 可选流动高光：栏内一条斜向高光随滚动缓慢平移（滚动驱动动画，只动 transform），像玻璃在动；全页只这一处。
 
 ## 提示词
 
-把{顶部导航}做成「毛玻璃导航栏」：吸顶，背景是 70% 不透明度的页面底色加 backdrop-filter: blur(12px) saturate(1.4)，下边一条 1px 的浅色分割线；页面没有滚动时可完全透明，滚动后再出现玻璃效果；不支持 backdrop-filter 时退回为 95% 不透明的实色；文字对比度按最差的背景核对；下方区块深浅差别大时，给区块标 data-tone，按导航栏下方的区块切换文字和图标配色。
+把{顶部导航}做成「毛玻璃导航栏」：吸顶，背景是 70% 不透明度的页面底色加 backdrop-filter: blur(12px) saturate(1.4)，下边一条 1px 的浅色分割线；页面没有滚动时可完全透明，滚动后再出现玻璃效果；不支持 backdrop-filter 时退回为 95% 不透明的实色；文字对比度按最差的背景核对，停用模糊后仍读得清；下方区块深浅差别大时，给区块标 data-tone，按导航栏下方的区块切换文字和图标配色。
 
 ## 示例
 
@@ -33,6 +34,8 @@ order: 10
 .page::-webkit-scrollbar{display:none}
 nav{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;padding:12px 16px;font-weight:600;font-size:14px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid rgba(0,0,0,.06)}
 nav span{font-weight:500;color:#3f4147}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:rgba(255,255,255,.95)}
+}
 .content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 16px 120px}
 figure{margin:0}
 .content i{display:block;height:84px;border-radius:12px;background:linear-gradient(135deg,#ffb27a,#f472b6)}

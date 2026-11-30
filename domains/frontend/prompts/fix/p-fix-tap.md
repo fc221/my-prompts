@@ -1,7 +1,7 @@
 ---
 zh: 优化点击热区
 en: Hard to tap
-aka: 按钮点不中 老误触
+aka: 按钮点不中 老误触 点不动 热区太小
 order: 200
 ---
 
@@ -18,7 +18,7 @@ order: 200
 ## 提示词
 
 {页面}在手机上经常点不中或误触。请逐项检查并修改：
-1. 所有可点元素热区 ≥ 44×44px：小图标视觉尺寸不变，用 padding 或 ::before 把热区撑大；相邻两个目标的热区不重叠，间隔 ≥ 8px。
+1. 所有可点元素热区 ≥ 44×44px：小图标视觉尺寸不变，用 padding 或 ::before 把热区撑大。相邻热区互不重叠，间隔只有两种：各自独立的小目标（图标按钮、关闭键）之间 ≥ 8px；成排成列的同类项（菜单行、列表行、标签页、分段）热区首尾相接，视觉间隔用项内的内边距做，行太挤时把每行热区向上下各扩半个行距，让相邻两行正好接上。2–6px 的窄缝按点不到的死缝处理，改成相接或拉到 8px。
 2. 指向同一个去处的头像、名称、副标题包成一个链接，热区覆盖中间的空隙；块里的独立按钮放在链接外面。
 3. 可横滑区域里的按钮离滑动边缘 ≥ 16px，或挪到滑动区外；按下后位移 < 10px 且 300ms 内抬起算点按，超过才算滑动。
 4. 按下的同一帧给按下态（加深 + 缩到 0.97），按钮设 touch-action: manipulation；松手立即切到结果态，支持时轻震 10ms；500ms 内的重复点按忽略。
@@ -55,9 +55,10 @@ order: 200
 .bad .btn{padding:1px 4px;font-size:7px;line-height:9px;color:#fff}
 .bad .del{background:#e03131}
 .bad .ok{background:#3b5bdb}
-/* 改后：热区撑到 44（虚线框），头像、名字、副标题包成一个链接，图标热区间隔 8，删除远离保存 */
+/* 改后：热区撑到 44（虚线框），头像、名字、副标题包成一个链接，列表行的热区上下相接，图标热区间隔 8，删除远离保存 */
 .good .hit{outline-color:#1f9d61}
-.good .lk{display:flex;flex:1;align-items:center;gap:3px;min-width:0;height:16px;padding:0 2px;margin-left:-2px}
+.good .row{padding:0 3px}
+.good .lk{display:flex;flex:1;align-items:center;gap:3px;min-width:0;height:22px;padding:0 2px;margin-left:-2px}
 .good .ic{width:14px;height:14px;margin-left:3px}
 .good .bar{justify-content:space-between}
 .good .del{height:16px;padding:0 3px;line-height:16px;color:#5b616e}

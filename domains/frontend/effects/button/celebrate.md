@@ -1,7 +1,7 @@
 ---
 zh: 完成庆祝
 en: Completion confetti
-aka: 点击爆散 撒花 彩带 粒子爆开
+aka: 点击爆散 撒花 彩带 粒子爆开 彩纸 庆祝特效 confetti
 order: 110
 ---
 

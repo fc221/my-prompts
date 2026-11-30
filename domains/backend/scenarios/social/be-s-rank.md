@@ -58,6 +58,6 @@ ZREVRANGE rank:sales:20261029 0 99 WITHSCORES
 ZREVRANK rank:sales:20261029 store:21
 # (integer) 6 → 第 7 名
 # 同分先到先得：真实分 × 10^8 + 距结束秒数
-` }]), { title: '排行榜 · 有序集合' });
+` }]), { title: '有序集合' });
 }
 </script>

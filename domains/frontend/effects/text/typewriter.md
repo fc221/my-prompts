@@ -1,6 +1,7 @@
 ---
 zh: 打字机文字
 en: Typewriter text
+aka: 打字机 逐字打出 typewriter
 order: 10
 tab: 打字机
 ---

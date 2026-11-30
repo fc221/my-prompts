@@ -64,6 +64,6 @@ export default function demo(root) {
     marks: { B3: 'acc', G5: 'bad', F3: 'good' },
     tabs: ['日记账', '科目表', '汇总'],
     freeze: true,
-  }), { title: '现金日记账 · 全年一张表加月份列，余额 = 上一行余额 + 收入 − 支出', min: 0.45 });
+  }), { title: '全年一张表加月份列，余额 = 上一行余额 + 收入 − 支出', min: 0.45 });
 }
 </script>

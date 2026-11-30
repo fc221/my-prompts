@@ -1,6 +1,7 @@
 ---
 zh: 文字乱码解码
 en: Text scramble
+aka: 乱码解码 文字解码 解码动画
 order: 110
 ---
 

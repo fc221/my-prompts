@@ -78,6 +78,6 @@ enum OrderStatus {
 // UNAVAILABLE → 503，幂等方法才重试
 // DEADLINE_EXCEEDED → 504
 ` },
-  ]), { title: 'gRPC 与 Protobuf · 字段编号永不修改、永不复用' });
+  ]), { title: '字段编号永不修改、永不复用' });
 }
 </script>

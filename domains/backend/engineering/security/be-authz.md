@@ -53,6 +53,6 @@ export default function demo(root) {
     [1, 2, 'WHERE 带归属'],
     [2, 1, '0 行：别部门的单', 'r'],
     [1, 0, '统一返回 404', 'rx'],
-  ]), { title: '权限模型 · 查询带上 tenant_id 和可见部门' });
+  ]), { title: '查询带上 tenant_id 和可见部门' });
 }
 </script>

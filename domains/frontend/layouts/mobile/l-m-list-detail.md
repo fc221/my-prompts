@@ -1,6 +1,7 @@
 ---
 zh: 列表 → 详情
 en: List to detail
+aka: 返回停在原位置 返回保位
 order: 30
 ---
 

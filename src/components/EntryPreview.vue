@@ -26,15 +26,11 @@ const snippet = computed(() => props.entry.prompt.replace(/\s+/g, ' ').slice(0, 
   <div v-else class="doc" :class="{ big }">
     <div class="paper">
       <template v-if="isChecklist || isNotes">
-        <p v-if="isNotes" class="kicker">要点</p>
         <p v-for="(r, i) in lines" :key="i" class="ck">
           <span :class="isChecklist ? 'box' : 'dot'" aria-hidden="true" />{{ r }}
         </p>
       </template>
-      <template v-else>
-        <p class="kicker">提示词模板</p>
-        <p class="snip">{{ snippet }}…</p>
-      </template>
+      <p v-else class="snip">{{ snippet }}…</p>
     </div>
   </div>
 </template>
@@ -60,12 +56,6 @@ const snippet = computed(() => props.entry.prompt.replace(/\s+/g, ' ').slice(0, 
   align-content: start;
   gap: 4px;
   overflow: hidden;
-}
-.kicker {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 12px;
-  letter-spacing: 0.08em;
 }
 .snip {
   margin: 0;

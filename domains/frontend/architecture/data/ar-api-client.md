@@ -24,7 +24,7 @@ fetch 和 axios 混用，各处自己拼地址、自己处理 401；要统一加
 ## 要点
 
 - 分两层：src/api/client.ts 放唯一的客户端实例（原生 fetch 封装、ofetch、ky、axios 选一个）；每个资源一组函数，放 src/api/<资源>.ts 或 src/features/<领域>/api.ts，命名用动词加资源：listOrders、getOrder、createOrder、updateOrder、cancelOrder。
-- src/api 以外不出现 fetch、axios 调用和接口路径字符串；用 ESLint 的 no-restricted-imports 和 no-restricted-globals 在其他目录报错。
+- src/api 和各领域的 api.ts 以外不出现接口路径字符串，fetch、axios 只在请求层的客户端里调用；用 ESLint 的 no-restricted-imports 和 no-restricted-globals 在其他目录报错。
 - 统一配置：baseURL 读环境变量；默认超时 10 秒，上传和导出单独放宽；每个请求带 X-Request-Id 并在错误里带回；查询参数里数组的格式（status=a,b 还是 status=a&status=b）和后端约定一次，全项目一致。
 - 错误归一：非 2xx、网络错误、超时，以及“HTTP 200 但业务码失败”的响应，都转成同一个 ApiError，带 status、code、message、details、requestId；上层只认这一种错误。
 - 每个 API 函数接受可选的 signal 并传给底层（fetch 和 axios 都支持 AbortSignal），缓存层切换条件时用它中止旧请求。
@@ -52,6 +52,6 @@ export default function demo(root) {
     { t: '调用方', items: ['useOrderList', 'OrderListPanel'], note: '只调 API 函数，不写路径' },
     { t: 'API 函数', items: ['listOrders', 'getOrder', 'cancelOrder'], note: 'src/api/orders.ts，接受 signal' },
     { t: 'client.ts', items: ['加头', '解包 data', '归一 ApiError', '401 回调'], note: '唯一出口：超时 10 秒，带 X-Request-Id', acc: true },
-  ], { arrow: 'src/api 以外不出现 fetch' }), { title: '请求层封装 · 只有一个出口' });
+  ], { arrow: 'src/api 以外不出现 fetch' }), { title: '只有一个出口' });
 }
 </script>

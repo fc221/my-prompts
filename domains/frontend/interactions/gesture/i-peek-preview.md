@@ -1,6 +1,7 @@
 ---
 zh: 长按托起看一眼
 en: Press to peek
+aka: 长按菜单 长按快捷菜单 长按预览
 order: 100
 ---
 

@@ -1,6 +1,7 @@
 ---
 zh: 卡片
 en: Card
+aka: 卡片网格 等分网格 card
 order: 40
 ---
 

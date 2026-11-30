@@ -18,7 +18,7 @@ order: 50
 
 ## 要点
 
-- 用组件库的结果页或警示条拼，行为按下面的要求：区块级用 Element Plus el-result icon="error"（extra 插槽放 el-button :loading）、Naive UI n-result status="error"（footer 插槽放 n-button :loading）、Ant Design Vue a-result status="error"（extra 插槽放 a-button :loading）；行内或窄条用 el-alert type="error"（title、description、:closable="false"）、n-alert type="error"（title、:closable="false"）、a-alert type="error"（message、description，重试放 action 插槽）
+- 用组件库的结果页或警示条拼：区块级用 Element Plus el-result icon="error"（extra 插槽放 el-button :loading）、Naive UI n-result status="error"（footer 插槽放 n-button :loading）、Ant Design Vue a-result status="error"（extra 插槽放 a-button :loading）；行内或窄条用 el-alert type="error"（title、description、:closable="false"）、n-alert type="error"（title、:closable="false"）、a-alert type="error"（message、description，重试放 action 插槽）
 - 文案三段：失败类型（网络、服务、超时）+ 下一步 + 错误或请求编号，方便反馈；不只写“出错了”
 - 只替换出错的那块，其余区块照常，已加载的数据和已填写的内容保留；整页失败才用「404 与异常页」
 - 重试按钮进入 loading，期间不重复发请求；成功后直接换成内容，不再闪一下空状态

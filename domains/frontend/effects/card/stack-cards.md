@@ -1,6 +1,7 @@
 ---
 zh: 叠卡展开
 en: Stacked cards expand
+aka: 堆叠卡片 卡片堆
 order: 50
 ---
 

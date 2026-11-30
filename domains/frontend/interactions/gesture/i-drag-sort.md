@@ -1,6 +1,7 @@
 ---
 zh: 拖拽排序
 en: Drag to reorder
+aka: 拖动排序 拖放 sortable
 order: 10
 tab: 排序
 ---

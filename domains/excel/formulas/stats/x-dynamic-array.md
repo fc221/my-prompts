@@ -62,6 +62,6 @@ export default function demo(root) {
     fx: ['F2', '=SORT(UNIQUE(订单[门店]))'],
     marks: { F2: 'acc', F3: 'acc', F4: 'acc', G2: 'acc', G3: 'acc', G4: 'acc' },
     freeze: true,
-  }), { title: '动态数组 · F2 一个公式溢出整列，G2 =SUMIFS(订单[金额],订单[门店],F2#)', min: 0.45 });
+  }), { title: 'F2 一个公式溢出整列，G2 =SUMIFS(订单[金额],订单[门店],F2#)', min: 0.45 });
 }
 </script>

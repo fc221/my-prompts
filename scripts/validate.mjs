@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 知识库数据校验。字段定义见 src/types.ts。
 // 用法：
-//   node scripts/validate.mjs                                   数据检查：字段、id、禁用词、wire 网格、目录结构（放错位置、认不出的文件、缺 _category.md 等）
+//   node scripts/validate.mjs                                   数据检查：字段、id、禁用词、wire 网格和 kind、目录结构（放错位置、认不出的文件、缺 _category.md 等）
 //   node scripts/validate.mjs --browser frontend.layouts        先 npm run build，再用无头 Chrome 打开 dist/index.html 的该板块，挂载全部示例，报告 JS 错误和空白示例
 //     --shots <目录>     逐卡截图（每张卡一张 png）
 //     --detail           截详情抽屉里的大示例
@@ -21,7 +21,7 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildDomains, parseDemoHtml, splitExtras } from '../src/adapter/index.ts';
+import { buildDomains, parseDemoHtml, splitExtras } from '../src/adapter/content.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -89,6 +89,9 @@ const strOf = (v) =>
     : typeof v === 'object' && v
       ? Object.values(v).map(strOf).join(' ')
       : String(v ?? '');
+const KINDS = new Set(
+  [...readFileSync(join(root, 'src/types.ts'), 'utf8').matchAll(/^  \| '([a-z]+)'/gm)].map((m) => m[1]),
+);
 const checkWire = (w, where) => {
   if (!w || !Array.isArray(w.areas) || typeof w.boxes !== 'object')
     return errors.push(`${where}：wire 需要 areas 数组和 boxes 对象`);
@@ -98,11 +101,16 @@ const checkWire = (w, where) => {
   for (const [k, v] of Object.entries(w.boxes)) {
     if (!names.has(k)) errors.push(`${where}：boxes.${k} 没出现在 areas 里`);
     if (!/^[a-z][a-z0-9]*$/i.test(k)) errors.push(`${where}：区域名 ${k} 只能用字母数字`);
+    for (const b of [v, v?.pop?.box])
+      if (b?.kind && !KINDS.has(b.kind))
+        errors.push(`${where}：boxes.${k} 的 kind“${b.kind}”不在 src/types.ts 的 MockKind 里`);
     if (v && typeof v === 'object' && v.inner) checkWire(v.inner, `${where}.${k}`);
   }
   if (w.drawer) {
     const b = w.drawer.box;
     if (!w.drawer.size || !b) errors.push(`${where}.drawer：需要 size 和 box`);
+    else if (b.kind && !KINDS.has(b.kind))
+      errors.push(`${where}.drawer：kind“${b.kind}”不在 src/types.ts 的 MockKind 里`);
     else if (typeof b === 'object' && b.inner) checkWire(b.inner, `${where}.drawer`);
   }
   const widths = cells.map((r) => r.length);

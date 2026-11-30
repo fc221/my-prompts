@@ -24,10 +24,10 @@ order: 100
 ## 要点
 
 - 用组件库的树：展示用 Element Plus el-tree、Naive UI n-tree、Ant Design Vue a-tree；放进下拉选值用 el-tree-select、n-tree-select、a-tree-select
-- 三种用法只差节点前面的标记：展示不加；单选点行选中，输入框写完整路径；多选加复选框（Element Plus show-checkbox，Naive UI checkable，Ant Design Vue treeCheckable）
+- 三种用法只差节点前面的标记：展示不加；单选点行选中，输入框写完整路径；多选加复选框（Element Plus show-checkbox，Naive UI checkable，Ant Design Vue a-tree 用 checkable、a-tree-select 用 treeCheckable）
 - 多选的标签按部门收：Naive UI check-strategy="parent"，Ant Design Vue showCheckedStrategy=SHOW_PARENT；Element Plus 没有现成策略，提交时用 getCheckedNodes 自己按部门收。全选一个标签，部分选中一个标签加计数“客服中心 19/20”，子项不展开成标签
 - 框固定一行，放不下收成 +N：Element Plus collapse-tags，Naive UI max-tag-count="responsive"，Ant Design Vue maxTagCount
-- 节点多时打开 filterable，命中时组件会展开路径；按需加载用 lazy + load、on-load、loadData，勾选未加载的父节点直接记成整部门
+- 节点多时打开搜索（Element Plus、Naive UI filterable，Ant Design Vue showSearch），命中时组件会展开路径；按需加载用 lazy + load、on-load、loadData，勾选未加载的父节点直接记成整部门
 - 提交的值和后端对齐：整部门传部门编号，之后新建的小组自动包含；大部分选中传“部门 + 排除项”；少量选中传小组编号
 - 父节点三态、键盘和读屏由组件负责；只有自己写树时才按 role="tree"、aria-checked="mixed" 做
 

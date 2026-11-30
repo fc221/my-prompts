@@ -18,7 +18,7 @@ order: 10
 
 ## 提示词
 
-给{长文章页}加「阅读进度条」：顶部固定一条 3px 高的品牌色细线，宽度随滚动进度从 0 增长到 100%；优先用 CSS 滚动驱动动画（animation-timeline: scroll()），不支持时用 requestAnimationFrame 读取滚动位置；对读屏隐藏。
+给{长文章页}加「阅读进度条」：顶部固定一条 3px 高的品牌色细线，用 transform: scaleX（transform-origin 在左侧）随滚动进度从 0 到 1，不改 width；优先用 CSS 滚动驱动动画（animation-timeline: scroll()），不支持时用 requestAnimationFrame 读取滚动位置；对读屏隐藏。
 
 ## 示例
 

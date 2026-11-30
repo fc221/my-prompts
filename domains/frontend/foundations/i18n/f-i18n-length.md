@@ -1,6 +1,7 @@
 ---
 zh: 译文变长
 en: Text expansion
+aka: 按钮挤爆 长译文 文字溢出
 order: 10
 ---
 

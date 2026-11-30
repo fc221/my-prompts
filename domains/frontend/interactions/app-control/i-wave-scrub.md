@@ -1,6 +1,7 @@
 ---
 zh: 波形进度条
 en: Waveform seek bar
+aka: 进度拖动 音频进度
 order: 80
 ---
 

@@ -1,7 +1,7 @@
 ---
 zh: 筛选时卡片流动重排
 en: Filter reflow animation
-aka: FLIP 动画 列表重排动画 卡片补位 筛选过渡 View Transitions
+aka: FLIP 动画 列表重排动画 卡片补位 筛选过渡 View Transitions 布局动画
 order: 70
 ---
 
@@ -29,7 +29,7 @@ FLIP 的顺序是固定的：先量旧位置（First），把布局直接改成�
 - 只动 transform 和 opacity；列数变化导致卡片尺寸变时，只做位移，宽度直接到位，文字不被拉伸。
 - 行数变少时给网格留最小高度，下面的内容不跟着跳。
 - 卡片超过约 60 张时只动可视区里的，其余直接到位。
-- View Transitions 写法代码更少：document.startViewTransition(() => 更新列表)，每张卡一个唯一的 view-transition-name，同样要先判断支持。连续切换时上一轮会直接跳到终点，打断手感不如 FLIP。
+- View Transitions 写法代码更少：document.startViewTransition(() => 更新列表)，每张卡一个唯一的 view-transition-name；三大浏览器内核从 2025 年 10 月起都已支持，更旧的版本判断不支持后直接切换。连续切换时上一轮会直接跳到终点，打断手感不如 FLIP。
 - 降级：两种 API 都不支持、或减少动态效果时直接切换。
 - 筛选按钮用 aria-pressed，切换后用 role="status" 播报“设计，4 张”；焦点所在的卡被筛掉时，焦点移回筛选按钮。
 

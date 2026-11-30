@@ -59,6 +59,6 @@ for (let i = x; i < x + width; i += 180)
   for (let j = y; j < y + height; j += 180)
     page.drawText(wm, { x: i, y: j, size: 20, font,
       opacity: 0.12, rotate: degrees(30) })
-` }]), { title: '加水印 · 威慑和追溯，不是访问控制' });
+` }]), { title: '威慑和追溯，不是访问控制' });
 }
 </script>

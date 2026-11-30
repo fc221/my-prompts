@@ -1,6 +1,7 @@
 ---
 zh: 加载指示
 en: Spinner / Loading
+aka: 转圈 加载中 loading
 order: 10
 ---
 
@@ -19,15 +20,15 @@ order: 10
 ## 要点
 
 - 用组件库的加载指示：Element Plus v-loading 指令（element-loading-text，全屏用 ElLoading.service({ fullscreen, lock, text })）、Naive UI n-spin 包住内容（show、description、size、delay）、Ant Design Vue a-spin 包住内容（spinning、tip、size、delay）；按钮里直接用 el-button / n-button / a-button 的 loading
-- 按钮提交：loading 置 true，文案改“保存中…”，宽度不变；完成后恢复并给结果；提交函数里自己防重复，不依赖按钮状态，见「防重复提交」
+- 按钮提交：点击的同一帧就锁定并把文案改成“保存中…”，防连点等不得；转圈图形可以晚 200–300ms 再出现，宽度不变；完成后恢复并给结果；提交函数里自己防重复，不依赖按钮状态，见「防重复提交」
 - 区域刷新保留旧内容：用 v-loading / n-spin / a-spin 包住区块，旧内容半透明盖一层转圈；不用全屏遮罩挡住整页，一个区域同一时间只有一个加载指示
-- 什么时候出现：请求超过 200 至 300ms 才显示，Naive UI、Ant Design Vue 用 delay，a-button 的 loading 可传 { delay }；Element Plus 没有延迟选项，自己延迟再置 true。一旦出现至少保持 400ms，避免一闪而过
+- 什么时候出现：区域刷新的请求超过 200–300ms 才显示转圈，Naive UI n-spin、Ant Design Vue a-spin 用 delay；Element Plus 没有延迟选项，自己延迟再置 true。按钮上只延迟图形、不延迟锁定：a-button 的 loading 可传 { delay }，传了以后锁定和文案仍在点击时自己做。一旦出现至少保持 400ms，避免一闪而过
 - 列表底部“加载更多”：小号转圈配“正在加载…”，到底显示“没有更多了”，失败显示“加载失败，重试”，见「无限滚动与加载更多」
 - 首次加载整块内容用「骨架屏」，能算出进度用「进度条」，转圈只管短时等待
 
 ## 提示词
 
-在{提交按钮 / 卡片刷新 / 列表加载更多}用加载指示：用项目组件库自带的（Element Plus 按钮 el-button :loading、区域 v-loading 加 element-loading-text；Naive UI n-button :loading、区域 n-spin :show 加 description；Ant Design Vue a-button :loading、区域 a-spin :spinning 加 tip），不手写转圈。按钮加载时文案改“{动作}中…”，宽度不变，完成后恢复并给结果，提交函数里防重复；区域刷新用 spin 包住区块保留旧内容，不用全屏遮罩；列表底部小号转圈配“正在加载…”，到底显示“没有更多了”，失败显示“加载失败，重试”；请求超过 300ms 才显示（delay 属性，Element Plus 自己延迟）、出现后至少保持 400ms；同一区域只有一个加载指示。
+在{提交按钮 / 卡片刷新 / 列表加载更多}用加载指示：用项目组件库自带的（Element Plus 按钮 el-button :loading、区域 v-loading 加 element-loading-text；Naive UI n-button :loading、区域 n-spin :show 加 description；Ant Design Vue a-button :loading、区域 a-spin :spinning 加 tip），不手写转圈。按钮点下的同一帧锁定并把文案改成“{动作}中…”，转圈图形可以晚 200–300ms 出现，宽度不变，完成后恢复并给结果，提交函数里防重复；区域刷新用 spin 包住区块保留旧内容，不用全屏遮罩；列表底部小号转圈配“正在加载…”，到底显示“没有更多了”，失败显示“加载失败，重试”；区域刷新的请求超过 300ms 才显示转圈（n-spin / a-spin 的 delay，Element Plus 自己延迟）、出现后至少保持 400ms；同一区域只有一个加载指示。
 
 ## 示例
 

@@ -68,6 +68,6 @@ export default function demo(root) {
     marks,
     tabs: ['任务表', '统计', '归档', '参数'],
     freeze: true,
-  }), { title: '任务清单 · 今天 10-30，逾期标红、3 天内到期标黄、完成划掉', min: 0.45 });
+  }), { title: '今天 10-30，逾期标红、3 天内到期标黄、完成划掉', min: 0.45 });
 }
 </script>

@@ -1,6 +1,7 @@
 ---
 zh: 轮播
 en: Carousel
+aka: 轮播图 走马灯 swiper carousel
 order: 140
 ---
 
@@ -18,8 +19,8 @@ order: 140
 
 ## 要点
 
-- 用组件库的轮播：Element Plus el-carousel + el-carousel-item（autoplay、interval、arrow、indicator-position、trigger、type="card"、pause-on-hover、change 事件）、Naive UI n-carousel（autoplay、interval、show-arrow、show-dots、dot-type、draggable、keyboard、slides-per-view、space-between、centered-slides、on-update:current-index）、Ant Design Vue a-carousel（autoplay、dots、dotPosition、effect、afterChange；没有现成箭头，自己放两个按钮调它的 prev() / next()）；不手写滚动容器和吸附
-- 3–5 张；上一张 / 下一张按钮和位置指示：Element Plus arrow="always"，Naive UI show-arrow，Ant Design Vue 自己放；圆点用组件的指示器，“2 / 4”文字用 change / on-update:current-index / afterChange 给的索引写
+- 用组件库的轮播：Element Plus el-carousel + el-carousel-item（autoplay、interval、arrow、indicator-position、trigger、type="card"、pause-on-hover、change 事件）、Naive UI n-carousel（autoplay、interval、show-arrow、show-dots、dot-type、draggable、keyboard、slides-per-view、space-between、centered-slides、on-update:current-index）、Ant Design Vue a-carousel（autoplay、dots、dotPosition、effect、afterChange、arrows；箭头样式用 prevArrow / nextArrow 插槽）；不手写滚动容器和吸附
+- 3–5 张；上一张 / 下一张按钮和位置指示：Element Plus arrow="always"，Naive UI show-arrow，Ant Design Vue arrows；圆点用组件的指示器，“2 / 4”文字用 change / on-update:current-index / afterChange 给的索引写
 - 默认不自动播放：Element Plus 默认 autoplay 为 true、间隔 3000，要显式 :autoplay="false"；Naive UI、Ant Design Vue 默认关。确需自动播放时 interval ≥ 5000，悬停、聚焦时暂停（Element Plus pause-on-hover 默认开），并有可见的暂停按钮
 - 露出下一张的一部分提示可滑：Naive UI slides-per-view="auto" + space-between + centered-slides，Element Plus type="card"；Ant Design Vue 没有现成的
 - 触屏滑动和一次翻一张由组件处理：Naive UI 鼠标拖还要开 draggable，键盘开 keyboard；Element Plus 文档里没有手势属性，手机端先验证能否滑动
@@ -28,7 +29,7 @@ order: 140
 
 ## 提示词
 
-为{商品图 / 推荐卡片}做「轮播」，{3–5} 张：用项目组件库自带的轮播（Element Plus el-carousel :autoplay="false" arrow="always" + el-carousel-item；Naive UI n-carousel show-arrow show-dots draggable keyboard；Ant Design Vue a-carousel dots + 自己放的上一张 / 下一张按钮调 prev() / next()），不手写滚动容器。有上一张 / 下一张按钮和“2 / 4”位置文字（用 change / on-update:current-index / afterChange 的索引写）；露出下一张一部分暗示可滑（Naive UI slides-per-view="auto" + space-between，Element Plus type="card"）；默认不自动播放，若需要则 interval 5000 以上，悬停或聚焦时暂停，并有可见的暂停按钮；减少动态效果时不自动播放；重要信息不要放在第 2 张以后；如需背景随当前一张换色，主色预先写在数据里，文字在每种底色上都满足对比度。
+为{商品图 / 推荐卡片}做「轮播」，{3–5} 张：用项目组件库自带的轮播（Element Plus el-carousel :autoplay="false" arrow="always" + el-carousel-item；Naive UI n-carousel show-arrow show-dots draggable keyboard；Ant Design Vue a-carousel dots arrows），不手写滚动容器。有上一张 / 下一张按钮和“2 / 4”位置文字（用 change / on-update:current-index / afterChange 的索引写）；露出下一张一部分暗示可滑（Naive UI slides-per-view="auto" + space-between，Element Plus type="card"）；默认不自动播放，若需要则 interval 5000 以上，悬停或聚焦时暂停，并有可见的暂停按钮；减少动态效果时不自动播放；重要信息不要放在第 2 张以后；如需背景随当前一张换色，主色预先写在数据里，文字在每种底色上都满足对比度。
 
 ## 示例
 

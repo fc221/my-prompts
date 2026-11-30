@@ -80,6 +80,6 @@ export default function demo(root) {
       freeze: true,
       tabs: ['销售明细', '汇总'],
     }),
-  ], { title: '一维表 · 小计和二维报表交给透视表生成', min: 0.45 });
+  ], { title: '小计和二维报表交给透视表生成', min: 0.45 });
 }
 </script>

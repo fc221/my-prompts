@@ -57,6 +57,6 @@ export default function demo(root) {
     { t: 'PATCH', items: ['部分更新', '设值幂等，“减 1”不幂等'] },
     { t: 'DELETE', items: ['删除', '幂等 · 再删可回 404'] },
     { t: '自动重试', items: ['GET HEAD PUT DELETE', '带键的 POST · 最多 3 次'], dash: true },
-  ], { cols: 3, note: '幂等看服务端状态：第二次 DELETE 回 404，但不再回滚库存' }), { title: '方法与幂等' });
+  ], { cols: 3, note: '幂等看服务端状态：第二次 DELETE 回 404，但不再回滚库存' }));
 }
 </script>

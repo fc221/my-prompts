@@ -1,6 +1,7 @@
 ---
 zh: 下拉刷新
 en: Pull to refresh
+aka: 下拉更新 pull to refresh
 order: 70
 ---
 

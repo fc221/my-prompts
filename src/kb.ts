@@ -1,5 +1,5 @@
 import type { Demo, Domain, KbEntry, Section, Wire } from './types';
-import { buildDomains } from './adapter';
+import { buildDomains } from './adapter/content';
 
 // 按目录自动发现内容（约定见 src/adapter/content.ts）：文件放进去就会出现，不用在任何地方登记。
 // import.meta.glob 的参数必须写成字面量，Vite 在构建时静态分析；条目文件由 vite.config.ts 的 kb-content 插件按 ?entry / ?demo / ?wire 拆开
@@ -90,12 +90,13 @@ export const matches = (e: KbEntry, q: string): boolean => {
 export const matchesAny = (e: KbEntry, q: string): boolean =>
   matches(e, q) || (kids.get(e.id) ?? []).some((c) => matches(c, q));
 
-/** 组合提示词：按领域、板块顺序排列，末尾附上涉及领域的通用要求 */
 // 单条复制：提示词 + 领域的通用要求（对比度、溢出这类底线单条里不会写，测试里不带它的生成结果容易出低级错误）
-export const fullPrompt = (e: KbEntry) => {
+/** 单条复制时附在提示词后面的那一段；领域没写通用要求时为空 */
+export const tailOf = (e: KbEntry) => {
   const t = domainOf(e.domain).tail;
-  return t ? `${e.prompt}\n\n通用要求（上面写了不同的具体做法时，以上面为准）：${t}` : e.prompt;
+  return t ? `通用要求（上面写了不同的具体做法时，以上面为准）：${t}` : '';
 };
+export const fullPrompt = (e: KbEntry) => [e.prompt, tailOf(e)].filter(Boolean).join('\n\n');
 
 // 组合提示词：先一句“我要做什么”（goal，没填就留占位），说明各项属于同一个产品、要合成一个整体，并列出本次涉及的全部占位方便一次填完；
 // 各项按板块顺序排；通用要求放最后，并写明某一项另有具体做法时以那一项为准（例如圆形扩散要用 clip-path）

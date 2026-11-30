@@ -1,7 +1,7 @@
 ---
-zh: 什么时候抽组件
+zh: 抽组件的时机
 en: When to extract a component
-aka: 组件复用 重复代码 抽象时机 万能组件 复制粘贴 不复用组件
+aka: 什么时候抽组件 组件复用 重复代码 抽象时机 万能组件 复制粘贴 不复用组件
 order: 70
 ---
 
@@ -52,6 +52,6 @@ export default function demo(root) {
   draw(root, flow([
     [{ t: '写新界面' }, { t: '先搜现有组件', note: '能用就用，差点加 variant' }, { t: '第 2 次出现', note: '先复制，两处注释互指', via: '没有' }],
     [{ t: '第 3 次出现' }, { t: '会因同一原因改？', note: '否：保持分开' }, { t: '抽成组件', note: '替换全部，删旧副本', via: '是', acc: true }],
-  ]), { title: '什么时候抽组件' });
+  ]));
 }
 </script>

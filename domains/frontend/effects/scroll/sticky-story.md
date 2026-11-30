@@ -1,7 +1,7 @@
 ---
 zh: 滚动钉住叙事
 en: Sticky scroll story
-aka: 滚动叙事 产品页滚动讲解 scrollytelling
+aka: 滚动叙事 产品页滚动讲解 scrollytelling 固定式滚动叙事 滚动绑定
 order: 60
 ---
 

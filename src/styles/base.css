@@ -17,15 +17,6 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 100ms; /* 颜色与透明度 */
   --dur: 160ms; /* 位移与变形；减少动态效果时归零 */
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-  }
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
 }
 
 * {

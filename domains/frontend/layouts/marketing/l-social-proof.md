@@ -1,6 +1,7 @@
 ---
 zh: 客户评价 / Logo 墙
 en: Logos & testimonials
+aka: 社会证明 用户评价 客户背书
 order: 80
 ---
 
