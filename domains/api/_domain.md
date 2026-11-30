@@ -2,7 +2,6 @@
 name: API
 icon: plug
 order: 3
-searchHint: 搜索 API 条目，如 分页、错误码、Webhook
 ---
 
 ## 说明

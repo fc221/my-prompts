@@ -1,6 +1,6 @@
 {
-  // 内容文件（domains/**）的类型检查：条目字段、布局示意图的 kind 等按 src/types.ts 严格检查；
-  // 示例里的 DOM 脚本放宽（不要求处处判空、标类型），写起来和普通网页脚本一样
+  // 内容里的 .ts（domains/frontend/_shared/ 的示例小工具）和内容解析代码的类型检查；
+  // DOM 脚本放宽（不要求处处判空、标类型），写起来和普通网页脚本一样
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "strict": false,

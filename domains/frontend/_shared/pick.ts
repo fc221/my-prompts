@@ -1,4 +1,4 @@
-// 「怎么选」条目的示例外壳：一排种类 + 当前种类的实物 + 一句适用场景
+// 选型类条目的示例外壳：一排种类 + 当前种类的实物 + 一句适用场景
 export interface PickItem {
   name: string;
   fit: string;
@@ -28,7 +28,11 @@ export function pick(root: any, items: PickItem[], label = '种类') {
     stage.innerHTML = items[i].html;
     fit.textContent = items[i].fit;
     items[i].init?.(stage);
-    btns[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // 只滚种类条自己：scrollIntoView 会连整页一起滚
+    const bar = btns[i].parentElement,
+      a = btns[i].getBoundingClientRect(),
+      c = bar.getBoundingClientRect();
+    bar.scrollLeft += a.left < c.left ? a.left - c.left : a.right > c.right ? a.right - c.right : 0;
     if (focus) btns[i].focus();
   };
   btns.forEach((b, i) => {

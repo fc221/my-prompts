@@ -104,9 +104,7 @@ watch(
           </section>
         </template>
         <div v-else class="empty">
-          <p>
-            <b>没有符合{{ conds }}的条目</b>换个关键词，或清除筛选看本板块全部条目。
-          </p>
+          <b>没有符合{{ conds }}的条目</b>
           <button type="button" class="btn" @click="clearFilters">清除筛选</button>
         </div>
         <p class="sr-only" role="status">{{ conds ? `符合${conds}的有 ${shown.length} 条` : '' }}</p>
@@ -271,17 +269,9 @@ watch(
   padding: var(--space-10) var(--space-4);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-card);
-  color: var(--text-secondary);
   text-align: center;
-  font-size: 14px;
-}
-.empty p {
-  margin: 0;
-  display: grid;
-  gap: var(--space-1);
 }
 .empty b {
-  color: var(--text-primary);
   font-size: 16px;
   line-height: 24px;
 }

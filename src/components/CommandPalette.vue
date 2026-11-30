@@ -99,7 +99,7 @@ window.addEventListener('keydown', (ev) => {
           ref="input"
           v-model="q"
           type="search"
-          placeholder="搜索全部领域的条目，空格分隔多个词"
+          placeholder="搜索全部条目"
           enterkeyhint="search"
           role="combobox"
           :aria-expanded="shown.length > 0"
@@ -130,9 +130,9 @@ window.addEventListener('keydown', (ev) => {
           >
         </li>
       </ul>
-      <p v-else class="none">没有找到“{{ q }}”，换个词试试，或少输几个字。</p>
-      <p class="hint">
-        <kbd>↑</kbd><kbd>↓</kbd> 选择　<kbd>↵</kbd> 打开详情　{{
+      <p v-else class="none">没有找到“{{ q }}”</p>
+      <p v-if="shown.length" class="hint">
+        {{
           results.length > shown.length
             ? `显示前 ${shown.length} 条，共 ${results.length} 条`
             : `共 ${results.length} 条`
@@ -246,10 +246,7 @@ li[aria-selected='true'] {
   font-size: 14px;
 }
 .hint {
-  display: flex;
   flex: none;
-  align-items: center;
-  gap: 4px;
   margin: 0;
   padding: var(--space-2) var(--space-4);
   border-top: 1px solid var(--border-subtle);

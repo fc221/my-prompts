@@ -7,7 +7,7 @@
 ```
 domains/
   frontend/                    领域：前端（另有 backend/、api/、pdf/、word/、excel/，结构相同）
-    _domain.md                 领域：名称、顺序、搜索提示；正文“## 说明”“## 通用要求”
+    _domain.md                 领域：名称、顺序、图标；正文“## 说明”“## 通用要求”
     _shared/                   示例共用的样式（.css）和小工具（.ts），下划线开头，不是板块
     layouts/                   板块：目录名就是板块 key
       _section.md              板块：名称、图标、颜色、顺序；正文是板块介绍
@@ -21,8 +21,7 @@ domains/
       admin/ …
     components/ effects/ interactions/ architecture/ foundations/ styles/ prompts/ checklists/
 src/
-  adapter/content.ts           解析和组装：把上面这些文件变成网页数据（网页和校验脚本共用）
-  adapter/index.ts             内容适配层 '#kb'，内容里的 .ts 文件从这里引类型
+  adapter/content.ts           解析和组装：把上面这些文件变成网页数据（网页、校验脚本和测试台共用）
   types.ts                     数据结构：条目、示例、布局示意图的字段
 scripts/
   validate.mjs                 校验数据和目录结构；--browser 在无头浏览器里挂载示例
@@ -179,6 +178,7 @@ export default function demo(root) {
 - 测试台会查文字有没有被裁切、有没有撑出自己的框。跑马灯、滑开露出按钮的列表项、横滑时露出半张的卡片这类故意裁切的效果，在裁切的容器上加 `data-clip`，测试台就跳过里面的文字。
 - 减少动态效果时，共用样式会给所有属性加一个极短的过渡，改完尺寸或位置马上测量会拿到旧值；需要“改完就量”的元素单独写 `transition: none`。
 - 挂载后最好自动演示一次，停在能说明效果的状态，缩略图才不会一片空白。
+- 示例靠画面本身看懂：不写复述条目名的标题，也不写“这里演示……”这类说明。只留画面上看不出来的操作提示（如“按住拖动”），一句以内。
 - 重播、模拟操作这类控制按钮用 `class="ctl"`，外观由宿主统一提供。其他 `<button>` 要自己写完整样式，不能露出浏览器默认的灰按钮。
 - 不引用外部资源（图片、字体、CDN）：照片用 CSS 渐变画，图标用内联 SVG。不用 `position: fixed`、`alert`、`eval`、`new Function`。
 - 定时器和 `requestAnimationFrame` 循环要在 `!root.host.isConnected` 时停止。
@@ -295,7 +295,6 @@ order: 90
 name: PDF
 icon: box
 order: 2
-searchHint: 搜索 PDF 条目，如 合并、加水印
 ---
 
 ## 说明
@@ -309,23 +308,23 @@ searchHint: 搜索 PDF 条目，如 合并、加水印
 
 条目 id 用领域自己的前缀（如 `pdf-`）。网页会自动发现新领域，它在侧栏里是一个可折叠的分组，板块列在分组下面；侧栏收起时整个领域只显示 `icon` 一个图标，悬停或点击弹出它的板块。
 
-## `#kb` 适配层
+## 内容解析
 
-网页只认 `src/types.ts` 里摊平后的数据，把目录里的文件变成这份数据的是 `src/adapter/content.ts`。`package.json` 的 `imports` 把 `'#kb'` 指到 `src/adapter/index.ts`，导出：
+网页只认 `src/types.ts` 里摊平后的数据，把目录里的文件变成这份数据的是 `src/adapter/content.ts`，网页、打包插件、校验脚本和测试台共用它：
 
-- `buildDomains`：按目录组装“领域 → 板块 → 分类 → 条目”，按 `order` 排序，给条目补上 `sec`、`cat`，结构问题收进 `problems`。网页加载器 `src/kb.ts` 和校验脚本共用它。
+- `buildDomains`：按目录组装“领域 → 板块 → 分类 → 条目”，按 `order` 排序，给条目补上 `sec`、`cat`，结构问题收进 `problems`。
 - `parseEntry`、`splitFrontmatter`、`splitSections`：解析条目 Markdown。
-- `splitExtras`：把条目文件拆成文字、`## 示例` 和 `## 示意图` 三部分；`parseDemoHtml`：再把示例拆成结构、样式和脚本。构建时由 `vite.config.ts` 里的 `kb-content` 插件按 `?entry` / `?demo` / `?wire` 三种查询调用，校验脚本和测试台也用它们。
-- 类型：`Entry`、`Demo`、`Wire`、`WireBox`、`MockKind` 等。内容里的 `.ts` 文件只从 `'#kb'` 引类型，不直接引用网页源码。
+- `splitExtras`：把条目文件拆成文字、`## 示例` 和 `## 示意图` 三部分；`parseDemoHtml`：再把示例拆成结构、样式和脚本。构建时由 `vite.config.ts` 里的 `kb-content` 插件按 `?entry` / `?demo` / `?wire` 三种查询调用。
+- `DEMO_HOST_CSS`：示例宿主的样式（尺寸容器、`.ctl` 控制按钮），网页和测试台用同一份。
 
-要给条目加一种新的段落，先改 `content.ts` 的 `splitExtras`，再在 `vite.config.ts`（插件）和 `scripts/validate.mjs`（目录扫描）里各加一处读取。
+要给条目加一种新的段落，先改 `splitExtras`，再在 `vite.config.ts`（插件）、`src/kb.ts`（加载）和 `scripts/validate.mjs`（目录扫描）里各加一处读取。
 
 ## TypeScript 约定
 
-- 内容里的 `.ts` 只有两种：布局示意图 `*.wire.ts` 和 `_shared/*.ts` 小工具。示例 HTML 里的脚本是普通 JS，不做类型检查。
+- 内容里的 `.ts` 只有 `_shared/*.ts` 小工具。条目里的示例脚本和 `## 示意图` 是普通 JS，不做类型检查；示意图的网格和 `kind` 由 `npm run check` 检查。
 - 校验脚本和测试台用 Node 直接运行 `.ts`，只能用能直接擦除的写法：类型用 `import type`，不用 `enum`、`namespace`、构造函数参数属性。
 - 本地文件 import 要写 `.ts` 后缀。
-- 内容里的 `.ts` 单独用 `tsconfig.domains.json` 做类型检查：`Wire` 的字段、`kind` 等结构严格检查；`_shared/` 里的 DOM 脚本放宽，不要求处处判空。
+- `_shared/*.ts` 和 `src/adapter/` 单独用 `tsconfig.domains.json` 做类型检查，DOM 脚本放宽，不要求处处判空。
 
 ## 内容约定
 
@@ -342,10 +341,10 @@ searchHint: 搜索 PDF 条目，如 合并、加水印
 ## 提交前自测
 
 ```
-npm run check                                                        # 字段、id、禁用词、示意图网格、目录结构（放错层级、认不出的文件、缺 _category.md、不认识的段落）
+npm run check                                                        # 字段、id、禁用词、示意图网格和 kind、目录结构（放错层级、认不出的文件、缺 _category.md、不认识的段落）
 npm run build                                                        # 网页和内容两套类型检查 + 打包
-npm run format                                                       # 统一代码格式；domains 下的 .md 和示例 .html 不参与（见 .prettierignore）
-node scripts/demo-harness.mjs domains/frontend/interactions/feedback/i-example.html /tmp/kb-demo [--tests 测试.mjs] [--reduce]   # 也可以传 .md 或整个分类目录
+npm run format                                                       # 统一代码格式；domains 下的 .md 不参与（见 .prettierignore）
+node scripts/demo-harness.mjs domains/frontend/interactions/feedback/i-example.md /tmp/kb-demo [--ids a,b] [--tests 测试.mjs] [--reduce] [--wait 1500]   # 也可以传整个分类目录
 node scripts/validate.mjs --browser frontend.interactions --shots /tmp/kb-shots --detail
 ```
 

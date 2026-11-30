@@ -14,7 +14,7 @@ const items = computed(() => state.picks.map((id) => byId.get(id)).filter((e) =>
     <div class="bar">
       <button type="button" class="toggle" :aria-expanded="open" aria-controls="tray-list" @click="open = !open">
         <span class="count">{{ state.picks.length }}</span>
-        <span class="tt">已选条目<small>合成一段提示词</small></span>
+        <span class="tt">已选条目</span>
         <AppIcon name="up" :size="16" class="chev" />
       </button>
       <button type="button" class="btn primary sm" @click="copy(combinePrompts(state.picks, state.goal))">
@@ -23,8 +23,7 @@ const items = computed(() => state.picks.map((id) => byId.get(id)).filter((e) =>
     </div>
     <div v-show="open" id="tray-list" class="list">
       <label class="goal"
-        ><span>我要做的是</span
-        ><input v-model="state.goal" type="text" placeholder="例如：订单管理后台的列表页（可不填）"
+        ><span>我要做的是</span><input v-model="state.goal" type="text" placeholder="例如：订单管理后台的列表页"
       /></label>
       <ul>
         <li v-for="e in items" :key="e!.id" :style="{ '--sec': sectionOf(e!).color ?? 'var(--accent)' }">
@@ -40,7 +39,6 @@ const items = computed(() => state.picks.map((id) => byId.get(id)).filter((e) =>
         <button type="button" class="btn ghost sm" @click="state.picks.splice(0)">
           <AppIcon name="trash" :size="16" />清空
         </button>
-        <span>按板块顺序合成，开头写清要做什么，末尾附通用要求</span>
       </div>
     </div>
   </div>
@@ -96,16 +94,9 @@ const items = computed(() => state.picks.map((id) => byId.get(id)).filter((e) =>
   font-variant-numeric: tabular-nums;
 }
 .tt {
-  display: grid;
   font-size: 14px;
   line-height: 22px;
   font-weight: 600;
-}
-.tt small {
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 20px;
-  font-weight: 400;
 }
 .chev {
   margin-left: auto;
@@ -206,12 +197,8 @@ li {
 }
 .foot {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
   border-top: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-size: 12px;
 }
 @media (max-width: 639px) {
   .tray {

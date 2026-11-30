@@ -27,8 +27,7 @@ src/
   components/              侧栏、顶栏、卡片、详情抽屉、组合面板、全局搜索、实时示例宿主、图标
   mock/                    布局示意图：WireMock（窗口框 + 手机框）、WireGrid（网格）、MockBlock（各种迷你界面）、infer（由标签推断画什么）
   styles/                  设计令牌（亮暗两套）、全局样式
-  adapter/content.ts       内容解析：条目 Markdown、示例 HTML、目录说明文件 → 网页数据（网页和校验脚本共用）
-  adapter/index.ts         内容适配层入口 '#kb'：解析函数和类型
+  adapter/content.ts       内容解析：条目 Markdown（文字、示例、示意图）、目录说明文件 → 网页数据（网页、校验脚本和测试台共用）
   types.ts                 数据结构
   kb.ts                    按目录自动发现 domains/ 下的内容、搜索、组合提示词
   state.ts                 当前领域与板块、详情、组合、主题，地址栏同步
@@ -36,16 +35,15 @@ domains/<领域>/
   _domain.md                     领域：名称、顺序、说明、通用要求
   <板块>/_section.md             板块：名称、图标、颜色、顺序、介绍
   <板块>/<分类>/_category.md     分类：名称、顺序
-  <板块>/<分类>/<id>.md          条目文字：一条一个文件，文件名就是条目 id
-                                 一条一个文件：文字、示意图（## 示意图）和实时示例（## 示例）都在这个 .md 里
+  <板块>/<分类>/<id>.md          条目：一条一个文件，文件名就是条目 id；文字、示意图（## 示意图）和实时示例（## 示例）都在里面
   _shared/                       示例共用的样式（.css）和小工具（.ts）
 scripts/
   validate.mjs             校验数据和目录结构；--browser 无头挂载示例并截图
   demo-harness.mjs         示例测试台：测一条或一个分类（不用打包）
   fragment.mjs             生成发布用片段
-vite.config.ts             打包成单文件；kb-demo 插件把示例 HTML 拆成结构、样式、脚本
+vite.config.ts             打包成单文件；kb-content 插件把条目 .md 拆成文字、示例、示意图三个模块
 tsconfig.json              网页代码的类型检查（严格）
-tsconfig.domains.json      内容里 .ts 的类型检查（示意图结构严格，共用脚本放宽）
+tsconfig.domains.json      内容里 .ts（_shared 小工具）和内容解析代码的类型检查（DOM 脚本放宽）
 ```
 
 文件放进对应目录就会出现在网页上，不用在任何地方登记；顺序按各文件头部的 `order`。

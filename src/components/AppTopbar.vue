@@ -22,7 +22,7 @@ defineEmits<{ picks: [] }>();
     </p>
     <button type="button" class="search" @click="state.paletteOpen = true">
       <AppIcon name="search" :size="16" />
-      <span class="ph">{{ domain.searchHint ?? '搜索条目' }}</span>
+      <span class="ph">搜索</span>
       <kbd>{{ mac ? '⌘' : 'Ctrl' }}</kbd
       ><kbd>K</kbd>
     </button>
@@ -156,7 +156,7 @@ defineEmits<{ picks: [] }>();
   .pl,
   .gh {
     display: none;
-  } /* 手机顶栏留给搜索，仓库入口在菜单底部和页脚 */
+  } /* 手机顶栏留给搜索，仓库入口在页脚 */
 }
 @media (pointer: coarse) {
   .search {

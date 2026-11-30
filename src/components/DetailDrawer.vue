@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // 详情：右侧抽屉（手机全屏）。预览、是什么 / 适合 / 不适合 / 注意、要点、提示词；底部可切上一条 / 下一条
 import { computed, nextTick, ref, watch } from 'vue';
-import { byId, byZh, casesOf, domainOf, fullPrompt, headOf, listed, REPO_URL, sectionOf } from '../kb';
+import { byId, byZh, casesOf, fullPrompt, headOf, listed, REPO_URL, sectionOf, tailOf } from '../kb';
 import { copy, openDetail, state, togglePick } from '../state';
 import AppIcon from './AppIcon.vue';
 import CaseTabs from './CaseTabs.vue';
@@ -142,8 +142,7 @@ function onBackdrop(ev: MouseEvent) {
             <button type="button" :aria-pressed="!floating" @click="floating = false">贴边</button>
             <button type="button" :aria-pressed="floating" @click="floating = true">卡片式</button>
           </div>
-          <span class="hint">{{ annotate ? '虚线框是各个区域，蓝色实线是这种布局的主体' : '关掉标注看页面原样' }}</span>
-          <button type="button" class="btn sm" @click="viewerOpen = true">
+          <button type="button" class="btn sm zoom" @click="viewerOpen = true">
             <AppIcon name="expand" :size="16" />放大查看
           </button>
         </div>
@@ -170,10 +169,11 @@ function onBackdrop(ev: MouseEvent) {
           </ul>
         </section>
         <section class="block">
-          <h3>提示词 <small>花括号里的内容换成你的场景</small></h3>
-          <div class="prompt">
-            <p ref="promptEl" v-html="mark(e.prompt)" />
-            <p v-if="domainOf(e.domain).tail" class="tail">复制时会在末尾附上通用要求：{{ domainOf(e.domain).tail }}</p>
+          <h3>提示词</h3>
+          <!-- 复制出去的就是框里这两段：提示词，加上领域的通用要求 -->
+          <div ref="promptEl" class="prompt">
+            <p v-html="mark(e.prompt)" />
+            <p v-if="tailOf(e)" class="tail">{{ tailOf(e) }}</p>
           </div>
         </section>
         <p class="src">
@@ -332,11 +332,8 @@ function onBackdrop(ev: MouseEvent) {
   gap: var(--space-3);
   margin-bottom: calc(-1 * var(--space-3));
 }
-.wire-tools .hint {
-  flex: 1;
-  min-width: 0;
-  color: var(--text-secondary);
-  font-size: 13px;
+.wire-tools .zoom {
+  margin-left: auto;
 }
 .info {
   display: grid;
@@ -353,17 +350,9 @@ function onBackdrop(ev: MouseEvent) {
   color: var(--text-primary);
 }
 .block h3 {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
   margin: 0 0 var(--space-3);
   font-size: 16px;
   line-height: 24px;
-}
-.block h3 small {
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 400;
 }
 .rules {
   margin: 0;
@@ -471,12 +460,6 @@ function onBackdrop(ev: MouseEvent) {
   }
   .d-demo.wire {
     height: 300px;
-  }
-  .wire-tools .hint {
-    display: none;
-  }
-  .wire-tools {
-    justify-content: space-between;
   }
   .df {
     padding: var(--space-3) var(--space-4);

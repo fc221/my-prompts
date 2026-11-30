@@ -2,7 +2,6 @@
 name: PDF
 icon: file
 order: 4
-searchHint: 搜索 PDF 条目，如 分页、发票、合并
 ---
 
 ## 说明

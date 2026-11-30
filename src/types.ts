@@ -1,4 +1,4 @@
-// 知识库数据结构：网页使用的摊平数据。内容作者写的是 src/adapter 里的 EntryInput 等（不用写 sec、cat），由 adaptDomain 转成这里的结构；校验见 scripts/validate.mjs。
+// 知识库数据结构：网页使用的摊平数据。内容作者写的是 domains/ 下的 Markdown（不用写 sec、cat），由 src/adapter/content.ts 的 buildDomains 组装成这里的结构；校验见 scripts/validate.mjs。
 
 /** 布局示意图里的一个区域：标签决定画什么迷你界面（也可用 kind 指定），acc 描边高亮主体，dark 深色块，inner 嵌套子网格 */
 export interface WireBox {
@@ -90,7 +90,6 @@ export interface Domain {
   /** 侧栏收起时分组的图标，见 src/components/AppIcon.vue */
   icon?: string;
   desc: string;
-  searchHint?: string;
   /** 组合提示词末尾附上的通用要求 */
   tail?: string;
   sections: Section[];

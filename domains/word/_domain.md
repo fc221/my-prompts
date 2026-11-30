@@ -2,7 +2,6 @@
 name: Word
 icon: doc
 order: 5
-searchHint: 搜索 Word 条目，如 公文格式、目录、申请书
 ---
 
 ## 说明

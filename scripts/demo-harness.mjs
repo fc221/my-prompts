@@ -39,7 +39,7 @@ const ids = opt('--ids', ''),
   reduce = args.includes('--reduce'),
   wait = +opt('--wait', '1500');
 mkdirSync(outDir, { recursive: true });
-const { parseDemoHtml, splitExtras } = await import(join(root, 'src/adapter/index.ts'));
+const { DEMO_HOST_CSS, parseDemoHtml, splitExtras } = await import(join(root, 'src/adapter/content.ts'));
 const target = resolve(dataFile);
 // 示例源码：条目 .md 里“## 示例”之后的内容
 const sourceOf = (md) => {
@@ -50,7 +50,7 @@ const mdFiles = statSync(target).isDirectory()
   ? readdirSync(target)
       .filter((f) => /^[^_].*\.md$/.test(f))
       .map((f) => join(target, f))
-  : [target.replace(/\.html$/, '.md')];
+  : [target];
 const sources = mdFiles.map((md) => [md, sourceOf(md)]).filter(([, s]) => s);
 const demos = sources.map(([md, s]) => {
   const d = parseDemoHtml(s.text, (h) => readFileSync(resolve(dirname(s.file), h), 'utf8'));
@@ -63,13 +63,10 @@ if (!demos.length) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// 与 src/components/DemoHost.vue 一致的宿主样式（控制按钮 .ctl 的统一外观）
-const CTL =
-  ':where(button).ctl{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#1f2937;font:500 13px/1 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06);transition:background-color .15s,border-color .15s}:where(button).ctl:hover{background:#f5f6f8;border-color:#c4cad4}:where(button).ctl:active{background:#eceff3}:where(button).ctl:focus-visible{outline:2px solid #2563eb;outline-offset:2px}';
 const page = `<!doctype html><meta charset="utf-8">
 <style>body{margin:0;padding:16px;background:#e9ecf1;font:13px system-ui,"PingFang SC",sans-serif}.row{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}.row h3{margin:0 0 6px;font-size:13px}.f{background:#f3f4f6;border:1px solid #d5d9e0;border-radius:10px;overflow:hidden}.f>div{height:100%}.c{width:330px;height:196px}.n{width:296px;height:196px}.d{width:700px;height:320px}</style><div id="out"></div>
 <script type="module">
-const CTL = ${JSON.stringify(CTL)};
+const HOST_CSS = ${JSON.stringify(DEMO_HOST_CSS)};
 const data = [];
 for (const d of ${JSON.stringify(demos)}) data.push({ id: d.id, demo: { html: d.html, css: d.css, js: d.script ? (await import(d.script)).default : undefined } });
 const tests = ${testsFile ? `(await import('/fs${resolve(testsFile)}')).default` : '{}'};
@@ -83,7 +80,7 @@ for (const e of list) {
   out.appendChild(row);
   for (const host of row.querySelectorAll('.host')) {
     const root = host.attachShadow({ mode: 'open' });
-    root.innerHTML = '<style>:host{display:block;height:100%;overflow:hidden;color-scheme:light;container-type:size}*{box-sizing:border-box}[hidden]{display:none!important}' + CTL + e.demo.css + '</style>' + e.demo.html;
+    root.innerHTML = '<style>' + HOST_CSS + e.demo.css + '</style>' + e.demo.html;
     try { e.demo.js?.(root); } catch (err) { window.__report.push(e.id + ' JS 挂载报错：' + err.message); }
   }
 }
