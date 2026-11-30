@@ -34,7 +34,7 @@ store 不是全局变量收纳箱。每加一个字段先过一遍「状态分�
 
 ## 提示词
 
-整理 {产品} 的全局状态库（{Pinia / Zustand / Redux Toolkit}），行为保持不变：
+整理{产品}的全局状态库（{Pinia / Zustand / Redux Toolkit}），行为保持不变：
 1. 列出所有 store 和字段，标出每个字段被哪些文件使用、属于哪一类；服务端数据、URL 状态、表单输入和只有一处在用的字段单独列出，准备迁走。
 2. 给出目标结构：按领域拆分的 store 列表（每个不超过 200 行），以及每个迁走字段的去向，等我确认。
 3. 按规则修改：Pinia 改为 setup 写法，组件解构用 storeToRefs；Zustand 调用处改为 selector，多字段用 useShallow；组件里直接给 store 字段赋值的改为调用 action。

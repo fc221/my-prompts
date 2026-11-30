@@ -91,9 +91,10 @@ export const matchesAny = (e: KbEntry, q: string): boolean =>
   matches(e, q) || (kids.get(e.id) ?? []).some((c) => matches(c, q));
 
 // 单条复制：提示词 + 领域的通用要求（对比度、溢出这类底线单条里不会写，测试里不带它的生成结果容易出低级错误）
-/** 单条复制时附在提示词后面的那一段；领域没写通用要求时为空 */
+const rawTail = (e: KbEntry) => sectionOf(e).tail ?? domainOf(e.domain).tail;
+/** 单条复制时附在提示词后面的那一段：板块写了通用要求用板块的，否则用领域的；都没有时为空 */
 export const tailOf = (e: KbEntry) => {
-  const t = domainOf(e.domain).tail;
+  const t = rawTail(e);
   return t ? `通用要求（上面写了不同的具体做法时，以上面为准）：${t}` : '';
 };
 export const fullPrompt = (e: KbEntry) => [e.prompt, tailOf(e)].filter(Boolean).join('\n\n');
@@ -107,7 +108,7 @@ export function combinePrompts(ids: string[], goal = ''): string {
     .map((id) => byId.get(id))
     .filter((e): e is KbEntry => !!e)
     .sort((a, b) => rank(a) - rank(b));
-  const tails = [...new Set(items.map((e) => domainOf(e.domain).tail).filter(Boolean))];
+  const tails = [...new Set(items.map(rawTail).filter(Boolean))];
   const holes = [...new Set(items.flatMap((e) => [...e.prompt.matchAll(/\{[^}]+\}/g)].map((m) => m[0])))];
   const fe = items.some((e) => e.domain === 'frontend'); // 有前端条目时按页面说，否则按功能说
   return (

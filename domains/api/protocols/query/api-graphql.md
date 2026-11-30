@@ -34,7 +34,7 @@ N+1 是默认行为：列表里每个订单都会去查一次门店，所以每�
 
 ## 提示词
 
-检查{服务}的 GraphQL schema 和 resolver 并改正。先读 schema 文件、resolver 和入口中间件，列出现状：命名是否统一、列表怎么分页、有没有深度和复杂度限制、哪些关联字段会产生 N+1、mutation 返回什么、错误怎么返回。
+检查{项目}的 GraphQL schema 和 resolver 并改正。先读 schema 文件、resolver 和入口中间件，列出现状：命名是否统一、列表怎么分页、有没有深度和复杂度限制、哪些关联字段会产生 N+1、mutation 返回什么、错误怎么返回。
 然后按以下规则改：
 1. 列表字段改为连接分页（first、after，返回 edges 和 pageInfo），first 默认 20、上限 100。
 2. 加查询深度上限 {深度上限} 层、复杂度上限 {复杂度上限} 分，超限在执行前拒绝，返回错误码 QUERY_TOO_COMPLEX。

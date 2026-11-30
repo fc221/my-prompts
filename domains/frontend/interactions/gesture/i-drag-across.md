@@ -2,7 +2,7 @@
 zh: 拖到另一列
 en: Cross-column drag
 aka: 看板拖拽 跨列移动
-order: 20
+order: 21
 of: i-drag-sort
 tab: 跨列
 ---

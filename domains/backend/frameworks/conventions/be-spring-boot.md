@@ -35,7 +35,7 @@ Spring Boot 4（Java 17+）服务的目录、分包和配置约定：主类放�
 
 ## 提示词
 
-在{服务名}（Spring Boot 4，Java 17+）里{新建业务模块 / 检查现有结构并纠正}，模块：{模块}（如订单、门店、会员）。
+在{项目}（Spring Boot 4，Java 17+）里{新建业务模块 / 检查现有结构并纠正}，模块：{模块}（如订单、门店、会员）。
 先读 pom.xml 或 build.gradle、主类所在的包、application*.yml 和一个现有业务包，确认 Spring Boot 是 3.x 还是 4.x（决定 starter 名和测试注解的 import）、用 JPA 还是 MyBatis、迁移工具是 Flyway 还是 Liquibase。按这套结构做：
 {{要点}}
 

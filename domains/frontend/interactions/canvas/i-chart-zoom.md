@@ -1,7 +1,7 @@
 ---
 zh: 滚轮缩放时间轴
 en: Zoomable time axis
-order: 40
+order: 41
 of: i-canvas-zoom
 tab: 时间轴
 ---

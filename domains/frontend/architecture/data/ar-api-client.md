@@ -34,7 +34,7 @@ fetch 和 axios 混用，各处自己拼地址、自己处理 401；要统一加
 
 ## 提示词
 
-统一 {产品} 前端的请求层，接口行为不变：
+统一{产品}前端的请求层，接口行为不变：
 1. 盘点：搜索所有 fetch、axios 等调用和硬编码的接口路径，列出位置、是否带鉴权头、超时、错误处理方式，以及直接在组件里发请求的地方。
 2. 在 src/api/client.ts 建立唯一的客户端（沿用项目已装的库）：baseURL 读环境变量，默认超时 10 秒，带 X-Request-Id；非 2xx、网络错误和业务失败码统一抛 ApiError（status、code、message、details、requestId）；支持 signal 取消；401 通过回调交给登录态模块。
 3. 按资源建 API 模块（{资源名，如 订单、门店、工单}），函数命名 listXxx / getXxx / createXxx / updateXxx / deleteXxx，返回解包后的业务数据。

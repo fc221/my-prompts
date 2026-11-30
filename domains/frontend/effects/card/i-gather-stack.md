@@ -1,7 +1,7 @@
 ---
 zh: 选中项飞入收纳堆
 en: Selection fly-to-stack
-order: 40
+order: 41
 ---
 
 ## 是什么

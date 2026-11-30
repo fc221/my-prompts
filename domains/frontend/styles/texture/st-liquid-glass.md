@@ -2,7 +2,7 @@
 zh: 液态玻璃
 en: Liquid glass
 aka: 液体玻璃 透镜玻璃 折射玻璃 lens glass refraction
-order: 70
+order: 71
 ---
 
 ## 是什么

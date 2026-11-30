@@ -27,7 +27,7 @@ order: 20
 
 ## 提示词
 
-为{项目}支持减少动态效果：在 @media (prefers-reduced-motion: reduce) 里把 --motion-distance、--motion-scale 等令牌归零，透明度和颜色过渡保留 160ms；关闭视差、自动轮播、循环装饰和逐字动画，入场直接显示最终状态；加载转圈继续转但放慢一半，骨架屏微光停止；JS 动画用 matchMedia 判断并监听切换；超过 5 秒的自动动画提供暂停按钮；开启该设置后逐页检查一遍。
+为{产品}支持减少动态效果：在 @media (prefers-reduced-motion: reduce) 里把 --motion-distance、--motion-scale 等令牌归零，透明度和颜色过渡保留 160ms；关闭视差、自动轮播、循环装饰和逐字动画，入场直接显示最终状态；加载转圈继续转但放慢一半，骨架屏微光停止；JS 动画用 matchMedia 判断并监听切换；超过 5 秒的自动动画提供暂停按钮；开启该设置后逐页检查一遍。
 
 ## 示例
 

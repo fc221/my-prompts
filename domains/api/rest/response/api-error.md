@@ -34,7 +34,7 @@ detail 是给人看的，文案会改；客户端的分支判断只认 code 或 
 
 ## 提示词
 
-把{服务名}的错误响应统一成 RFC 9457 Problem Details。先读全局异常处理、现有错误码定义和前端解析错误的代码；框架内置 Problem Details 的（Spring 的 ProblemDetail、ASP.NET Core 的 AddProblemDetails）直接开启，再按下面补扩展字段。
+把{项目}的错误响应统一成 RFC 9457 Problem Details。先读全局异常处理、现有错误码定义和前端解析错误的代码；框架内置 Problem Details 的（Spring 的 ProblemDetail、ASP.NET Core 的 AddProblemDetails）直接开启，再按下面补扩展字段。
 1. 所有 4xx、5xx 返回 Content-Type: application/problem+json，字段 type、title、status、detail、instance，扩展字段 code（全大写下划线）和 traceId；校验错误加 errors 数组，每项 field、code、message。
 2. 校验失败一次返回所有字段的错误。
 3. 500 的 detail 只写通用提示，异常详情只进日志，带同一个 traceId。

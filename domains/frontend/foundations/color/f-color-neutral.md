@@ -28,7 +28,7 @@ order: 20
 
 ## 提示词
 
-为{项目}定义中性色令牌：表面四层 surface-page / base / raised / overlay，相邻层只差约 2% 明度；文字四档 text-primary（≥ 7:1）、secondary（≥ 4.5:1）、placeholder、disabled（只给禁用控件）；边框三档 border-subtle / control（≥ 3:1）/ strong；中性色几乎纯灰，{是否加品牌色相}；暗色另给一套同名令牌；组件不写临时灰值。
+为{产品}定义中性色令牌：表面四层 surface-page / base / raised / overlay，相邻层只差约 2% 明度；文字四档 text-primary（≥ 7:1）、secondary（≥ 4.5:1）、placeholder、disabled（只给禁用控件）；边框三档 border-subtle / control（≥ 3:1）/ strong；中性色几乎纯灰，{是否加品牌色相}；暗色另给一套同名令牌；组件不写临时灰值。
 
 ## 示例
 

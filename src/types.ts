@@ -81,6 +81,8 @@ export interface Section {
   icon?: string;
   /** 板块色：图标块和卡片悬停描边 */
   color?: string;
+  /** 板块自己的通用要求：有就替换领域的那段，空字符串表示这个板块不附 */
+  tail?: string;
 }
 
 export interface Domain {

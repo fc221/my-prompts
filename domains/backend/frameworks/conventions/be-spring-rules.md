@@ -36,7 +36,7 @@ Spring Boot 代码里反复出现的写法约定：构造器注入、事务只�
 
 ## 提示词
 
-在{服务名}（Spring Boot 4）里{按约定实现新模块的 API / 审查现有代码并纠正}，模块：{模块}。
+在{项目}（Spring Boot 4）里{按约定实现新模块的 API / 审查现有代码并纠正}，模块：{模块}。
 先看构建文件确认 Spring Boot 是 3.x 还是 4.x，再读一个现有的 Controller 和 Service、全局异常处理类和统一返回结构，确认项目用 ProblemDetail 还是自定义返回体、DTO 转换用 MapStruct 还是手写，后面沿用同一种。按这些约定写：
 {{要点}}
 

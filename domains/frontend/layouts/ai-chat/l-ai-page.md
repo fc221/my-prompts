@@ -1,7 +1,7 @@
 ---
-zh: AI 对话页
+zh: AI 对话页排法
 en: AI chat page
-aka: 对话页布局 聊天页 AI 页面
+aka: AI 对话页 对话页布局 聊天页 AI 页面
 order: 5
 tab: 选型
 ---

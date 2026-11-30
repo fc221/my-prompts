@@ -36,7 +36,7 @@ React 项目里的简历、证书、小票、几页的报价单；数据已在�
 
 ## 提示词
 
-给 {产品} 加一个 {文档类型}（如会员权益卡、报价单）的 PDF 下载功能，用 @react-pdf/renderer，在 {浏览器端或 Node 服务端} 生成。
+给{项目}加一个 {文档类型}（如会员权益卡、报价单）的 PDF 下载功能，用 @react-pdf/renderer，在 {浏览器端或 Node 服务端} 生成。
 1. 先读现有组件和数据结构，PDF 组件单独放在 src/pdf/。
 2. 中文字体：Font.register 注册项目里的 TTF（常规和粗体各一个文件，不用可变字体）；用 Font.registerHyphenationCallback 把中文按单字拆开、英文单词保持整体，拿 300 字无空格的中文测换行。
 3. 页面 A4，页眉页脚用 fixed，页脚 Text 用 render 回调显示“第 X 页 / 共 Y 页”；明细行加 wrap=false，标题加 minPresenceAhead。

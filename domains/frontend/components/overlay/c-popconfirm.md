@@ -28,7 +28,7 @@ order: 50
 
 ## 提示词
 
-给{局部操作，如移除成员}加「气泡确认」：用项目组件库自带的气泡确认（Element Plus el-popconfirm width="240" confirm-button-type="danger"；Naive UI n-popconfirm :positive-button-props="{ type: 'error' }"；Ant Design Vue a-popconfirm ok-type="danger"），触发按钮放它的 reference / trigger / 默认插槽，不手写气泡和箭头。文案一句话说明对象和后果“{将 X 移出项目？移出后……}”（Ant Design Vue 拆成 title 和 description）；按钮“取消 / {动作}”都显式传文案，确认键用危险色，列表里的触发按钮用中性色；执行中确认键加载（okButtonProps / positive-button-props 的 loading；Element Plus 关闭后在行上显示加载），成功后从列表移除并在旁边说明；不可逆、影响大的操作改用「确认对话框（危险操作）」，可恢复的高频操作直接执行并给「操作后撤销」。
+给{局部操作，如 移除成员}加「气泡确认」：用项目组件库自带的气泡确认（Element Plus el-popconfirm width="240" confirm-button-type="danger"；Naive UI n-popconfirm :positive-button-props="{ type: 'error' }"；Ant Design Vue a-popconfirm ok-type="danger"），触发按钮放它的 reference / trigger / 默认插槽，不手写气泡和箭头。文案一句话说明对象和后果“{将 X 移出项目？移出后……}”（Ant Design Vue 拆成 title 和 description）；按钮“取消 / {动作}”都显式传文案，确认键用危险色，列表里的触发按钮用中性色；执行中确认键加载（okButtonProps / positive-button-props 的 loading；Element Plus 关闭后在行上显示加载），成功后从列表移除并在旁边说明；不可逆、影响大的操作改用「确认对话框（危险操作）」，可恢复的高频操作直接执行并给「操作后撤销」。
 
 ## 示例
 

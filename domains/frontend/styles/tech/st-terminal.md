@@ -2,7 +2,7 @@
 zh: 终端命令行
 en: Terminal
 aka: 命令行风 TUI CLI 黑客风 绿屏 磷光屏
-order: 30
+order: 31
 ---
 
 ## 是什么

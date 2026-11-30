@@ -34,7 +34,7 @@ order: 30
 ## 提示词
 
 给{项目}的{文档类型} PDF 加页眉页脚和页码，按项目现有的生成方式实现：
-1. 页眉：左侧 {页眉文字，如合同编号}，右侧 logo（高 6–8mm）；页脚：居中“第 X 页 / 共 Y 页”，左侧生成时间（yyyy-MM-dd HH:mm）。字号 8.5pt，颜色 #555，和正文之间留 4–6mm。
+1. 页眉：左侧 {页眉文字，如 合同编号}，右侧 logo（高 6–8mm）；页脚：居中“第 X 页 / 共 Y 页”，左侧生成时间（yyyy-MM-dd HH:mm）。字号 8.5pt，颜色 #555，和正文之间留 4–6mm。
 2. 先确认生成工具和版本：Chromium 131 以上、WeasyPrint、Prince、Paged.js 用 @page 边距区加 counter(page)、counter(pages)；更老的 Chromium 用 footerTemplate 的 pageNumber / totalPages，写内联样式和显式字号；Typst 用 page 的 numbering 或 footer。两套机制只留一套。
 3. 封面（如有）不显示页眉页码；打印方式 {单面 / 双面}，双面时页码放外侧。
 4. 上下边距留够页眉页脚的高度，正文不被盖住。

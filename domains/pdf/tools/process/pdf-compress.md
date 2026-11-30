@@ -33,7 +33,7 @@ order: 110
 
 ## 提示词
 
-给 {服务} 加一个压缩 PDF 的功能：用户上传的 {文档类型}（如报销附件扫描件）超过 {体积阈值} MB 时自动压缩，目标是 {目标体积} MB 以内且文字清晰可读。
+给{项目}加一个压缩 PDF 的功能：用户上传的 {文档类型}（如报销附件扫描件）超过 {体积阈值} MB 时自动压缩，目标是 {目标体积} MB 以内且文字清晰可读。
 1. 先读现有上传和存储代码；压缩在后台任务里做，原文件保留，结果另存。
 2. 先用 pdfimages -list 和 pdffonts 判断体积主要来自图片还是字体，写进任务日志。
 3. 先做无损：qpdf --object-streams=generate --recompress-flate --compression-level=9；仍超过目标再做有损：能用 AGPL 时用 Ghostscript 的 /ebook，否则用 pikepdf + Pillow 把图片降到 150dpi、JPEG 质量 80。

@@ -35,7 +35,7 @@ order: 11
 
 ## 提示词
 
-给 {服务} 加一个导出 PDF 功能：把 {页面或模板}（如订单详情页）导出成 A4 PDF，用 {Puppeteer 或 Playwright}。
+给{项目}加一个导出 PDF 功能：把 {页面或模板}（如订单详情页）导出成 A4 PDF，用 {Puppeteer 或 Playwright}。
 1. 先读现有代码：数据来源、已有的打印样式、镜像里有没有 Chromium 和中文字体。
 2. 模板在服务端填好数据再 setContent，用户输入先转义；拦截模板以外的网络和 file:// 请求；用不到脚本就关掉 JavaScript。
 3. @page 的 size 和页边距写在 CSS 里，page.pdf 的 preferCSSPageSize 和 printBackground 设为 true；页脚用 @page 边距盒写“第 X 页 / 共 Y 页”，Chromium 低于 131 时改用 footerTemplate 并显式写 font-size。

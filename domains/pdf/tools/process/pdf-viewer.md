@@ -34,7 +34,7 @@ order: 80
 
 ## 提示词
 
-给 {产品} 加一个在线预览 PDF 的功能：在 {页面位置}（如合同详情页右侧）打开 {文档类型}，桌面端和移动端表现一致，用 pdfjs-dist。
+给{项目}加一个在线预览 PDF 的功能：在 {页面位置}（如合同详情页右侧）打开 {文档类型}，桌面端和移动端表现一致，用 pdfjs-dist。
 1. 先读现有前端技术栈和文件下载接口；worker、cmaps、standard_fonts 从同一版本的 pdfjs-dist 复制到静态资源目录，版本不低于 4.2.67。
 2. getDocument 传 cMapUrl、cMapPacked: true、standardFontDataUrl；只渲染视口内和前后各 1 页，canvas 按 devicePixelRatio 放大（移动端最多 2 倍），离开视口的页释放。
 3. 叠加文字层支持选中和页内搜索；工具栏有页码跳转、缩放（适合宽度、50%–300%）和下载，都能用键盘操作。

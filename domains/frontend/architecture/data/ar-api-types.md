@@ -33,7 +33,7 @@ order: 20
 
 ## 提示词
 
-为 {产品} 前端接入接口类型生成：
+为{产品}前端接入接口类型生成：
 1. 确认契约来源：后端是否提供 {OpenAPI / GraphQL} 文件或地址；没有就列出现在手写的接口类型文件，停下来告诉我。
 2. 看项目已用的请求层和缓存层，选生成方式：只生成类型（openapi-typescript + openapi-fetch），或连同请求函数和 hook 一起生成（orval / Hey API），说明理由，等我确认。
 3. 生成到 src/api/generated/，加 npm run gen:api 脚本，生成目录加入 lint 和格式化忽略；在 src/api/types.ts 导出常用类型别名。

@@ -2,7 +2,7 @@
 // 网页加载器（src/kb.ts，Vite）和校验脚本（scripts/validate.mjs，Node）共用这一份，所以只用可以直接擦除的 TS 写法。
 //
 //   domains/<领域>/_domain.md                    头部 name / icon / order；正文“## 说明”“## 通用要求”
-//   domains/<领域>/<板块>/_section.md            头部 name / icon / color / order；正文是板块介绍
+//   domains/<领域>/<板块>/_section.md            头部 name / icon / color / order；正文是板块介绍，可再写“## 通用要求”替换领域的那段（留空表示不附）
 //   domains/<领域>/<板块>/<分类>/_category.md    头部 name / order
 //   domains/<领域>/<板块>/<分类>/<id>.md         一条一个文件：头部 zh / en / aka（别名，搜索用）/ order / of / tab / preview；
 //                                              正文按 ## 是什么 / 适合 / 不适合 / 注意 / 要点 / 提示词 分段；
@@ -177,13 +177,16 @@ export function buildDomains(src: ContentSource): { domains: Domain[]; problems:
     const sections = under(src.sections, dk)
       .map((sk) => {
         const s = splitFrontmatter(src.sections[sk]);
+        const body = splitSections(s.body);
         const section: Section = {
           key: sk.split('/').pop()!,
           name: s.meta.name ?? sk,
-          intro: s.body.trim(),
+          intro: body.get('') ?? '',
           icon: s.meta.icon,
           color: s.meta.color,
         };
+        // 板块自己的通用要求：写了就替换领域的那段，标题下面留空表示这个板块不附
+        if (body.has('通用要求')) section.tail = body.get('通用要求');
         const cats = under(src.categories, sk)
           .map((ck) => ({
             key: ck,
