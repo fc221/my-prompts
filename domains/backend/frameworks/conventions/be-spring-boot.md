@@ -35,13 +35,13 @@ Spring Boot 4（Java 17+）服务的目录、分包和配置约定：主类放�
 
 ## 提示词
 
-在{服务名}（Spring Boot 4，Java 17+）里{新建业务模块 / 检查现有结构并纠正}，模块：{模块}（如订单、门店、会员）。
+在{项目}（Spring Boot 4，Java 17+）里{新建业务模块 / 检查现有结构并纠正}，模块：{模块}（如订单、门店、会员）。
 先读 pom.xml 或 build.gradle、主类所在的包、application*.yml 和一个现有业务包，确认 Spring Boot 是 3.x 还是 4.x（决定 starter 名和测试注解的 import）、用 JPA 还是 MyBatis、迁移工具是 Flyway 还是 Liquibase。按这套结构做：
 {{要点}}
 
-新建时：在根包下建 {模块} 功能包，写好 Controller、Service、Repository、实体、请求和响应 DTO，加一条迁移脚本，再各写一个 Service 单测和 @WebMvcTest。项目已有写法和上面不一致的（比如已经在用 Liquibase），跟项目走，并在最后列出差异。
+新建时：在根包下建{模块}功能包，写好 Controller、Service、Repository、实体、请求和响应 DTO，加一条迁移脚本，再各写一个 Service 单测和 @WebMvcTest。项目已有写法和上面不一致的（比如已经在用 Liquibase），跟项目走，并在最后列出差异。
 检查时：逐条对照，列出偏离的位置、问题和改法；移动包、改配置键、动迁移这类影响大的先列清单等我确认，确认后分批改，每批跑一次 ./mvnw test。
-最后说明改了哪些文件、新增了哪些配置项，以及本地怎么启动和验证。
+最后列出改动的文件、新增的配置项和验证命令。
 
 ## 示例
 

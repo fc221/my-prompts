@@ -1,7 +1,7 @@
 ---
 zh: 大图 + 贴边抽屉
 en: Image with docked drawer
-order: 40
+order: 41
 of: shared-element
 tab: 大图抽屉
 ---
@@ -24,7 +24,7 @@ tab: 大图抽屉
 
 ## 要点
 
-- FLIP：先量卡片缩略图和终点的位置尺寸，照片用 transform 从卡片位置放大到上半屏（约 56% 高），380ms、cubic-bezier(.2,.8,.2,1)，圆角 10px → 0。
+- FLIP：先量卡片缩略图和终点的位置尺寸，照片用 transform 从卡片位置放大到上半屏（约 56% 高），380ms、cubic-bezier(.2,0,0,1)，圆角 10px → 0。
 - 飞行期间隐藏原卡片的缩略图，看起来就是同一张图在移动。
 - 照片快落定时（约 340ms）抽屉从底部 translateY(100%) 滑上，320ms 缓出；顶边停在照片下沿往上 16px，正好等于抽屉顶部圆角。
 - 标题和副标题叠在照片底部、抽屉上方，照片底部加 0 → 55% 左右的黑色渐变保证白字对比度。
@@ -65,7 +65,7 @@ tab: 大图抽屉
 .x{position:absolute;left:10px;top:10px;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.38);color:#fff;font-size:18px;line-height:1;opacity:0;transition:opacity .2s}
 .in .x{opacity:1}
 .dw{position:absolute;left:0;right:0;bottom:0;top:calc(56% - 16px);padding:14px 16px;border-radius:16px 16px 0 0;background:#fff;transform:translateY(100%);transition:transform .24s cubic-bezier(.4,0,1,1)}
-.up .dw{transform:none;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.up .dw{transform:none;transition:transform .32s cubic-bezier(.2,0,0,1)}
 .meta{overflow:hidden;color:#5b616e;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
 .meta b{color:#c2410c}
 .ds{display:-webkit-box;margin-top:4px;overflow:hidden;color:#3a3f48;-webkit-box-orient:vertical;-webkit-line-clamp:2}
@@ -98,7 +98,7 @@ export default function demo(root) {
   const fly = (rev) => {
     const a = from.querySelector('.ph').getBoundingClientRect(), b = hero.getBoundingClientRect();
     const k = [{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})`, borderRadius: '10px' }, { transform: 'none', borderRadius: '0px' }];
-    return hero.animate(rev ? k.reverse() : k, { duration: rev ? 320 : 380, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' });
+    return hero.animate(rev ? k.reverse() : k, { duration: rev ? 320 : 380, easing: 'cubic-bezier(.2,0,0,1)', fill: 'both' });
   };
   const reset = () => { clearTimeout(tm); hero.getAnimations().forEach((a) => a.cancel()); ov.hidden = true; ov.classList.remove('in', 'up'); app.inert = false; from?.classList.remove('gone'); };
   const open = (c, focus) => {

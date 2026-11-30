@@ -1,7 +1,7 @@
 ---
 zh: 可下钻的分析看板
 en: Dashboard that answers questions
-aka: 能回答问题的看板 下钻看板 经营分析 结论先行 数据口径 可下钻
+aka: 能回答问题的看板 下钻看板 经营分析 结论先行 数据口径
 tab: 看板
 order: 184
 of: p-fix-admin-query

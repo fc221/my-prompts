@@ -29,7 +29,7 @@ order: 30
 
 ## 提示词
 
-把{消息中心}做成列表：用项目组件库自带的列表（Naive UI n-list hoverable clickable + n-list-item prefix / suffix 插槽 + n-thing title、description；Ant Design Vue a-list :dataSource + a-list-item + a-list-item-meta title、description、avatar；Element Plus 没有现成的，用 ul / li 排，空态 el-empty、加载 el-skeleton），不手写每行的布局。每项左侧 36px 头像，中间标题（14px、单行省略）和摘要（12px 次要色、最多两行），右侧时间（等宽数字、不换行）；未读项左侧小圆点并加粗标题，读屏读出“未读”；行间用组件的分割线，整行可点、悬停浅底、焦点可见，点开后标为已读；行尾“更多”菜单放操作插槽，不嵌套在可点区内；底部“加载更多”有加载中、到底、失败重试三态（Ant Design Vue 用 loadMore 插槽）；空列表用空状态组件说明；窄屏摘要缩为一行。
+把{消息中心}做成列表：用项目组件库自带的列表（Naive UI n-list hoverable clickable + n-list-item prefix / suffix 插槽 + n-thing title、description；Ant Design Vue a-list :dataSource + a-list-item + a-list-item-meta title、description、avatar；Element Plus 没有现成的，用 ul / li 排，空态 el-empty、加载 el-skeleton），不手写每行的布局。每项左侧 32px 头像，中间标题（14px、单行省略）和摘要（12px 次要色、最多两行），右侧时间（等宽数字、不换行）；未读项左侧小圆点并加粗标题，读屏读出“未读”；行间用组件的分割线，整行可点、悬停浅底，点开后标为已读；行尾“更多”菜单放操作插槽，不嵌套在可点区内；底部“加载更多”有加载中、到底、失败重试三态（Ant Design Vue 用 loadMore 插槽）；空列表用空状态组件说明；窄屏摘要缩为一行。
 
 ## 示例
 

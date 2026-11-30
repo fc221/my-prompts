@@ -30,7 +30,7 @@ order: 60
 
 ## 提示词
 
-在{表格行 / 卡片右上角}加「下拉菜单」收纳次要操作：用项目组件库自带的下拉菜单（Element Plus el-dropdown trigger="click" + el-dropdown-item command；Naive UI n-dropdown trigger="click" :options @select；Ant Design Vue a-dropdown :trigger="['click']" + a-menu），不手写。触发器是“更多”文字按钮或图标按钮，点击打开，不用悬停；菜单项 {列出操作}，最多 7–9 项并用分割线分组，禁用项保留并写原因；“删除”放最后单独一组，用中性色文字，点击后弹确认对话框，确认按钮才用危险色；选中后立即执行并关闭，触发器文字不变；所有项的执行集中在 command / on-select / click 事件里按 key 分发；外观要和「下拉选择」区分开。
+在{表格行 / 卡片右上角}加「下拉菜单」收纳次要操作：用项目组件库自带的下拉菜单（Element Plus el-dropdown trigger="click" + el-dropdown-item command；Naive UI n-dropdown trigger="click" :options @select；Ant Design Vue a-dropdown :trigger="['click']" + a-menu），不手写。触发器是“更多”文字按钮或图标按钮，点击打开，不用悬停；菜单项{列出操作}，最多 7–9 项并用分割线分组，禁用项保留并写原因；“删除”放最后单独一组，用中性色文字，点击后弹确认对话框，确认按钮才用危险色；选中后立即执行并关闭，触发器文字不变；所有项的执行集中在 command / on-select / click 事件里按 key 分发；外观要和「下拉选择」区分开。
 
 ## 示例
 

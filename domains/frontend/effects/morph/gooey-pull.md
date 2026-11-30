@@ -20,7 +20,7 @@ order: 40
 
 - 原位和指针之间画两个圆加一座桥：桥用两段二次曲线连接两圆两侧的切点，桥颈宽 = 半径 ×（1 − 距离 ÷ 断开距离），原位的圆同时缩到约 0.4 倍。
 - 断开距离约 80px（约为圆点半径的 7 倍）；超过就断开，原位的圆收掉，圆点只跟手。
-- 断开后松手：圆点原地缩小淡出并执行动作；没断开就松手，约 250ms 带一点过冲弹回原位，桥跟着缩回去。
+- 断开后松手：圆点原地缩小淡出并执行动作；没断开就松手，约 240ms 带一点过冲弹回原位，桥跟着缩回去。
 - 也可以用 SVG 的模糊 + 对比度滤镜让两圆“粘”在一起，只用在几十像素的小区域，大面积会卡。
 - 圆点本身是按钮：点按或键盘 Enter 直接执行同一个动作（如“标为已读”），名称写清对象和数量。
 - 拖动区域设 touch-action: none 并捕获指针；拖动超过 4px 后松手不再算点击。
@@ -29,7 +29,7 @@ order: 40
 
 ## 提示词
 
-给{消息列表}的未读角标加「拉出液桥再断开」：角标是按钮，点按或 Enter 直接标为已读，名称写“{对象}，N 条未读，标为已读”；按住拖动时捕获指针、touch-action: none，用一层 SVG 画液桥：原位一个圆、指针处一个圆（就是角标本身），两侧用二次曲线连成桥，桥颈宽 = 半径 ×（1 − 距离 ÷ 80px），原位的圆同时缩到约 0.4 倍；距离超过约 80px 桥断开、原位的圆收掉，角标只跟手；断开后松手角标原地缩小淡出并标为已读，未断开松手则约 250ms 带轻微过冲弹回原位；拖动超过 4px 后松手不算点击；列表顶部保留“全部已读”；减少动态效果时不拉伸，点按直接执行。
+给{消息列表}的未读角标加「拉出液桥再断开」：角标是按钮，点按或 Enter 直接标为已读，名称写“{对象}，N 条未读，标为已读”；按住拖动时捕获指针、touch-action: none，用一层 SVG 画液桥：原位一个圆、指针处一个圆（就是角标本身），两侧用二次曲线连成桥，桥颈宽 = 半径 ×（1 − 距离 ÷ 80px），原位的圆同时缩到约 0.4 倍；距离超过约 80px 桥断开、原位的圆收掉，角标只跟手；断开后松手角标原地缩小淡出并标为已读，未断开松手则约 240ms 带轻微过冲弹回原位；拖动超过 4px 后松手不算点击；列表顶部保留“全部已读”；减少动态效果时不拉伸，点按直接执行。
 
 ## 示例
 
@@ -89,10 +89,10 @@ export default function demo(root) {
     const tr = b.style.transform || 'translate(0px,0px)';
     if (anim && !still) b.animate([{ opacity: 1, transform: tr }, { opacity: 0, transform: `${tr} scale(0)` }], { duration: 200, easing: 'cubic-bezier(.4,0,1,1)' }).finished.then(done); else done();
   };
-  // 没拉断就松手：约 250ms 带轻微过冲弹回原位，桥跟着缩回
+  // 没拉断就松手：约 240ms 带轻微过冲弹回原位，桥跟着缩回
   const back = (b, dx, dy) => {
     const t0 = performance.now(), out = (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
-    const step = (now) => { const t = Math.min((now - t0) / 250, 1), s = 1 - out(t); render(b, dx * s, dy * s); if (t < 1) raf = requestAnimationFrame(step); };
+    const step = (now) => { const t = Math.min((now - t0) / 240, 1), s = 1 - out(t); render(b, dx * s, dy * s); if (t < 1) raf = requestAnimationFrame(step); };
     cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
   };
   badges.forEach((b) => {

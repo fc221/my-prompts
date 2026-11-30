@@ -20,14 +20,14 @@ order: 40
 
 - 用组件库的空状态：Element Plus el-empty（description、image-size，按钮放 default 插槽）、Naive UI n-empty（description、size，按钮放 extra 插槽）、Ant Design Vue a-empty（description，image 传 Empty.PRESENTED_IMAGE_SIMPLE 换成简洁图，按钮放 default 插槽）
 - description 不能留组件默认的“暂无数据 / No Data”，三种场景分开写：首次使用写这里会放什么 + “新建 / 导入”，并隐藏搜索和筛选；无结果写当前关键词和筛选条件 + “清除筛选”，保留用户的输入；已清空写一句肯定的话（“都处理完了”），可以不放按钮
-- 插图用组件自带的简洁图，40 至 64px（el-empty image-size、n-empty size、a-empty imageStyle），不换成大幅卡通插画
-- 主按钮只放一个，次要入口用文字按钮（el-button link / n-button text / a-button type="link"）；都放进组件的底部插槽，不在组件外另起一行
+- 插图用组件自带的简洁图，40 至 64px（el-empty image-size、a-empty imageStyle 写像素；n-empty 的 size 是档位，medium 40px、large 46px、huge 52px），不换成大幅卡通插画
+- 主按钮只放一个，次要入口用文字按钮（el-button text / n-button text / a-button type="text"）；都放进组件的底部插槽，不在组件外另起一行
 - 放在区块内居中，占位高度接近正常内容，加载完成不跳；表格、下拉列表、选择器自带空插槽，把空状态放进去，不在外面再叠一层
 - 整页没有任何数据（首次使用）时才占整页；筛选无结果只占列表那一块，筛选区照常显示
 
 ## 提示词
 
-给{列表或区域}做空状态：用项目组件库自带的空状态组件（Element Plus el-empty description + image-size，按钮放 default 插槽；Naive UI n-empty description + size，按钮放 extra 插槽；Ant Design Vue a-empty description，image 用 Empty.PRESENTED_IMAGE_SIMPLE，按钮放 default 插槽），不手写。分三种文案，不留组件默认的“暂无数据”：首次使用——说明这里会放什么 + “新建{对象}”主按钮和“导入”文字按钮，隐藏搜索和筛选；无结果——显示当前关键词和筛选条件 + “清除筛选”，保留输入；已清空——一句肯定的话（如“都处理完了”），不放按钮。插图用组件自带的简洁图，{48}px；在区域内居中，占位高度接近正常内容；表格和下拉列表用它们自带的空插槽。
+给{列表或区域}做空状态：用项目组件库自带的空状态组件（Element Plus el-empty description + image-size，按钮放 default 插槽；Naive UI n-empty description + size，按钮放 extra 插槽；Ant Design Vue a-empty description，image 用 Empty.PRESENTED_IMAGE_SIMPLE，按钮放 default 插槽），不手写。分三种文案，不留组件默认的“暂无数据”：首次使用——说明这里会放什么 + “新建{对象}”主按钮和“导入”文字按钮，隐藏搜索和筛选；无结果——显示当前关键词和筛选条件 + “清除筛选”，保留输入；已清空——一句肯定的话（如“都处理完了”），不放按钮。插图用组件自带的简洁图，{插图尺寸，如 48}px（Naive UI 的 size 取档位，如 large）；在区域内居中，占位高度接近正常内容；表格和下拉列表用它们自带的空插槽。
 
 ## 示例
 

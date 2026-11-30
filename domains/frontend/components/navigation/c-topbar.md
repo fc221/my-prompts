@@ -12,7 +12,7 @@ tab: 顶栏
 
 ## 适合
 
-放全局高频入口（搜索、通知、账号）；一级菜单少于 5 项时直接当主导航。
+放全局高频入口（搜索、通知、账号）；一级菜单不超过 5 项、没有二级时直接当主导航。
 
 ## 不适合
 
@@ -22,7 +22,7 @@ tab: 顶栏
 
 - 用组件库的布局头和横向菜单：Element Plus el-container + el-header（height）+ el-menu mode="horizontal"（router、default-active、ellipsis）、Naive UI n-layout-header（bordered、position）+ n-menu mode="horizontal"（value、responsive）、Ant Design Vue a-layout-header + a-menu mode="horizontal"（selectedKeys、theme）
 - 高 56px（紧凑型 48px），吸顶，底部 1px 分割线，或滚动后才出现的浅阴影
-- 左：Logo / 产品名 + 最多 5–6 个导航项，当前项由路由驱动；放不下时 Element Plus 的 ellipsis、Naive UI 的 responsive、Ant Design Vue 默认都会把溢出的收成“更多”
+- 左：Logo / 产品名 + 最多 5 个导航项（6 项以上或有二级改用「侧栏导航」），当前项由路由驱动；放不下时 Element Plus 的 ellipsis、Naive UI 的 responsive、Ant Design Vue 默认都会把溢出的收成“更多”
 - 右：搜索、通知、账号，用「图标按钮」配组件库的 Tooltip 和无障碍名称；主题、语言、密度这类低频设置收进账号的「下拉菜单」
 - 通知角标用组件库的徽标：Element Plus el-badge（value、max、is-dot、hidden，show-zero 默认开着要关掉）、Naive UI n-badge（value、max、dot）、Ant Design Vue a-badge（count、overflowCount、dot）；超过 99 显示“99+”，0 不显示，只提示有新内容时用小圆点
 - 窄于 768px 只留标题、返回或菜单按钮和最多 1–2 个操作，其余收进菜单；顶部加安全区；手机页的写法见「手机顶栏的八种样式」

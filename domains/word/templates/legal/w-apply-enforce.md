@@ -76,9 +76,9 @@ import { draw } from '../../../frontend/_shared/diagram.ts';
 export default function demo(root) {
   draw(root, `<div class="m-wrap"><div class="m-pg">
     <p class="m-title" data-n="1">强制执行申请书</p>
-    <p data-n="2"><span class="m-k">申请执行人：</span>庞立军，男，1990 年 4 月 12 日生，住××市××区桂花路 18 号，电话 139××××2208。</p>
+    <p data-n="2"><span class="m-k">申请执行人：</span>庞立军，男，1990年4月12日生，住××市××区桂花路 18 号，电话 139××××2208。</p>
     <p><span class="m-k">被执行人：</span>××餐饮管理有限公司，住所××市××区湖滨路 6 号，法定代表人：葛宏。</p>
-    <p data-n="3"><span class="m-k">执行依据：</span>××区劳动人事争议仲裁委员会×劳人仲案字〔2026〕318 号仲裁裁决书，2027 年 1 月 6 日生效。</p>
+    <p data-n="3"><span class="m-k">执行依据：</span>××区劳动人事争议仲裁委员会×劳人仲案字〔2026〕318 号仲裁裁决书，2027年1月6日生效。</p>
     <p class="m-k" data-n="4">执行请求：</p>
     <p class="m-li">1. 强制被执行人支付工资 25,500 元及迟延履行期间的债务利息；</p>
     <p class="m-li">2. 本案执行费用由被执行人负担。</p>
@@ -87,7 +87,7 @@ export default function demo(root) {
     <div class="m-box" data-n="6"><span class="m-k">被执行人财产线索：</span>1. ××银行湖滨支行，账号 6217××××××××3305；2. 车辆 ×A·××××7。</div>
     <p class="m-p" data-n="7">此致</p>
     <p>××市××区人民法院</p>
-    <p class="m-r">申请执行人：<span class="m-sig">庞立军</span>　2027 年 2 月 3 日</p>
+    <p class="m-r">申请执行人：<span class="m-sig">庞立军</span>　2027年2月3日</p>
     <p data-n="8">附：仲裁裁决书副本及生效证明、身份证复印件、财产线索材料、送达地址确认书</p>
   </div><div class="m-ann">
     <p><b><i>1</i>标题</b><span>按法院文本，“强制执行”或“执行”</span></p>

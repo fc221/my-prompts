@@ -2,7 +2,7 @@
 zh: 杂志风后台
 en: Editorial dashboard kit
 aka: 杂志后台 报刊后台 经营月刊 月报后台 editorial dashboard
-order: 10
+order: 11
 of: st-editorial
 tab: 后台
 ---

@@ -28,13 +28,13 @@ Rust Axum（以 0.8 为准）服务的约定：main.rs 只负责启动，lib.rs 
 - handler：写成 async fn，参数用 Path、Query、Json 提取（反序列化失败自动返回 4xx），返回 Result<Json<OrderResp>, AppError>；handler 只做提取、调用 service、组装响应，service 不依赖 axum 的类型。
 - 校验：反序列化只保证结构，业务规则用 validator crate 的派生宏，或用 newtype 加构造函数校验（如 Phone::parse）；失败转成 AppError 的校验变体，返回 422 和字段错误；要统一提取器的报错格式，用 axum-extra 的 WithRejection 或自己实现提取器。
 - 错误：AppError 是 thiserror 派生的 enum，impl IntoResponse 统一映射状态码和错误体；sqlx::Error 等底层错误实现 From 转换，handler 里用 ? 传播；内部错误记日志后只返回通用信息；handler 里不用 unwrap 和 expect。
-- 数据库：sqlx 写原生 SQL，query! 和 query_as! 宏在编译期检查 SQL，CI 里用 cargo sqlx prepare 生成离线元数据并设 SQLX_OFFLINE=true；sqlx migrate add 建迁移、sqlx migrate run 执行，或启动时调用 sqlx::migrate!() 宏；PgPoolOptions 设最大连接数和获取超时。
+- 数据库：sqlx 写原生 SQL，query! 和 query_as! 宏在编译期检查 SQL，CI 里用 cargo sqlx prepare 生成离线元数据并设 SQLX_OFFLINE=true；sqlx migrate add 建迁移，部署步骤里用 sqlx migrate run 执行，启动时调用 sqlx::migrate!() 宏只限单实例或开发环境；PgPoolOptions 设最大连接数和获取超时。
 - 中间件和日志：tower-http 的 TraceLayer、TimeoutLayer、CorsLayer、RequestBodyLimitLayer 用 ServiceBuilder 组合后挂到 .layer()（ServiceBuilder 里按书写顺序从上到下执行）；日志用 tracing + tracing-subscriber，生产输出 JSON，service 函数加 #[instrument]；阻塞和 CPU 重的工作放进 tokio::task::spawn_blocking，std::sync::Mutex 的锁不跨 .await 持有。
 - 测试和命令：单测写在同文件的 #[cfg(test)] mod tests 里；接口测试在 tests/ 里调用 app(state)，用 tower::ServiceExt::oneshot 发请求，数据库测试用 #[sqlx::test] 为每个用例建临时库；常用 cargo run、bacon 或 cargo watch -x run、cargo test、cargo clippy -- -D warnings、cargo fmt。
 
 ## 提示词
 
-在{服务名}（Rust，axum 0.8 + tokio）里{新建业务模块 / 检查现有代码并纠正}，业务：{模块}（如订单、门店、会员）。
+在{项目}（Rust，axum 0.8 + tokio）里{新建业务模块 / 检查现有代码并纠正}，业务：{模块}（如订单、门店、会员）。
 先读 Cargo.toml（axum、sqlx、tower-http 的版本）、main.rs、AppState 和错误类型的定义、一个现有模块，确认数据库库、错误体格式和测试写法，沿用已有选择。按这些约定做：
 {{要点}}
 

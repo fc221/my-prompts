@@ -31,7 +31,7 @@ order: 110
 - 环形图用细环，扇区上不写标签（label.show: false），旁边列出数值和占比；点某一段外移（selectedMode: 'single'，selectedOffset），中心显示它的名称和占比
 - 计划、预测、待定的数值用同色斜纹（aria.decal 或 itemStyle.decal），实际值用实心；折线的预测段用同色虚线；图例画同样的斜纹或虚线色块
 - 仪表盘（'gauge'）分三段色区（axisLine.lineStyle.color 的分段数组），载入时指针从 0 扫到读数；完成度圆环用 gauge 的 progress，超过 100% 时用深一档的颜色画第二圈；页面上只有一个任务的完成度时用「进度条」的环形，不为它引图表库
-- 切换周 / 月这类维度时用 setOption 合并更新，已有的柱和点平滑过渡到新值，不 clear 后重画；按住某根柱子时其余变淡（emphasis.focus: 'series'）；减少动态效果时 animation: false
+- 切换周 / 月这类维度时用 setOption 合并更新，已有的柱和点平滑过渡到新值，不 clear 后重画；按住某根柱子时其余变淡（单系列用 emphasis.focus: 'self'；多系列对比、要整条系列一起突出用 'series'）；减少动态效果时 animation: false
 
 ## 提示词
 

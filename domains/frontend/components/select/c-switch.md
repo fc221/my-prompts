@@ -29,7 +29,7 @@ order: 40
 
 ## 提示词
 
-把{通知设置页}的各项做成开关列表：用项目组件库自带的开关（Element Plus el-switch；Naive UI n-switch；Ant Design Vue a-switch），不手写胶囊和圆钮。每行左侧是标签和一行说明，右侧开关，行间分割线；切换即保存，请求中开 loading，失败自动回滚并在该行写明原因，成功不弹提示（Element Plus 用 before-change 返回 Promise）；无权限的项禁用并在说明里写原因；绑定值对上后端的 {true / false 或 1 / 0}；拉长、回弹等动效{要 / 不要}，默认不要（Naive UI 关掉 rubber-band）；窄屏说明文字换行，开关保持在右侧垂直居中。
+把{通知设置页}的各项做成开关列表：用项目组件库自带的开关（Element Plus el-switch；Naive UI n-switch；Ant Design Vue a-switch），不手写胶囊和圆钮。每行左侧是标签和一行说明，右侧开关，行间分割线；切换即保存，请求中开 loading，失败自动回滚并在该行写明原因，成功不弹提示（Element Plus 用 before-change 返回 Promise）；无权限的项禁用并在说明里写原因；绑定值对上后端的{true / false 或 1 / 0}；拉长、回弹等动效{要 / 不要}，默认不要（Naive UI 关掉 rubber-band）；窄屏说明文字换行，开关保持在右侧垂直居中。
 
 ## 示例
 

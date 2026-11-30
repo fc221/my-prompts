@@ -18,7 +18,7 @@ order: 10
 
 ## 提示词
 
-给{折叠面板 / 展开更多}加「高度平滑展开」：用 grid-template-rows 从 0fr 过渡到 1fr（内层 min-height: 0; overflow: hidden），约 260ms、减速曲线，不写死高度；支持的浏览器也可以用 interpolate-size: allow-keywords 直接过渡 height: auto；收起后内容 visibility: hidden，不能被 Tab 聚焦；触发按钮带 aria-expanded 和 aria-controls；减少动态效果时直接显示和隐藏。
+给{折叠面板 / 展开更多}加「高度平滑展开」：用 grid-template-rows 从 0fr 过渡到 1fr（内层 min-height: 0; overflow: hidden），约 240ms、减速曲线，不写死高度；支持的浏览器也可以用 interpolate-size: allow-keywords 直接过渡 height: auto；收起后内容 visibility: hidden，不能被 Tab 聚焦；触发按钮带 aria-expanded 和 aria-controls；减少动态效果时直接显示和隐藏。
 
 ## 示例
 
@@ -28,10 +28,10 @@ order: 10
 .acc{max-width:560px;margin:0 auto;border:1px solid #e3e6eb;border-radius:12px;background:#fff}
 .it+.it{border-top:1px solid #eef0f3}
 .it button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 16px;border:0;background:none;font:600 14px system-ui,"PingFang SC",sans-serif;color:inherit;text-align:left;cursor:pointer}
-.it button i{font-style:normal;color:#8a8f99;transition:transform .26s cubic-bezier(.2,0,0,1)}
+.it button i{font-style:normal;color:#8a8f99;transition:transform .24s cubic-bezier(.2,0,0,1)}
 .it.open button i{transform:rotate(180deg)}
-.rv{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1)}
-.rv>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .26s}
+.rv{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.2,0,0,1)}
+.rv>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .24s}
 .it.open .rv{grid-template-rows:1fr}
 .it.open .rv>div{visibility:visible;transition:none}
 .rv p{margin:0;padding:0 16px 14px;color:#5b616e}

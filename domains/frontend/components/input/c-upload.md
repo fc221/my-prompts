@@ -2,7 +2,7 @@
 zh: 上传
 en: File upload
 aka: 拖拽上传 文件上传 附件上传
-order: 70
+order: 71
 ---
 
 ## 是什么

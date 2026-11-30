@@ -2,7 +2,7 @@
 zh: 看板分列
 en: Kanban columns
 aka: 看板布局 状态分列 kanban
-order: 50
+order: 51
 of: l-task-views
 ---
 

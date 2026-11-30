@@ -23,12 +23,12 @@ order: 40
 
 ## 要点
 
-- SQL：一律参数化查询或用 ORM 绑定参数；ORDER BY、表名、列名这类无法参数化的部分用白名单映射（前端传 sort=created_at，后端映射到固定列名）；MyBatis 只用井号占位，美元符号的直接替换只用于白名单里的值。
+- SQL：一律参数化查询或用 ORM 绑定参数；ORDER BY、表名、列名这类无法参数化的部分用白名单映射（前端传 sort=createdAt，后端映射到固定列名 created_at）；MyBatis 只用井号占位，美元符号的直接替换只用于白名单里的值。
 - 批量赋值：请求体绑定到专门的入参 DTO，只含允许修改的字段；不把请求直接绑定到实体，防止用户顺手提交 role、balance、tenant_id。
 - SSRF：服务端按用户给的 URL 发请求时（抓取头像、Webhook 回调地址、导入链接），只允许 http 和 https；解析域名后拒绝内网和保留地址（10.0.0.0/8、172.16.0.0/12、192.168.0.0/16、127.0.0.0/8、169.254.0.0/16、::1、fc00::/7）；关闭自动重定向或对每一跳重新校验；设超时和响应大小上限。
 - 反序列化和解析：不可信数据不用 Java 原生反序列化、Python pickle、PHP unserialize；JSON 库关闭多态类型自动识别；XML 解析关闭外部实体（防 XXE）；YAML 用安全加载（yaml.safe_load）。
 - 命令和文件：调用外部程序用参数数组，不经过 shell；文件路径由服务端生成，用户给的文件名只用于展示；拼出路径后规范化，校验仍在目标目录内（防 ../ 穿越）。
-- 资源上限：请求体默认 1MB 上限（上传另设）、JSON 嵌套深度、page_size 上限（如 100）；对用户输入用的正则避开可能灾难性回溯的写法；导出类接口异步执行并限频。
+- 资源上限：请求体默认 1MB 上限（上传另设）、JSON 嵌套深度、pageSize 上限（如 100）；对用户输入用的正则避开可能灾难性回溯的写法；导出类接口异步执行并限频。
 - 依赖：提交锁文件锁定版本；CI 跑依赖漏洞扫描（npm audit、pip-audit、govulncheck、Trivy），高危漏洞阻止合并；基础镜像定期更新。
 - 传输和响应：服务间和对外都走 TLS；响应里没有堆栈和内部信息（见「错误处理与错误码」）；用 Cookie 会话的写接口有 CSRF 防护（SameSite 加 CSRF 令牌，或校验 Origin）。
 
@@ -48,7 +48,7 @@ order: 40
 import { draw, boxes } from '../../../frontend/_shared/diagram.ts';
 export default function demo(root) {
   draw(root, boxes([
-    { t: '拼 SQL', items: ['参数化或 ORM 绑定', 'sort=created_at 走白名单映射'] },
+    { t: '拼 SQL', items: ['参数化或 ORM 绑定', 'sort=createdAt 走白名单映射'] },
     { t: '拼命令行', items: ['参数数组，不经过 shell', '用户输入只当单个参数'] },
     { t: '拼文件路径', items: ['路径由服务端生成', '规范化后校验仍在目标目录内'] },
     { t: '拼 URL（SSRF）', items: ['只允许 http、https', '解析后拒绝内网和保留地址'] },

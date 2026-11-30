@@ -24,12 +24,12 @@ order: 30
 ## 要点
 
 - 配色：草莓牛奶底 #ffe4f1 叠白色波点（radial-gradient，直径 6px、间距 22px），卡片白；正文深莓 #5c1a3d（对底 10.6:1），次要 #8a3a64（6.1:1）；糖果色从草莓粉 #ff8fc0、薄荷 #9fe8cf、薰衣草 #cdb8ff、柠檬 #ffe58a 里选 3 个
-- 果冻按钮：纵向渐变（浅到深一档），::before 画一块偏上的白色椭圆高光 70% 不透明，底部 inset 0 -4px 0 rgba(0,0,0,.08)，外层 0 6px 14px 同色 35% 的柔光；按钮上用深莓字（6.5:1）
+- 果冻按钮：纵向渐变（浅到深一档），::before 画一块偏上的白色椭圆高光 70% 不透明，底部 inset 0 -4px 0 rgba(0,0,0,.08)，外层 0 6px 14px 同色 35% 的柔光；按钮上用深莓字（对草莓粉 5.9:1，其余糖果色 7.1:1 以上）
 - 形状：卡片圆角 28px、3px 浅粉边 #ffd1e6；按钮 999px；表情按钮做成 40–48px 的圆形糖果，选中时放大到 1.12 并加 3px 白圈和一圈糖果色外环
 - 字体：圆体，推荐 M PLUS Rounded 1c 或 Nunito 配思源黑体，后备 ui-rounded、"PingFang SC"、sans-serif；标题 800、22–36px，正文 15–16px / 1.6，可用 ♡ ☆ 这类符号收尾
 - 角色：原创的圆脸小动物，五官只用小黑点眼睛、弧线嘴和椭圆腮红，不描粗边
 - 装饰：星星、爱心、波点和糖果条纹，同屏闪烁的不超过 3 个，全部 aria-hidden，不压在正文上
-- 动效：点按果冻时纵向压扁 scale(1.08, .9) 再回弹，300ms cubic-bezier(.34,1.56,.64,1)；星星 2.4s 缩放闪烁；减少动态效果时去掉回弹和闪烁
+- 动效：点按果冻时纵向压扁 scale(1.08, .9) 再回弹，300ms cubic-bezier(.34,1.4,.64,1)；星星 2.4s 缩放闪烁；减少动态效果时去掉回弹和闪烁
 - 窄屏：表情按钮保持 44px 以上、改两行排列，装饰减半，卡片圆角降到 22px
 
 ## 提示词
@@ -53,10 +53,10 @@ order: 30
 .md{display:flex;justify-content:space-between;gap:6px;padding:0 6px}
 .jl{--c1:#ffb3d4;--c2:#ff8fc0;position:relative;overflow:hidden;border:0;background:linear-gradient(var(--c1),var(--c2));color:#5c1a3d;font:inherit;font-weight:800;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 6px 14px color-mix(in srgb,var(--c2) 35%,transparent)}
 .jl::before{content:"";position:absolute;left:18%;top:8%;width:46%;height:30%;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none}
-.mo{width:40px;height:40px;padding:0;border-radius:50%;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.mo{width:40px;height:40px;padding:0;border-radius:50%;transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
 .mo svg{position:relative;width:26px;margin-top:3px}
 .mo[aria-pressed=true]{transform:scale(1.12);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 0 0 3px #fff,0 0 0 6px var(--c2)}
-.mo.sq{animation:sq .3s cubic-bezier(.34,1.56,.64,1)}
+.mo.sq{animation:sq .3s cubic-bezier(.34,1.4,.64,1)}
 .go{height:32px;border-radius:999px;font-size:13px}
 .go::before{left:6%;top:3px;width:22%;height:7px}
 .mo::before{left:22%;top:6%;width:38%;height:22%}

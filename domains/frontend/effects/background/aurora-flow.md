@@ -1,7 +1,7 @@
 ---
 zh: 流动渐变背景
 en: Flowing gradient
-aka: 网格渐变 流动渐变 渐变流动 动态渐变 mesh gradient
+aka: 网格渐变 渐变流动 动态渐变 mesh gradient
 order: 12
 of: aurora
 tab: 流动渐变

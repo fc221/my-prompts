@@ -1,7 +1,7 @@
 ---
 zh: 排行榜
 en: Leaderboards
-aka: 排行榜 排名 有序集合 ZSET 积分榜 日榜 周榜 同分排序 实时榜单 TOP N 我的名次
+aka: 排名 有序集合 ZSET 积分榜 日榜 周榜 同分排序 实时榜单 TOP N 我的名次
 order: 40
 ---
 
@@ -24,9 +24,9 @@ order: 40
 ## 要点
 
 - 量级：参与者几千、分钟级刷新能接受，直接 SELECT … ORDER BY score DESC LIMIT 100 加 1 分钟缓存就够；要实时、参与者几十万以上再用 ZSET。
-- 命令：加分 ZINCRBY rank:sales:20261029 1280 store:21；前 100 名 ZREVRANGE rank:sales:20261029 0 99 WITHSCORES；我的名次 ZREVRANK 返回值加 1，分数用 ZSCORE；我前后各 5 名按名次 ±5 再取一次 ZREVRANGE。
+- 命令：加分 ZINCRBY rank:sales:20261029 1280 store:21；前 100 名 ZRANGE rank:sales:20261029 0 99 REV WITHSCORES（Redis 6.2 起，更早的版本用 ZREVRANGE）；我的名次 ZREVRANK 返回值加 1，分数用 ZSCORE；我前后各 5 名按名次 ±5 再取一次 ZRANGE … REV。
 - 同分先到先得：分数 = 真实分 × 10^8 +（活动结束时间戳 − 达成时间戳，单位秒），整体不能超过 2^53（约 9×10^15），所以真实分上限约 9000 万；更新时用 Lua 读出旧分、算出新的组合分再 ZADD。
-- 周期榜：键名带周期，日榜 rank:<榜名>:<yyyyMMdd>，跨天以 Asia/Shanghai 零点为准；周榜用 ZUNIONSTORE 合并 7 个日榜，或加分时同时写周榜键；日榜键保留 40 天后过期。
+- 周期榜：键名带周期，日榜 rank:<榜名>:<yyyyMMdd>，跨天以 Asia/Shanghai 零点为准；周榜在加分时同时写周榜键；分数里没编时间的榜也可以用 ZUNIONSTORE 合并 7 个日榜（它把分数相加，组合分里的时间部分会被加乱）；日榜键保留 40 天后过期。
 - 大榜：只展示前 1000 名时，加分后 ZREMRANGEBYRANK 截掉 1000 名以后的成员，1000 名外显示“未上榜”；需要全量名次的，靠后的用户按分数段统计人数，显示“超过 87% 的门店”。
 - 数据来源：分数由已确认的业务事件驱动（订单已支付），退款时 ZINCRBY 负数扣回；ZSET 是派生数据，Redis 丢失时按业务流水重放重建。
 - 结算：周期结束先把榜单快照到数据库再发奖，发奖以快照为准；分数异常增长（1 分钟内超过日均 10 倍）告警并暂停该成员上榜。
@@ -34,12 +34,12 @@ order: 40
 
 ## 提示词
 
-在{项目}里实现{榜单名，如门店销售日榜}：先确认量级——参与者数量、分数来源和更新频率、榜单周期、展示前几名、是否要显示我的名次、同分怎么排；参与者几千、分钟级延迟能接受时，SQL 排序加缓存就够。再按以下设计：
+在{项目}里实现{榜单名，如 门店销售日榜}：先确认量级——参与者数量、分数来源和更新频率、榜单周期、展示前几名、是否要显示我的名次、同分怎么排；参与者几千、分钟级延迟能接受时，SQL 排序加缓存就够。再按以下设计：
 1. 每个周期一个 ZSET，键名带日期，按 Asia/Shanghai 切日，日榜保留 40 天。
 2. 分数由已确认的业务事件驱动 ZINCRBY，退款扣回。
 3. 同分先到先得时，分数编码为 真实分 × 10^8 + 距活动结束的秒数，用 Lua 更新并确认不超过 2^53。
-4. 前 N 名用 ZREVRANGE，我的名次用 ZREVRANK 加 1，附前后 5 名。
-5. 周榜用 ZUNIONSTORE 合并日榜。
+4. 前 N 名用 ZRANGE 加 REV，我的名次用 ZREVRANK 加 1，附前后 5 名。
+5. 周榜在加分时同时写周榜键；没用组合分的榜可以改用 ZUNIONSTORE 合并日榜。
 6. 周期结束先快照到数据库再发奖。
 最后给出压测和对账方法：100 万成员、每秒 1 万次加分时测 ZREVRANK 和前 100 名的 P99；周期结束按业务流水重算每个成员的分数，与快照逐一比对，列出名次差异。
 
@@ -53,7 +53,7 @@ export default function demo(root) {
   draw(root, code([{ t: '门店销售日榜 rank:sales:20261029', text: `
 ZINCRBY rank:sales:20261029 1280 store:21
 # 订单已支付才加分，退款加负数
-ZREVRANGE rank:sales:20261029 0 99 WITHSCORES
+ZRANGE rank:sales:20261029 0 99 REV WITHSCORES
 # 前 100 名，结果缓存 5 秒
 ZREVRANK rank:sales:20261029 store:21
 # (integer) 6 → 第 7 名

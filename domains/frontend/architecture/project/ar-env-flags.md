@@ -19,11 +19,11 @@ order: 40
 
 ## 注意
 
-打进前端包的变量所有人都能看到。凡是带 VITE_、NEXT_PUBLIC_、NUXT_PUBLIC_、PUBLIC_ 前缀的值都是公开的，密钥和私有 token 只能放在服务端。
+打进前端包的变量所有人都能看到。凡是带 VITE_、NEXT_PUBLIC_、NUXT_PUBLIC_、PUBLIC_ 前缀的值，以及在框架里声明成公开的变量，都是公开的，密钥和私有 token 只能放在服务端。
 
 ## 要点
 
-- 公开变量只用框架约定的方式暴露：Vite 用 VITE_ 前缀；Next.js 用 NEXT_PUBLIC_；Nuxt 用 runtimeConfig.public，部署时用 NUXT_PUBLIC_ 开头的环境变量覆盖；SvelteKit 用 $env/static/public 或 $env/dynamic/public（PUBLIC_ 前缀）；Astro 用 astro:env 声明公开范围。不带前缀的只在服务端可读。
+- 公开变量只用框架约定的方式暴露：Vite 用 VITE_ 前缀；Next.js 用 NEXT_PUBLIC_；Nuxt 用 runtimeConfig.public，部署时用 NUXT_PUBLIC_ 开头的环境变量覆盖；SvelteKit 3 在 src/env.ts 里用 defineEnvVars 声明变量，标了 public: true 的从 $app/env/public 引入，其余只能从 $app/env/private 引入（旧的 $env/static/public、$env/dynamic/public 已弃用）；Astro 用 astro:env 声明公开范围。没带前缀、没声明成公开的只在服务端可读。
 - 文件约定：.env.example 列出全部变量和用途说明并入库；.env.local 和所有带真实值的 .env 文件写进 .gitignore。
 - 启动时校验：用 zod 或同类库定义配置结构，缺少或格式不对直接启动失败，并在报错里写出变量名；业务代码只从统一的 src/config 模块读取。
 - 一次构建、多处部署：接口地址这类按环境不同的值走运行时配置（服务端渲染时注入，或启动时请求 /config.json），构建时只放所有环境都相同的值。
@@ -35,7 +35,7 @@ order: 40
 
 请整理{产品}的环境配置和功能开关。先读现有的 .env 文件、构建脚本、部署方式，以及代码里所有读取 import.meta.env 和 process.env 的地方，列出每个变量：用途、是否敏感、是否因环境而异、在哪些文件被读取。
 按规则改：
-1. 敏感值移到服务端，前端只保留框架约定前缀的公开变量。
+1. 敏感值移到服务端，前端只保留按框架约定的前缀或公开声明暴露的变量。
 2. 写 .env.example 并入库，带真实值的文件加进 .gitignore。
 3. 新建统一的 src/config 模块，用 zod 校验，缺失或格式错误时启动失败并提示变量名；业务代码只从这里读配置。
 4. 按环境不同的地址改成运行时配置，做到同一份构建产物可部署到{环境列表}。

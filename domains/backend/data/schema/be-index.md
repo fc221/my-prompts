@@ -34,7 +34,7 @@ order: 20
 
 ## 提示词
 
-为{项目}的{模块}做索引审查，数据库是{MySQL 8 / PostgreSQL 16}。
+为{项目}的{模块}做索引审查，数据库是{MySQL / PostgreSQL}。
 1. 盘点：从慢查询日志（MySQL slow_query_log，PostgreSQL pg_stat_statements）和代码里的 Repository / Mapper 找出这个模块的查询，按频率和耗时取前 20 条，逐条跑 EXPLAIN，记下现用索引和扫描行数；列出这些表的现有索引。
 2. 按规则改：为每条查询设计索引，等值列在前、范围列在后、排序列跟在等值列后，能覆盖就覆盖；改掉索引列上套函数、隐式类型转换、左模糊这类失效写法；删掉被最左前缀覆盖的重复索引，单表控制在 6 个以内。
 3. 索引变更写成迁移，大表用 CREATE INDEX CONCURRENTLY 或 ALGORITHM=INPLACE, LOCK=NONE；删除前确认 idx_scan 为 0 或已设 INVISIBLE 观察过。

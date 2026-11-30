@@ -23,15 +23,15 @@ order: 40
 ## 要点
 
 - 排序：先按卡片中心的纵坐标分行，相差不到半张卡片高的算同一行，行内再按横坐标排
-- 间距统一 8–16px（按卡片大小定），每行高度取这一行最高的卡片，卡片顶端对齐，不压扁内容
+- 间距统一 8–16px（按卡片大小定），每行高度取这一行最高的卡片，卡片顶端对齐，不压扁内容；排到最大行宽（默认取画布可视宽度）就换到下一行
 - 有选中时只整理选中的卡片，没有选中才整理全部；锁定的卡片不动，其他卡片排到它旁边绕开它
-- 卡片从旧位置滑到新位置用 250–300ms；整理中再点一次从当前位置接着走，不叠出第二套动画
+- 卡片从旧位置滑到新位置用 240–320ms；整理中再点一次从当前位置接着走，不叠出第二套动画
 - 完成后提示“已整理 N 张，锁定的 M 张没动”并给“撤销”，Ctrl/⌘+Z 一次恢复
 - 按钮能用键盘触发，焦点留在按钮上，提示用 role="status" 播报；减少动态效果时卡片直接到位
 
 ## 提示词
 
-给{画布}加「一键排整齐」按钮：点击后把{卡片}排成整齐的行——先按卡片中心纵坐标分行（相差不到半张卡片高算同一行），行内按横坐标排，保住原来的阅读顺序；间距统一 12px，行高取该行最高的卡片，顶端对齐，排满一行换行；有选中时只整理选中的，否则整理全部；锁定的卡片原地不动，其他卡片绕开它；移动用 280ms 过渡，整理中再点从当前位置接着走；完成后用 role="status" 提示“已整理 N 张，锁定的 M 张没动”并给“撤销”，整次整理是一步撤销，Ctrl/⌘+Z 一次恢复；减少动态效果时直接到位。
+给{画布}加「一键排整齐」按钮：点击后把{卡片}排成整齐的行——先按卡片中心纵坐标分行（相差不到半张卡片高算同一行），行内按横坐标排，保住原来的阅读顺序；间距统一 12px，行高取该行最高的卡片，顶端对齐，排到最大行宽（默认取画布可视宽度）就换行；有选中时只整理选中的，否则整理全部；锁定的卡片原地不动，其他卡片绕开它；移动用 320ms 过渡，整理中再点从当前位置接着走；完成后用 role="status" 提示“已整理 N 张，锁定的 M 张没动”并给“撤销”，整次整理是一步撤销，Ctrl/⌘+Z 一次恢复；减少动态效果时直接到位。
 
 ## 示例
 
@@ -48,7 +48,7 @@ order: 40
 .cd.lock{width:calc(var(--cw) * 1.4);border-style:dashed;border-color:#aab0bb;background:#fff;cursor:default}
 .cd.lock b{display:flex;align-items:center;gap:4px}
 .cd.lock svg{flex:none;width:11px;height:11px;fill:#5b616e}
-.anim .cd{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.anim .cd{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .ft{display:flex;align-items:center;gap:6px;height:36px;padding:0 8px 0 12px;border-top:1px solid #e3e6eb;background:#fff}
 .msg{flex:1;margin:0;min-width:0;color:#5b616e;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt{display:inline-flex;align-items:center;justify-content:center;flex:none;height:26px;min-width:28px;padding:0 10px;border:1px solid #d0d5dd;border-radius:7px;background:#fff;color:#1f2329;font-size:12px;font-weight:500;white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.05)}
@@ -79,7 +79,7 @@ export default function demo(root) {
   });
   let bw = 0, bh = 0, snap = null, stop = false, tm = 0;
   const put = (c) => { c.el.style.setProperty('--x', c.x + 'px'); c.el.style.setProperty('--y', c.y + 'px'); c.el.style.setProperty('--r', c.r + 'deg'); };
-  const animate = () => { bd.classList.add('anim'); clearTimeout(tm); tm = setTimeout(() => bd.classList.remove('anim'), 320); };
+  const animate = () => { bd.classList.add('anim'); clearTimeout(tm); tm = setTimeout(() => bd.classList.remove('anim'), 360); };
   // 保住阅读顺序：按中心纵坐标分行（差不到半张卡片高算同一行），行内按横坐标；锁定的卡片不动，其余绕开它
   const plan = () => {
     const P = 8, G = bw > 500 ? 12 : 8, rows = [];

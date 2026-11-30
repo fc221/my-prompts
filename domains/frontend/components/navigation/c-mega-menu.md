@@ -24,16 +24,16 @@ order: 90
 
 - 组件库没有现成的，自己做：一级栏目可以沿用顶栏的横向菜单，面板用 popover 装自定义内容（Element Plus el-popover trigger="hover" show-after / hide-after、Naive UI n-popover trigger="hover" delay / duration、Ant Design Vue a-popover trigger="hover" mouseEnterDelay / mouseLeaveDelay），里面是自己排的分组链接
 - 面板紧贴顶栏下沿，中间不留缝；宽度和内容区一致，分 2–4 列，每列一个分组标题和 3–7 条链接，底部给“查看全部{类别}”
-- 悬停 100–150ms 后再打开，离开“栏目 + 面板”整片区域 300ms 后才关（上面的延迟属性就是定这两个数的）；已打开时移到另一个栏目直接换内容，不先收再开
+- 悬停 100–150ms 后再打开，离开“栏目 + 面板”整片区域 300ms 后才关（show-after / hide-after、delay / duration、mouseEnterDelay / mouseLeaveDelay 就是定这两个数的；Ant Design Vue 的单位是秒，写 0.12 和 0.3）；已打开时移到另一个栏目直接换内容，不先收再开
 - 点击也能开关（触屏只有点击）；悬停刚打开的面板，紧接着那一下点击不把它关掉
 - 栏目是带 aria-expanded 的按钮，面板里是普通链接，不用 role="menu"；Esc 关闭并回到栏目，焦点移出面板时关闭
 - 只放真实存在的页面，不用营销卡片把列凑满；当前所在页的链接加 aria-current
-- 打开时淡入加 4px 下移，160–200ms；关闭直接收起；切换栏目只换内容不加动画；减少动态效果时直接出现
+- 打开时淡入加 4px 下移，160ms；关闭直接收起；切换栏目只换内容不加动画；减少动态效果时直接出现
 - 窄于 768px 时改成抽屉里的折叠分组，一次展开一组
 
 ## 提示词
 
-给{产品}的顶栏做「多列下拉导航」：组件库没有现成的，自己做，一级栏目沿用顶栏的横向菜单，面板用 el-popover / n-popover / a-popover 装自定义内容。{栏目，如 产品、方案、资源}各自展开为紧贴顶栏、和内容区等宽的面板，分 {列数} 列，每列一个分组标题加 3–7 条真实链接（可带一行说明），底部“查看全部”；悬停 120ms 打开，离开栏目和面板整片区域 300ms 后关闭（用 show-after、hide-after / delay、duration / mouseEnterDelay、mouseLeaveDelay 定），已打开时移到相邻栏目直接换内容；点击也能开关，悬停刚打开时紧接着的点击不关闭；栏目是带 aria-expanded 的按钮，面板内是普通链接，不用 role="menu"，当前页链接加 aria-current；Esc 关闭并回到栏目，焦点移出即关闭；打开淡入下移 180ms，关闭直接收起，切换栏目只换内容，减少动态效果时直接出现；窄于 768px 改为抽屉内按栏目折叠的分组，一次展开一组，抽屉里 Esc 关闭整个抽屉。
+给{产品}的顶栏做「多列下拉导航」：组件库没有现成的，自己做，一级栏目沿用顶栏的横向菜单，面板用 el-popover / n-popover / a-popover 装自定义内容。{栏目，如 产品、方案、资源}各自展开为紧贴顶栏、和内容区等宽的面板，分{列数}列，每列一个分组标题加 3–7 条真实链接（可带一行说明），底部“查看全部”；悬停 120ms 打开，离开栏目和面板整片区域 300ms 后关闭（用 show-after、hide-after / delay、duration / mouseEnterDelay、mouseLeaveDelay 定，Ant Design Vue 的单位是秒，写 0.12 和 0.3），已打开时移到相邻栏目直接换内容；点击也能开关，悬停刚打开时紧接着的点击不关闭；栏目是带 aria-expanded 的按钮，面板内是普通链接，不用 role="menu"，当前页链接加 aria-current；Esc 关闭并回到栏目，焦点移出即关闭；打开淡入下移 160ms，关闭直接收起，切换栏目只换内容，减少动态效果时直接出现；窄于 768px 改为抽屉内按栏目折叠的分组，一次展开一组，抽屉里 Esc 关闭整个抽屉。
 
 ## 示例
 
@@ -53,7 +53,7 @@ nav{display:flex;align-self:stretch;min-width:0;margin-right:auto}
 .ic{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:none;color:#5b616e}
 .ic:hover{background:#f5f6f8;color:#1f2329}
 .mp{position:absolute;z-index:2;left:0;right:0;top:40px;padding:10px 14px 0;background:#fff;border-bottom:1px solid #e3e6eb;box-shadow:0 12px 24px rgba(15,17,22,.12)}
-.mp.in{animation:drop .18s cubic-bezier(0,0,.2,1)}
+.mp.in{animation:drop .16s cubic-bezier(0,0,.2,1)}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}
 }
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px}

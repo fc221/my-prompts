@@ -29,7 +29,7 @@ order: 50
 
 ## 提示词
 
-为{流程名}做「步骤条」，共 {3–5} 步：用项目组件库自带的步骤条（Element Plus el-steps :active + el-step；Naive UI n-steps :current + n-step；Ant Design Vue a-steps :current + a-step），不手写。步骤名 2–6 个字，可带一行说明；等待 / 进行中 / 已完成的颜色、连线和对勾用组件默认的；出错时把状态设为 error 并在说明里写原因；已完成的步骤可以点回去修改（Ant Design Vue 用 change、Naive UI 用 on-update:current、Element Plus 自己包点击），返回时保留已填数据，未到的步骤不可点；底部“上一步 / 下一步”，最后一步按钮写具体动作“{提交申请}”；窄于 640px 改竖向或紧凑成“第 2 / 4 步 · 步骤名”。
+为{流程名}做「步骤条」，共{步数，如 3–5} 步：用项目组件库自带的步骤条（Element Plus el-steps :active + el-step；Naive UI n-steps :current + n-step；Ant Design Vue a-steps :current + a-step），不手写。步骤名 2–6 个字，可带一行说明；等待 / 进行中 / 已完成的颜色、连线和对勾用组件默认的；出错时把状态设为 error 并在说明里写原因；已完成的步骤可以点回去修改（Ant Design Vue 用 change、Naive UI 用 on-update:current、Element Plus 自己包点击），返回时保留已填数据，未到的步骤不可点；底部“上一步 / 下一步”，最后一步按钮写具体动作“{提交申请}”；窄于 640px 改竖向或紧凑成“第 2 / 4 步 · 步骤名”。
 
 ## 示例
 

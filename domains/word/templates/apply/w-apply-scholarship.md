@@ -86,7 +86,7 @@ export default function demo(root) {
     <p class="m-p" data-n="3">家中四口人，父亲务农并打零工，年收入约 <span class="m-num">3.1 万元</span>，是家里唯一收入，人均月收入约 650 元；母亲去年 3 月因病停工，每年药费约 <span class="m-num">0.9 万元</span>；弟弟读高二，学杂费和住宿每年约 <span class="m-num">0.6 万元</span>。</p>
     <p class="m-p" data-n="4">上一学年绩点 3.52/4.0，专业排名 18/126，必修课无不及格；在学院资料室勤工助学，每周 8 小时；累计志愿服务 86 小时。</p>
     <p class="m-p" data-n="5">资助将用于住宿费 1,200 元和教材、生活费。本人承诺以上内容真实，如有不实愿承担相应责任，并接受学校核查。</p>
-    <p class="m-r" data-n="6">申请人：<span class="m-sig">周雨桐</span>　2026 年 10 月 20 日</p>
+    <p class="m-r" data-n="6">申请人：<span class="m-sig">周雨桐</span>　2026年10月20日</p>
     <p data-n="7">附件：1. 家庭经济困难认定表　2. 成绩单（教务处盖章）</p>
     <div data-n="8"><table class="m-tb"><tr><td>班级评议意见<small>辅导员签字：　　年　月　日</small></td><td>学院意见<small>（盖章）　　年　月　日</small></td><td>学校意见<small>（盖章）　　年　月　日</small></td></tr></table></div>
   </div><div class="m-ann">

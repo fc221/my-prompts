@@ -24,15 +24,15 @@ order: 60
 
 - 正在播放且视频区可见不到 1/3 时缩成小窗，回到可见范围立即回原位；用 IntersectionObserver（threshold 0.33）判断，不监听 scroll 逐帧算。
 - 原位置保留同高的 16:9 占位块，视频移走后下面的内容不上移、不跳动。
-- 小窗约 128×72，距屏幕边 12px（底部再让出底栏和安全区），圆角 8px 带阴影；出现时从 0.9 缩放淡入，200ms 缓出。
+- 小窗约 128×72，距屏幕边 12px（底部再让出底栏和安全区），圆角 8px 带阴影；出现时从 0.9 缩放淡入，240ms 缓出。
 - 小窗上只放播放 / 暂停和关闭；点其余区域平滑滚回顶部恢复。关闭 = 暂停并收回原位，再次播放前不会弹出。
-- 可拖到四个角，松手按中心点吸附到最近的角（240ms 缓出，只动 transform）；移动超过 6px 才算拖动，否则当作点击；小窗聚焦时方向键也能换角。
+- 可拖到四个角，松手按中心点吸附到最近的角（240ms 缓出，只动 transform）；移动超过 4px 才算拖动，否则当作点击；小窗聚焦时方向键也能换角。
 - 暂停状态下滚走不出小窗；缩小、恢复、关闭各用 role="status" 播报一次。
 - 减少动态效果时小窗直接出现，滚回顶部不做平滑滚动，吸附直接到角。
 
 ## 提示词
 
-给{视频详情页}做「视频悬浮小窗」：用 IntersectionObserver 监听视频区（threshold 0.33），正在播放且可见不到 1/3 时把视频缩成右下角约 128×72 的悬浮小窗继续播放，原位置保留同高占位，下面的内容不跳动；小窗距屏幕边 12px（底部让出底栏和安全区）、圆角 8px 带阴影，从 0.9 缩放淡入 200ms；小窗上只有播放 / 暂停和关闭，点其余区域平滑滚回顶部恢复原位；关闭即暂停并收回，再次播放前不弹出；小窗可拖到四个角，松手吸附到最近的角（超过 6px 才算拖动，240ms 只动 transform），聚焦时方向键也能换角；暂停状态滚走不出小窗；缩小、恢复、关闭用 role="status" 播报一次；减少动态效果时小窗直接出现、直接跳转，不做缩放和平滑滚动。
+给{视频详情页}做「视频悬浮小窗」：用 IntersectionObserver 监听视频区（threshold 0.33），正在播放且可见不到 1/3 时把视频缩成右下角约 128×72 的悬浮小窗继续播放，原位置保留同高占位，下面的内容不跳动；小窗距屏幕边 12px（底部让出底栏和安全区）、圆角 8px 带阴影，从 0.9 缩放淡入 240ms；小窗上只有播放 / 暂停和关闭，点其余区域平滑滚回顶部恢复原位；关闭即暂停并收回，再次播放前不弹出；小窗可拖到四个角，松手吸附到最近的角（超过 4px 才算拖动，240ms 只动 transform），聚焦时方向键也能换角；暂停状态滚走不出小窗；缩小、恢复、关闭用 role="status" 播报一次；减少动态效果时小窗直接出现、直接跳转，不做缩放和平滑滚动。
 
 ## 示例
 
@@ -64,7 +64,7 @@ order: 60
 .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
 .bar i{display:block;height:100%;background:#ff6b5e;transform-origin:left;transform:scaleX(.05);transition:transform .25s linear}
 .back,.x{display:none}
-.mini{inset:auto;z-index:3;width:128px;height:72px;border-radius:8px;box-shadow:0 6px 20px rgba(15,20,30,.3);touch-action:none;animation:pop .2s cubic-bezier(.2,0,0,1)}
+.mini{inset:auto;z-index:3;width:128px;height:72px;border-radius:8px;box-shadow:0 6px 20px rgba(15,20,30,.3);touch-action:none;animation:pop .24s cubic-bezier(.2,0,0,1)}
 .mini[data-c$=r]{right:12px}
 .mini[data-c$=l]{left:12px}
 .mini[data-c^=t]{top:12px}
@@ -141,7 +141,7 @@ export default function demo(root) {
   back.addEventListener('pointermove', (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!moved && Math.hypot(dx, dy) < 6) return;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
     moved = true; vid.classList.remove('snap'); vid.classList.add('drag'); vid.style.transform = `translate(${dx}px,${dy}px)`;
   });
   const up = () => {

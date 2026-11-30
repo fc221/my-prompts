@@ -25,7 +25,7 @@ order: 30
 
 - 量级：后台工单这类单个对象最多几百条评论的，用 parent_id 一次查全量、在内存里组树就够；单个对象几万条以上才需要下面的两层分页。
 - 表：comment(id, subject_type, subject_id, root_id 一级为 0, parent_id, user_id, reply_to_user_id, content, like_count, reply_count, status 正常 / 待审 / 已删除, created_at)；索引 (subject_type, subject_id, root_id, created_at) 和 (root_id, created_at)。
-- 一级评论：WHERE subject_type = ? AND subject_id = ? AND root_id = 0 AND status = 正常，按 created_at 倒序游标分页，每页 20；按热度排时用定时更新的 hot_score 列，ORDER BY hot_score DESC, id DESC。
+- 一级评论：WHERE subject_type = ? AND subject_id = ? AND root_id = 0 AND status = 正常，按 created_at、id 倒序游标分页（id 作第二排序键，同一毫秒的评论不丢不重），每页 20；按热度排时用定时更新的 hot_score 列，ORDER BY hot_score DESC, id DESC。
 - 楼中楼预览：每条一级评论带最多 3 条回复和 reply_count，用一次 WHERE root_id IN (本页 20 个 ID) 查出后在内存分组，或用 ROW_NUMBER() OVER (PARTITION BY root_id ORDER BY created_at) <= 3；点“查看全部 128 条回复”再按 root_id 游标分页。
 - 计数：发回复时同一事务 UPDATE comment SET reply_count = reply_count + 1 WHERE id = <root_id>；内容的总评论数走异步计数，见「点赞与计数」。
 - 删除：有回复的一级评论软删除，保留楼层显示“该评论已删除”；没有回复的直接隐藏；删除回复时 reply_count 减 1。
@@ -36,7 +36,7 @@ order: 30
 
 在{项目}里实现{内容对象}的评论区和楼中楼：先确认量级——单个对象最多评论数、日新增评论、按时间还是按热度排序、是否先审后发；单个对象只有几百条评论时，用 parent_id 一次查全量在内存组树就够。再按以下设计：
 1. 建 comment 表，两层结构：回复都挂在 root_id 下，reply_to_user_id 记回复对象，带 reply_count 和 status。
-2. 一级评论按 (subject_type, subject_id, root_id, created_at) 索引游标分页，每页 20。
+2. 一级评论按 (subject_type, subject_id, root_id, created_at) 索引、以 created_at 加 id 为游标分页，每页 20。
 3. 每条一级评论附最多 3 条回复，用一次 root_id IN 查询分组，不逐条查。
 4. 查看全部回复按 root_id 游标分页。
 5. 发回复同事务给一级评论 reply_count 加 1；有回复的一级评论删除后保留楼层。

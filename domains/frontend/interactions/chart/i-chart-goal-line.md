@@ -26,14 +26,14 @@ order: 70
 - 值吸附到整步长（如 500），限制在坐标轴范围内；拖动时标签和柱子跟着步长跳，不显示小数
 - 达标的柱子用强调色实心，未达标降到约 40% 不透明度，明暗差本身就能区分，不只靠色相
 - 标题写“N/7 天达标”，数字用等宽数字，变化时不挤动旁边的文字
-- 目标线是 role="slider"：aria-valuemin / max / now，aria-valuetext 写“目标 9,000 步，3 天达标”；↑↓ 一步、Shift+↑↓ 十步、Home / End 到最小最大
+- 目标线是 role="slider"：aria-valuemin / max / now，aria-valuetext 写“目标 9,000 步，3 天达标”；↑↓ 一步、PageUp / PageDown 十步、Home / End 到最小最大
 - 松手后用 role="status" 播报一次结果，拖动过程中不连续播报
 - 要选一段时间看数据用「拖选一段区间」，要读每个点的值用「十字线跟随读数」，三者可以同时存在：目标线只响应自己的热区
 - 减少动态效果时柱子颜色直接切换，不做过渡
 
 ## 提示词
 
-给{柱状图，如 每日步数}加「拖动目标线」：图上横一条 2px 虚线目标线，右端贴“目标 {数值}”标签；按住线（热区总高 ≥ 24px，光标 ns-resize，只有热区 touch-action: none）上下拖动改目标，值吸附到 {步长，如 500}，限制在坐标轴范围内；够到目标的柱子保持实心强调色，没够到的降到 40% 不透明度；标题实时显示“N/{天数} 天达标”（等宽数字）；目标线 role="slider"，aria-valuetext 写目标值和达标天数，↑↓ 一步、Shift+↑↓ 十步、Home / End 到两端；拖动中只在前端重算，松手才保存，保存失败回到原值并提示，结果用 role="status" 播报一次；减少动态效果时颜色直接切换。
+给{柱状图，如 每日步数}加「拖动目标线」：图上横一条 2px 虚线目标线，右端贴写着当前目标值的标签（如“目标 9,000”）；按住线（热区总高 ≥ 24px，光标 ns-resize，只有热区 touch-action: none）上下拖动改目标，值吸附到{步长，如 500}，限制在坐标轴范围内；够到目标的柱子保持实心强调色，没够到的降到 40% 不透明度；标题实时显示“N/{天数}天达标”（等宽数字）；目标线 role="slider"，aria-valuetext 写目标值和达标天数，↑↓ 一步、PageUp / PageDown 十步、Home / End 到两端；拖动中只在前端重算，松手才保存，保存失败回到原值并提示，结果用 role="status" 播报一次；减少动态效果时颜色直接切换。
 
 ## 示例
 
@@ -109,8 +109,7 @@ export default function demo(root) {
     hand.addEventListener('pointerup', up, { once: true }); hand.addEventListener('pointercancel', up, { once: true });
   });
   hand.addEventListener('keydown', (e) => {
-    const s = e.shiftKey ? STEP * 10 : STEP;
-    const to = { ArrowUp: goal + s, ArrowRight: goal + s, ArrowDown: goal - s, ArrowLeft: goal - s, PageUp: goal + STEP * 10, PageDown: goal - STEP * 10, Home: MIN, End: MAX }[e.key];
+    const to = { ArrowUp: goal + STEP, ArrowRight: goal + STEP, ArrowDown: goal - STEP, ArrowLeft: goal - STEP, PageUp: goal + STEP * 10, PageDown: goal - STEP * 10, Home: MIN, End: MAX }[e.key];
     if (to === undefined) return;
     e.preventDefault(); touched = true; set(to);
   });

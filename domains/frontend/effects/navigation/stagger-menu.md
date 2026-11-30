@@ -24,11 +24,11 @@ order: 80
 
 - 两层装饰色块加一层面板，从右侧 translateX(100%) 滑入，各层错开 60ms，单层约 500ms，缓出曲线
 - 导航大字每行套一个 overflow: hidden 的裁切框，文字从 translateY(100%) 升起；面板快到位时开始，行间错开 50ms
-- 关闭：文字 150ms 先淡出，面板和色块按相反顺序退回，总时长比打开短（约 400ms）
+- 关闭：文字 160ms 先淡出，面板和色块按相反顺序退回，总时长比打开短（约 400ms）
 - “菜单 / 关闭”是同一个按钮，固定在原位、层级最高，文案和 aria-expanded 一起变；打开时背后页面加 inert 并锁住滚动，Tab 只在按钮和菜单链接之间循环
 - Esc 关闭，焦点留在按钮上；点菜单里的链接跳转后，要把遮罩、inert 和滚动锁都清掉
 - 全部用 CSS transition，打开一半时点关闭会从当前位置反向
-- 减少动态效果时不滑动，面板 150ms 淡入，文字直接显示
+- 减少动态效果时不滑动，面板 160ms 淡入，文字直接显示
 
 ## 提示词
 
@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}
 .open .pn{visibility:visible;transition:transform .5s cubic-bezier(.16,1,.3,1) .12s,visibility 0s}
 .pn ol{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
 .pn li{overflow:hidden;margin:0 -4px;padding:2px 4px}
-.pn a{display:flex;align-items:baseline;gap:10px;width:max-content;font-size:20px;font-weight:700;line-height:1.2;opacity:0;transform:translateY(110%);transition:transform .2s cubic-bezier(.4,0,1,1),opacity .15s}
+.pn a{display:flex;align-items:baseline;gap:10px;width:max-content;font-size:20px;font-weight:700;line-height:1.2;opacity:0;transform:translateY(110%);transition:transform .2s cubic-bezier(.4,0,1,1),opacity .16s}
 .open .pn a{opacity:1;transform:none;transition:transform .55s cubic-bezier(.16,1,.3,1) calc(.3s + var(--i) * .05s),opacity .2s calc(.3s + var(--i) * .05s)}
 .pn a:hover span{color:#c8f169}
 .pn a:focus-visible{outline:2px solid #c8f169;outline-offset:0;border-radius:2px}
@@ -88,8 +88,8 @@ a{color:inherit;text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){.tg,.ic::before,.ic::after{transition:none}
 .ly,.open .ly{display:none}
-.pn,.open .pn{transform:none;opacity:0;transition:opacity .15s,visibility 0s .15s}
-.open .pn{opacity:1;transition:opacity .15s,visibility 0s}
+.pn,.open .pn{transform:none;opacity:0;transition:opacity .16s,visibility 0s .16s}
+.open .pn{opacity:1;transition:opacity .16s,visibility 0s}
 .pn a,.open .pn a{opacity:1;transform:none;transition:none}
 }
 </style>

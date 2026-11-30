@@ -1,7 +1,7 @@
 ---
 zh: 按下态与触感确认
 en: Press acknowledgement
-order: 30
+order: 31
 of: press-spring
 tab: 触感确认
 ---
@@ -44,7 +44,7 @@ tab: 触感确认
 .box{max-width:440px;height:100%;margin:0 auto;display:grid;align-content:center;gap:8px}
 .card{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e3e6eb;border-radius:14px;background:#fff}
 .av{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#e0e7ff;color:#3538cd;font-weight:700}
-.ok{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:16px;height:16px;border:2px solid #fff;border-radius:50%;background:#12b76a;color:#fff;font-size:9px;font-style:normal;transform:scale(0);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.ok{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;width:16px;height:16px;border:2px solid #fff;border-radius:50%;background:#12b76a;color:#fff;font-size:9px;font-style:normal;transform:scale(0);transition:transform .2s cubic-bezier(.34,1.4,.64,1)}
 .on .ok{transform:none}
 .who{flex:1;min-width:0;display:grid}
 .who b{font-size:14px}

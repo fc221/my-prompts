@@ -10,13 +10,12 @@
 //   --wait     挂载后等多久再检查（毫秒），自动播放的示例要等它停下
 //
 // 示例源码用和网页相同的 parseDemoHtml 拆开；脚本按原位置提供给浏览器，里面 import 的 _shared/*.ts 用 Node 自带的 stripTypeScriptTypes 去掉类型。
-import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
-import { tmpdir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { openChrome, sleep } from './chrome.mjs';
 
 process.removeAllListeners('warning'); // stripTypeScriptTypes 的实验特性提示
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,7 +60,6 @@ if (!demos.length) {
   console.error('没有找到示例（条目 .md 里的“## 示例”）');
   process.exit(2);
 }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const page = `<!doctype html><meta charset="utf-8">
 <style>body{margin:0;padding:16px;background:#e9ecf1;font:13px system-ui,"PingFang SC",sans-serif}.row{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}.row h3{margin:0 0 6px;font-size:13px}.f{background:#f3f4f6;border:1px solid #d5d9e0;border-radius:10px;overflow:hidden}.f>div{height:100%}.c{width:330px;height:196px}.n{width:296px;height:196px}.d{width:700px;height:320px}</style><div id="out"></div>
@@ -148,64 +146,15 @@ const server = createServer((req, res) => {
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 
-const chromePath = [
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-].find((p) => existsSync(p));
-if (!chromePath) {
-  console.error('没找到 Chrome / Chromium');
-  process.exit(1);
-}
-const profile = mkdtempSync(join(tmpdir(), 'kb-demo-'));
-const chrome = spawn(
-  chromePath,
-  ['--headless=new', '--hide-scrollbars', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'],
-  { stdio: 'ignore' },
-);
-const quit = (code) => {
-  chrome.kill();
+const { s, ev, logs: errs, close } = await openChrome();
+const quit = async (code) => {
+  await close();
   server.close();
   process.exit(code);
 };
-for (let i = 0; i < 100 && !existsSync(join(profile, 'DevToolsActivePort')); i++) await sleep(100);
-await sleep(200);
-const [cport, cpath] = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').trim().split('\n');
-const ws = new WebSocket(`ws://127.0.0.1:${cport}${cpath}`);
-await new Promise((r) => (ws.onopen = r));
-let seq = 0;
-const pend = new Map(),
-  errs = [];
-ws.onmessage = (e) => {
-  const m = JSON.parse(e.data);
-  if (m.id) {
-    pend.get(m.id)?.(m);
-    pend.delete(m.id);
-  } else if (m.method === 'Runtime.exceptionThrown')
-    errs.push(m.params.exceptionDetails.exception?.description?.split('\n')[0] ?? m.params.exceptionDetails.text);
-  else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error')
-    errs.push(m.params.args.map((a) => a.value ?? a.description).join(' '));
-};
-const send = (method, params = {}, sessionId) =>
-  new Promise((r) => {
-    const id = ++seq;
-    pend.set(id, r);
-    ws.send(JSON.stringify({ id, method, params, sessionId }));
-  });
-const {
-  result: { targetId },
-} = await send('Target.createTarget', { url: 'about:blank' });
-const {
-  result: { sessionId },
-} = await send('Target.attachToTarget', { targetId, flatten: true });
-const s = (m, p) => send(m, p, sessionId);
-await s('Runtime.enable');
-await s('Page.enable');
 await s('Emulation.setDeviceMetricsOverride', { width: 1420, height: 900, deviceScaleFactor: 1, mobile: false });
 if (reduce) await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await s('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` });
-const ev = async (x) =>
-  (await s('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true })).result.result?.value;
 let done = false;
 for (let i = 0; i < 160 && !done; i++) {
   await sleep(250);
@@ -213,7 +162,7 @@ for (let i = 0; i < 160 && !done; i++) {
 }
 if (!done) {
   console.log('页面没有跑完（文件导入失败或示例卡死）。页面错误：\n' + errs.join('\n'));
-  quit(1);
+  await quit(1);
 }
 const report = await ev('window.__report'),
   list = await ev('window.__ids');
@@ -231,4 +180,4 @@ for (const id of list) {
 console.log(`示例 ${list.length} 个；截图在 ${resolve(outDir)}`);
 console.log(report.length ? report.join('\n') : '没有发现裁切、默认按钮或挂载错误');
 console.log('页面错误：', errs.length ? '\n' + errs.join('\n') : '无');
-quit(errs.length || report.some((x) => /报错/.test(x)) ? 1 : 0);
+await quit(errs.length || report.some((x) => /报错/.test(x)) ? 1 : 0);

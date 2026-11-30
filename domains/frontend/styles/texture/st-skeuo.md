@@ -2,7 +2,7 @@
 zh: 拟物写实
 en: Skeuomorphism
 aka: 拟物化 拟物风 写实质感 skeuomorphic 金属拉丝 皮革
-order: 50
+order: 51
 ---
 
 ## 是什么

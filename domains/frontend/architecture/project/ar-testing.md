@@ -25,7 +25,7 @@ order: 60
 
 - 单元测试（Vitest）：纯函数、金额和日期格式化、store 和 reducer、校验规则；不渲染 DOM，单个用例毫秒级。
 - 组件测试（Vitest 加 Testing Library，或 Vitest 浏览器模式）：用 getByRole、getByLabelText 查元素，用 user-event 操作，断言用户能看到的结果；每个数据组件覆盖加载中、空、错误、成功四种状态。
-- 请求统一用 MSW 在网络层拦截，处理函数和真实接口共用类型；业务里的请求函数和 fetch 保持原样不 mock。
+- 请求统一用 MSW 在网络层拦截，处理函数和真实接口共用类型（MSW 3 起 http、HttpResponse 从 msw/http 引入，setupServer 仍在 msw/node，setupWorker 仍在 msw/browser）；业务里的请求函数和 fetch 保持原样不 mock。
 - 端到端（Playwright）：只覆盖出错代价最高的主流程（登录、下单、支付结果、报销提交），一般 5–15 条；每条从干净数据开始，依赖自动等待，不写固定 sleep。
 - 测试文件放在被测文件旁边：OrderList.tsx 配 OrderList.test.tsx；端到端用例放 e2e/ 或 tests/ 目录。
 - 命令统一：test（单元和组件，watch 模式）、test:run（CI 一次性运行）、test:e2e；CI 先跑类型检查和单元测试，通过后再跑端到端。
@@ -59,8 +59,8 @@ export default function demo(root) {
     ], { arrow: '越往下越多、越快' }),
     tree(`
 src/features/orders/
-  order-list.tsx
-* order-list.test.tsx  放在被测文件旁
+  OrderList.tsx
+* OrderList.test.tsx   放在被测文件旁
 src/test/
   handlers.ts          MSW 拦截，和接口共用类型
 e2e/

@@ -25,9 +25,9 @@ order: 30
 
 ## 要点
 
-- 单选：六到十五个互斥选项时用；Element Plus el-select、Naive UI n-select、Ant Design Vue a-select，选完收起，值留在框里；细节见「下拉选择」
+- 单选：六个以上互斥选项时用，超过 10 项打开搜索；Element Plus el-select、Naive UI n-select、Ant Design Vue a-select，选完收起，值留在框里；细节见「下拉选择」
 - 多选：要同时选几个时用；el-select multiple、n-select multiple、a-select mode="multiple"，框固定一行，放不下收成“+N”（collapse-tags / max-tag-count="responsive" / maxTagCount）；细节见「多选与标签输入」
-- 分组选择：选项多且能归类时用；el-option-group、n-select 的 options 里放 type: 'group' 的项、a-select-opt-group，组名吸顶是组件自带的
+- 分组选择：选项多且能归类时用；el-option-group、n-select 的 options 里放 type: 'group' 的项、a-select-opt-group，组名吸顶
 - 级联：选项有上下级时用（省市、类目）；el-cascader、n-cascader、a-cascader，框内显示完整路径；细节见「级联选择」
 - 拆分按钮：有一个最常用动作、其余偶尔才用时用；Element Plus el-dropdown split-button，Ant Design Vue a-dropdown-button；Naive UI 没有现成的，用 n-button-group 拼一个 n-button 和一个套了 n-dropdown 的图标按钮
 - 大菜单：顶部入口多时用；三家都没有现成的，一次铺开几列真实链接自己做，细节见「多列下拉导航」
@@ -38,7 +38,7 @@ order: 30
 
 ## 提示词
 
-我要在{产品}的{位置}放一个下拉控件，用途是{选一个值随表单提交 / 选了就执行动作 / 跳转到别的页面}，选项有{选项清单或数量}。先判断类别：选了就执行动作，用下拉菜单（el-dropdown / n-dropdown / a-dropdown，trigger="click"），有一个最常用动作时做成拆分按钮（el-dropdown split-button / n-button-group 拼 / a-dropdown-button）；跳转且入口多，用大菜单（组件库没有，自己做）；其余都是下拉选择（el-select / n-select / a-select）。再判断形态：选项不超过 5 个改成平铺，不做下拉；要选多个用多选（multiple / multiple / mode="multiple"）；有上下级用级联（el-cascader / n-cascader / a-cascader）；选的是日期用日期选择器（el-date-picker / n-date-picker / a-date-picker）；能归类用分组（el-option-group / type: 'group' / a-select-opt-group）；超过 15 个打开搜索（filterable / filterable / showSearch）；用户熟悉的内容改成直接输入。告诉我选了哪一种和理由，然后只用项目组件库实现这一种，不手写下拉面板。
+我要在{产品}的{位置}放一个下拉控件，用途是{选一个值随表单提交 / 选了就执行动作 / 跳转到别的页面}，选项有{选项清单或数量}。先判断类别：选了就执行动作，用下拉菜单（el-dropdown / n-dropdown / a-dropdown，trigger="click"），有一个最常用动作时做成拆分按钮（el-dropdown split-button / n-button-group 拼 / a-dropdown-button）；跳转且入口多，用大菜单（组件库没有，自己做）；其余都是下拉选择（el-select / n-select / a-select）。再判断形态：选项不超过 5 个改成平铺，不做下拉；要选多个用多选（multiple / multiple / mode="multiple"）；有上下级用级联（el-cascader / n-cascader / a-cascader）；选的是日期用日期选择器（el-date-picker / n-date-picker / a-date-picker）；能归类用分组（el-option-group / type: 'group' / a-select-opt-group）；超过 10 个打开搜索（filterable / filterable / showSearch）；用户熟悉的内容改成直接输入。告诉我选了哪一种和理由，然后只用项目组件库实现这一种，不手写下拉面板。
 
 外观要说明类别：选择器和输入框同高同边框，值留在框里；菜单触发器是按钮样式，文字不随选择改变。键盘、ARIA、面板宽度和向上翻转由组件负责，不要自己重写。
 
@@ -505,7 +505,7 @@ export default function demo(root) {
     [
       {
         name: '单选',
-        fit: '六到十五个选项，挑一个值随表单提交',
+        fit: '六个以上选项，挑一个值随表单提交',
         html: `<div class="x"><div class="x-head">${field('华东一仓')}${VAL}</div>
           <div class="x-pop" role="listbox" aria-label="发货仓库">${opt('华东一仓', 1)}${opt('华南二仓')}${opt('西南三仓')}${opt('华北四仓')}</div></div>`,
         init: single,

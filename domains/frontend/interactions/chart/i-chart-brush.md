@@ -26,14 +26,14 @@ order: 10
 - 按下后移动 ≥ 4px 才算开始拖选，否则当成点击；点选区外的空白清除选区；选区最窄 1 个单位
 - 选区外的柱子或线降到约 30% 不透明度；两端把手热区至少 16px 宽，光标分别是 ew-resize（把手）和 grab（选区中间）
 - 选区窄到两个把手热区重叠时，热区向选区外侧延伸，中间留给整体平移；每个单位不足 4px 宽（如手机上看 90 天）时，改用起止日期输入或先缩放再拖选
-- 把手用 role="slider"，aria-valuetext 写日期；左右键移 1 个单位，Shift+方向键移 7 个，松开按键才筛选；图表聚焦时按 Enter 选中最近 7 个单位；Esc 或“清除”取消选区，焦点回到图表
+- 把手用 role="slider"，aria-valuetext 写日期；左右键移 1 个单位，PageUp / PageDown 移 7 个，松开按键才筛选；图表聚焦时按 Enter 选中最近 7 个单位；Esc 或“清除”取消选区，焦点回到图表
 - 松手后用 role="status" 播报“10-15 至 10-21：合计 N 单”；拖动中汇总区变淡，表示还没生效
 - 选区按日期写进 URL 查询参数，刷新后恢复；数据刷新或图表缩放后按日期重新定位，不按像素；超出新范围的部分截掉，整段都不在范围内就清除并播报
 - 减少动态效果时选区和数值直接切换，不做过渡
 
 ## 提示词
 
-给{趋势图}加「拖选一段区间」：在图上按住横向拖动（移动 ≥ 4px 才算拖选）画出半透明选区，吸附到整天，反向拖同样有效，最窄 1 天；选区外的数据降到 30% 不透明度；图上方显示“起止日期 · N 天”和“清除”按钮；选区两端是可拖的把手（热区 ≥ 16px，选区太窄时热区向外侧延伸；role="slider"，aria-valuetext 写日期，左右键移 1 天、Shift+方向键移 7 天，松开按键才筛选），图表聚焦时按 Enter 选中最近 7 天，拖选区中间整体平移；拖动中只预览、{汇总和明细}变淡，松手才按这段时间筛选并用 role="status" 播报结果；点选区外空白或按 Esc 清除并回到全部数据；选区按日期写进 URL 查询参数，刷新页面后恢复，数据刷新后按日期重新定位，超出新范围的部分截掉；每天不足 4px 宽时（如手机上看 90 天）改用起止日期输入。
+给{趋势图}加「拖选一段区间」：在图上按住横向拖动（移动 ≥ 4px 才算拖选）画出半透明选区，吸附到整天，反向拖同样有效，最窄 1 天；选区外的数据降到 30% 不透明度；图上方显示“起止日期 · N 天”和“清除”按钮；选区两端是可拖的把手（热区 ≥ 16px，选区太窄时热区向外侧延伸；role="slider"，aria-valuetext 写日期，左右键移 1 天、PageUp / PageDown 移 7 天，松开按键才筛选），图表聚焦时按 Enter 选中最近 7 天，拖选区中间整体平移；拖动中只预览、{汇总和明细}变淡，松手才按这段时间筛选并用 role="status" 播报结果；点选区外空白或按 Esc 清除并回到全部数据；选区按日期写进 URL 查询参数，刷新页面后恢复，数据刷新后按日期重新定位，超出新范围的部分截掉；每天不足 4px 宽时（如手机上看 90 天）改用起止日期输入。
 
 ## 示例
 
@@ -136,7 +136,7 @@ export default function demo(root) {
   ch.addEventListener('pointerup', end); ch.addEventListener('pointercancel', end);
 
   [ha, hb].forEach((h) => h.addEventListener('keydown', (e) => {
-    const s = e.shiftKey ? 7 : 1, d = { ArrowLeft: -s, ArrowRight: s, ArrowDown: -s, ArrowUp: s, Home: -N, End: N }[e.key];
+    const d = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageDown: -7, PageUp: 7, Home: -N, End: N }[e.key];
     if (d === undefined || !sel) return; e.preventDefault();
     const [a, b] = sel; sel = h.dataset.k === 'a' ? [Math.max(0, Math.min(b, a + d)), b] : [a, Math.min(N - 1, Math.max(a, b + d))];
     paint(); commit();

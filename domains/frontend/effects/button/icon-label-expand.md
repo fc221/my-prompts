@@ -22,7 +22,7 @@ order: 50
 
 ## 要点
 
-- 按钮 40px 圆形、图标 20px；名称放在图标右侧的包裹层里（overflow: hidden），用 grid-template-columns: minmax(0, 0fr) → minmax(0, 1fr) 过渡 200ms 伸出，文字不换行，展开后按钮成为胶囊；只写 0fr 时文字的内边距会露出一截
+- 按钮 40px 圆形、图标 20px；名称放在图标右侧的包裹层里（overflow: hidden），用 grid-template-columns: minmax(0, 0fr) → minmax(0, 1fr) 过渡 240ms 伸出，文字不换行，展开后按钮成为胶囊；只写 0fr 时文字的内边距会露出一截
 - 指针停留约 120ms 才展开，扫过一排时不会每个都抖一下；移开立即收回；键盘聚焦时立即展开
 - 名称文字一直在按钮里，就是按钮的可访问名称，展开只改变外观
 - 导航里的当前项用 aria-current 并常驻展开，靠它告诉人“现在在哪”
@@ -31,7 +31,7 @@ order: 50
 
 ## 提示词
 
-给{工具栏或顶部图标导航}做「图标伸出名称」：按钮 40px 圆形、图标 20px，名称文字放在图标右侧的包裹层里（overflow: hidden），用 grid-template-columns: minmax(0, 0fr) → minmax(0, 1fr) 过渡 200ms 伸出，文字不换行，展开后按钮变成胶囊；指针停留 120ms 后或键盘聚焦时展开，移开立即收回；{当前页对应的按钮}用 aria-current 常驻展开；名称文字始终在按钮里，作为可访问名称；触屏设备上名称常驻显示，空间不够时只展开当前项；整行预留展开后的宽度；减少动态效果时直接切换。
+给{工具栏或顶部图标导航}做「图标伸出名称」：按钮 40px 圆形、图标 20px，名称文字放在图标右侧的包裹层里（overflow: hidden），用 grid-template-columns: minmax(0, 0fr) → minmax(0, 1fr) 过渡 240ms 伸出，文字不换行，展开后按钮变成胶囊；指针停留 120ms 后或键盘聚焦时展开，移开立即收回；{当前页对应的按钮}用 aria-current 常驻展开；名称文字始终在按钮里，作为可访问名称；触屏设备上名称常驻显示，空间不够时只展开当前项；整行预留展开后的宽度；减少动态效果时直接切换。
 
 ## 示例
 
@@ -44,7 +44,7 @@ order: 50
 .ib{display:inline-flex;align-items:center;height:40px;padding:0 10px;border:0;border-radius:20px;background:none;color:#475467;font-size:13px;font-weight:600;transition:background-color .2s,color .2s}
 .tool .ib{color:#d0d4db}
 .ib svg{flex:none}
-.lb{display:grid;grid-template-columns:minmax(0,0fr);overflow:hidden;transition:grid-template-columns .2s cubic-bezier(.2,.8,.2,1)}
+.lb{display:grid;grid-template-columns:minmax(0,0fr);overflow:hidden;transition:grid-template-columns .24s cubic-bezier(.2,.8,.2,1)}
 .lb span{min-width:0;white-space:nowrap;padding:0 4px 0 6px}
 .ib:focus-visible .lb,.ib[aria-current] .lb,.ib.peek .lb{grid-template-columns:minmax(0,1fr)}
 .nav .ib[aria-current]{background:#e8edff;color:#2445c4}

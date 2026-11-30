@@ -19,7 +19,7 @@ order: 20
 ## 要点
 
 - 用组件库的按钮和提示：Element Plus el-button（icon、circle、text）+ el-tooltip（content、placement、show-after）、Naive UI n-button（quaternary、circle，图标放 #icon 插槽）+ n-tooltip（trigger、placement、delay）、Ant Design Vue a-button（shape="circle"、type="text"，图标放 #icon 插槽）+ a-tooltip（title、placement、mouseEnterDelay）
-- 每个按钮都要有无障碍名称（aria-label）和同名提示；提示延迟约 500ms（show-after 500 / delay 500 / mouseEnterDelay 0.5），键盘聚焦也要出现
+- 每个按钮都要有无障碍名称（aria-label）和同名提示；提示延迟约 500ms（show-after 500 / delay 500 / mouseEnterDelay 0.5），键盘聚焦也要出现：el-tooltip、a-tooltip 的 trigger 传 ['hover', 'focus']，Naive UI 的 trigger 只能取一个值，要自己控制 show
 - 尺寸用组件的档位，和同行控件等高；触屏用 large 或把点击区补到 44px，见「点击热区」
 - 工具栏里用无边框的文字型（el-button text / n-button quaternary / a-button type="text"），悬停浅底是组件自带的；放在有边框的容器里不再给按钮加边框
 - 切换类（加粗、收藏、置顶）三家都没有按下态属性：自己加 aria-pressed，按下态换成主色图标 + 浅主色底
@@ -28,7 +28,7 @@ order: 20
 
 ## 提示词
 
-给{编辑器工具栏}做一组图标按钮：用项目组件库自带的按钮和提示（Element Plus el-button text :icon + el-tooltip :show-after="500"；Naive UI n-button quaternary 带 #icon + n-tooltip :delay="500"；Ant Design Vue a-button type="text" 带 #icon + a-tooltip :mouseEnterDelay="0.5"），不手写。每个按钮有 aria-label 和同名提示，悬停或键盘聚焦时出现；尺寸用组件默认档，触屏点击区补到 44px；用组件库配套的线性图标，同一线宽；加粗、斜体这类切换按钮自己加 aria-pressed，按下时主色图标加浅主色底；删除等危险操作改用带文字的按钮；窄屏超过 4 个时其余收进“更多”菜单。
+给{编辑器工具栏}做一组图标按钮：用项目组件库自带的按钮和提示（Element Plus el-button text :icon + el-tooltip :show-after="500"；Naive UI n-button quaternary 带 #icon + n-tooltip :delay="500"；Ant Design Vue a-button type="text" 带 #icon + a-tooltip :mouseEnterDelay="0.5"），不手写。每个按钮有 aria-label 和同名提示，悬停或键盘聚焦时出现（el-tooltip / a-tooltip 的 trigger 传 ['hover', 'focus']，Naive UI 自己控制 show）；尺寸用组件默认档，触屏点击区补到 44px；用组件库配套的线性图标，同一线宽；加粗、斜体这类切换按钮自己加 aria-pressed，按下时主色图标加浅主色底；删除等危险操作改用带文字的按钮；窄屏超过 4 个时其余收进“更多”菜单。
 
 ## 示例
 

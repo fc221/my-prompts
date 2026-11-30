@@ -22,9 +22,9 @@ order: 110
 
 ## 要点
 
-- 一屏一个问题：标题 16px，下面是标签式选项（高 32–36px 胶囊），用原生 checkbox / radio 实现，选中后整块填充主色。
+- 一屏一个问题：标题 16px，下面是标签式选项（胶囊视觉高 32px，热区撑到 44px），用原生 checkbox / radio 实现，选中后整块填充主色。
 - 没选够时“下一步”禁用，旁边写清原因（“还差 1 个”“请选一项”）；选满上限时其余选项禁用并写“最多选 3 个”。
-- 顶部分段进度：已答和当前题的分段点亮（transform: scaleX 过渡 300ms），右上角常驻“跳过”。
+- 顶部分段进度：已答和当前题的分段点亮（transform: scaleX 过渡 320ms），右上角常驻“跳过”。
 - 换题时新内容沿前进方向平移 24px 并淡入，约 240ms；返回时方向相反，已选的保留。
 - 换题后焦点移到新题标题（tabindex="-1"），标题里带读屏文字“第 2 / 3 题”。
 - 最后一屏显示汇总，可以返回修改；跳过的题写“未选，可在 我的 › 偏好 里补充”。
@@ -32,7 +32,7 @@ order: 110
 
 ## 提示词
 
-为{产品}的首次使用做「一屏一问的偏好收集」，共 {题数} 题：每屏只问一题，标题下是标签式选项（原生 checkbox / radio 做成胶囊，选中整块填充主色），写明单选或多选及数量要求；没选够时“下一步”禁用并在旁边写原因，选满上限时其余选项禁用；顶部分段进度随题目点亮，右上角常驻“跳过”；换题时内容沿前进方向平移 24px 并淡入（240ms），返回方向相反且保留已选；换题后焦点移到新标题；最后一屏显示汇总，跳过的题写明去哪里补；减少动态效果时去掉平移，直接换内容。
+为{产品}的首次使用做「一屏一问的偏好收集」，共{题数}题：每屏只问一题，标题下是标签式选项（原生 checkbox / radio 做成胶囊，视觉高 32px、热区撑到 44px，选中整块填充主色），写明单选或多选及数量要求；没选够时“下一步”禁用并在旁边写原因，选满上限时其余选项禁用；顶部分段进度随题目点亮，右上角常驻“跳过”；换题时内容沿前进方向平移 24px 并淡入（240ms），返回方向相反且保留已选；换题后焦点移到新标题；最后一屏显示汇总，跳过的题写明去哪里补；减少动态效果时去掉平移，直接换内容。
 
 ## 示例
 
@@ -46,7 +46,7 @@ order: 110
 .bk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .seg{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .seg i{position:relative;height:4px;overflow:hidden;border-radius:2px;background:#e3e6eb}
-.seg i::after{content:"";position:absolute;inset:0;background:#3b5bdb;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,0,0,1)}
+.seg i::after{content:"";position:absolute;inset:0;background:#3b5bdb;transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,0,0,1)}
 .seg i.on::after{transform:none}
 .skip{flex:none;height:28px;padding:0 6px;border:0;border-radius:6px;background:none;color:#5b616e;font-size:12px}
 .skip:hover{color:#1f2329}
@@ -55,10 +55,11 @@ order: 110
 .bd h3:focus{outline:none}
 .bd h3:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
 .sub{display:none;margin:-4px 0 12px;color:#5b616e;font-size:12px}
-.ops{display:flex;flex-wrap:wrap;gap:6px}
+.ops{display:flex;flex-wrap:wrap;gap:12px 6px}
 .op{position:relative;display:inline-flex}
+.op::before{content:"";position:absolute;inset:-6px 0}
 .op input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-.op span{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #d5d9e0;border-radius:999px;background:#fff;white-space:nowrap;cursor:pointer;transition:background-color .16s,border-color .16s,color .16s}
+.op span{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #d5d9e0;border-radius:999px;background:#fff;white-space:nowrap;cursor:pointer;transition:background-color .16s,border-color .16s,color .16s}
 .op input:checked+span{border-color:#3b5bdb;background:#3b5bdb;color:#fff}
 .op input:focus-visible+span{outline:2px solid #3b5bdb;outline-offset:2px}
 .op input:disabled+span{border-color:#e3e6eb;background:#f5f6f8;color:#a3a9b4;cursor:not-allowed}

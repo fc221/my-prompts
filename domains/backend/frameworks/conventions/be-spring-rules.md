@@ -31,16 +31,16 @@ Spring Boot 代码里反复出现的写法约定：构造器注入、事务只�
 - 异常：定义 BizException（错误码加 HTTP 状态），Service 直接抛；一个 @RestControllerAdvice 统一处理 BizException、MethodArgumentNotValidException 和 HandlerMethodValidationException（后两个都转 422 加字段错误列表，请求体解析不了的 HttpMessageNotReadableException 才是 400），以及兜底的 Exception（500，记日志，不回传堆栈）；Controller 里不写 try-catch 拼响应。
 - 响应格式：要么用 ProblemDetail（Spring 6 起内置，开 spring.mvc.problemdetails.enabled），要么用项目已有的统一返回体，全项目只用一种；分页返回自己的分页 DTO（列表、总数、页码、每页条数），不直接序列化 Spring Data 的 Page。
 - 实体：Controller 不返回 JPA 实体；DTO 和实体的转换用 MapStruct 或 DTO 上的静态 from 方法；实体不用 Lombok @Data（生成的 equals、hashCode、toString 会触发懒加载和循环引用）；关联默认 LAZY，列表查询用 fetch join 或 @EntityGraph，见「ORM 与 N+1 查询」。
-- 日志：SLF4J 用占位符传参，不拼字符串；业务关键节点打 info，并带订单号、会员 ID 这类业务键；异常要么处理掉，要么带上异常对象记一次 error 再抛出，不用 e.printStackTrace()；请求 ID 放进 MDC，每行日志自动带上。
+- 日志：SLF4J 用占位符传参，不拼字符串；业务关键节点打 info，并带订单号、会员 ID 这类业务键；异常要么处理掉，要么带上异常对象记一次 error 再抛出，不用 e.printStackTrace()；trace_id 放进 MDC，每行日志自动带上（见「结构化日志」）。
 - 外部调用：HTTP 用 RestClient 或 @HttpExchange 声明式客户端（Spring Framework 7 可用 @ImportHttpServices 按组注册），统一配置连接和读取超时；RestTemplate 从 Framework 7.0 起废弃，新代码不用，老代码逐步迁到 RestClient；Java 21 上可开 spring.threads.virtual.enabled=true，让阻塞 IO 跑在虚拟线程上（Boot 3.2+）。
 
 ## 提示词
 
-在{服务名}（Spring Boot 4）里{按约定实现新模块的 API / 审查现有代码并纠正}，模块：{模块}。
+在{项目}（Spring Boot 4）里{按约定实现新模块的 API / 审查现有代码并纠正}，模块：{模块}。
 先看构建文件确认 Spring Boot 是 3.x 还是 4.x，再读一个现有的 Controller 和 Service、全局异常处理类和统一返回结构，确认项目用 ProblemDetail 还是自定义返回体、DTO 转换用 MapStruct 还是手写，后面沿用同一种。按这些约定写：
 {{要点}}
 
-实现时：给 {模块} 写创建、详情、分页列表三个 API，含请求和响应 DTO、校验注解和业务异常，并用 @WebMvcTest 覆盖 200、422 字段错误、404 三种情况。
+实现时：给{模块}写创建、详情、分页列表三个 API，含请求和响应 DTO、校验注解和业务异常，并用 @WebMvcTest 覆盖 201、422 字段错误、404 三种情况。
 审查时：逐条列出违规位置（类、方法、问题、改法），先改事务失效、异常被吞这类会出错的，再改注入方式、日志和命名；会改变响应格式或状态码的单独标出，等我确认再改。
 最后列出改动的文件和验证命令。
 

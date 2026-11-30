@@ -21,7 +21,7 @@ order: 68
 
 ## 要点
 
-- 用组件库的月份、季度、年份类型：Element Plus type="month" / "quarter" / "year"（范围 monthrange / quarterrange / yearrange），Naive UI 同名的 type，Ant Design Vue picker="month" / "quarter" / "year"
+- 用组件库的月份、季度、年份类型：Element Plus type="month" / "quarter" / "year"（范围 monthrange / quarterrange / yearrange），Naive UI 同名的 type（字符串值用 v-model:formatted-value 加 value-format，月份写 "yyyy-MM"），Ant Design Vue picker="month" / "quarter" / "year"
 - 绑定值带粒度：月 YYYY-MM，季度 YYYY-Qn，年 YYYY；同一字段不混用
 - 未来月份、没有数据的账期用禁用回调置灰
 

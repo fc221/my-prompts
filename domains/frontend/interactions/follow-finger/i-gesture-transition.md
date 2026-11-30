@@ -26,14 +26,14 @@ tab: 推着切换
 - 打开前记下来源卡片的位置和尺寸；关闭进度 p 由下拉距离算出（拉 0.5 屏高为 1），详情页按 p 等比缩到约 0.8、以手指为中心跟手移动，圆角从 0 增到卡片圆角，背后的遮罩同步变淡；不用非等比缩放压扁文字
 - 只有内容已滚到顶、且向下拖时才接管；横向位移更大时不接管
 - 拖动全程不加过渡，可以停住、可以往回推，画面始终和手指同步
-- 松手：向下速度 > 0.5px/ms 或 p > 0.35 就从当前画面飞回卡片原位（约 260ms），否则弹回全屏（约 220ms）
+- 松手：向下速度 > 0.5px/ms 或 p > 0.35 就从当前画面飞回卡片原位（约 240ms），否则弹回全屏（约 240ms）
 - 飞回走完才真正关闭页面，把焦点还给来源卡片；弹回不触发任何关闭逻辑
 - 详情页保留关闭按钮，Esc 等同关闭，播放的是同一段转场；打开、关闭结果用 role="status" 播报
-- 减少动态效果时拖动只降低透明度不缩放，点按打开和关闭改成 150ms 淡入淡出
+- 减少动态效果时拖动只降低透明度不缩放，点按打开和关闭改成 160ms 淡入淡出
 
 ## 提示词
 
-给{产品}里从{卡片}展开的{详情页}做「手指推着页面切换」：打开前记下来源卡片的位置和尺寸，打开、关闭和手势都在“全屏详情”和“卡片原位”两个端点之间插值，并总是从当前画面出发；内容滚到顶时向下拖才接管，关闭进度 p = 下拉距离 ÷ 半屏高，详情页按 p 等比缩小到约 0.8、以手指为中心跟手移动，圆角从 0 增到卡片圆角，背后的遮罩同步变淡，全程不加过渡，可停住、可往回推；松手时向下速度大于 0.5px/ms 或 p 超过 0.35 就飞回卡片原位（约 260ms），否则弹回全屏；飞回走完才真正关闭并把焦点还给卡片；保留关闭按钮，Esc 同样关闭并播放同一段转场；用 role="status" 播报；减少动态效果时只淡出不缩放。
+给{产品}里从{卡片}展开的{详情页}做「手指推着页面切换」：打开前记下来源卡片的位置和尺寸，打开、关闭和手势都在“全屏详情”和“卡片原位”两个端点之间插值，并总是从当前画面出发；内容滚到顶时向下拖才接管，关闭进度 p = 下拉距离 ÷ 半屏高，详情页按 p 等比缩小到约 0.8、以手指为中心跟手移动，圆角从 0 增到卡片圆角，背后的遮罩同步变淡，全程不加过渡，可停住、可往回推；松手时向下速度大于 0.5px/ms 或 p 超过 0.35 就飞回卡片原位（约 240ms），否则弹回全屏；飞回走完才真正关闭并把焦点还给卡片；保留关闭按钮，Esc 同样关闭并播放同一段转场；用 role="status" 播报；减少动态效果时只淡出不缩放。
 
 ## 示例
 
@@ -114,7 +114,7 @@ export default function demo(root) {
   };
   const mix = (a, b, k) => Object.fromEntries(Object.keys(a).map((n) => [n, a[n] + (b[n] - a[n]) * k]));
   const go = (to, ms, done, fade) => { // 总是从当前画面出发
-    const id = ++tok, from = g, t0 = performance.now(), dur = still ? 150 : ms;
+    const id = ++tok, from = g, t0 = performance.now(), dur = still ? 160 : ms;
     const f = (t) => {
       if (id !== tok || !root.host.isConnected) return;
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), q = still ? { ...to, o: fade === 'out' ? 1 - k : fade === 'in' ? k : 1 } : mix(from, to, e);
@@ -135,7 +135,7 @@ export default function demo(root) {
   };
   const closeShow = (text) => {
     const i = cur, c = cards[i], had = inside(); c.classList.remove('gone');
-    go(atCard(i), 260, () => { // 飞回走完才真正关闭
+    go(atCard(i), 240, () => { // 飞回走完才真正关闭
       dt.hidden = true; cur = -1; root.querySelector('.home').inert = false;
       c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
       if (had) c.focus();
@@ -167,7 +167,7 @@ export default function demo(root) {
     const q = d; d = null; if (!q.on) return;
     const p = q.p ?? 0, v = vel(q.s);
     if (show(p, v)) closeShow(v > 0.5 ? `向下甩得快（${v.toFixed(2)} px/ms）` : `拉过 35%（${Math.round(p * 100)}%）`);
-    else { go(FULL, 220); msg.textContent = `只拉到 ${Math.round(p * 100)}%，弹回全屏`; }
+    else { go(FULL, 240); msg.textContent = `只拉到 ${Math.round(p * 100)}%，弹回全屏`; }
   };
   dt.addEventListener('pointerup', up); dt.addEventListener('pointercancel', up);
   dt.querySelector('.x').addEventListener('click', () => closeShow('点了关闭'));

@@ -34,7 +34,7 @@ order: 30
 
 ## 提示词
 
-帮我把 {Markdown 文件或目录} 转成 Word，用 Pandoc。格式要求：{格式要求，如 正文小四宋体 1.5 倍行距首行缩进 2 字符、标题黑体、A4 上下 25mm 左右 28mm}。
+帮我把{Markdown 文件或目录}转成 Word，用 Pandoc。格式要求：{格式要求，如 正文小四宋体 1.5 倍行距首行缩进 2 字符、标题黑体、A4 上下 25mm 左右 28mm}。
 1. 先导出默认 reference.docx，按格式要求改 Normal、Body Text、First Paragraph、Heading 1–3、Compact、Table Caption、Image Caption、Source Code 和表格样式 Table，中文字体写在东亚字体里；页边距和页眉页脚也在这份文档里设好。
 2. 转换命令带 --reference-doc；{是否需要目录}，需要时加 --toc --toc-depth=3；标题编号用 reference.docx 里挂好的多级列表。
 3. 检查 Markdown 源文件：表格都有“Table:”表题，图片用相对路径并写宽度，公式用美元符号包住；需要分页的位置用 Lua filter 处理。

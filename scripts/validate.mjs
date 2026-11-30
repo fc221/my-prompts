@@ -7,21 +7,11 @@
 //     --detail           截详情抽屉里的大示例
 //     --width 704        视口宽度（默认 1280；704 时卡片约 320px 宽，最容易暴露挤压）
 //     --theme dark       用暗色主题打开
-import { spawn } from 'node:child_process';
-import {
-  existsSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-  mkdirSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildDomains, parseDemoHtml, splitExtras } from '../src/adapter/content.ts';
+import { openChrome, sleep } from './chrome.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -213,68 +203,14 @@ if (target && target !== true) {
   if (Math.max(newest(join(root, 'src')), newest(join(root, 'domains'))) > statSync(page).mtimeMs)
     console.log('\n! dist/index.html 比源码旧，结果可能不是最新的：先运行 npm run build');
   const [tDom, tSec] = target.includes('.') ? target.split('.') : [domains[0]?.key, target];
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const profile = mkdtempSync(join(tmpdir(), 'kb-'));
-  const chromePath = [
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium',
-  ].find((p) => existsSync(p));
-  const chrome = spawn(
-    chromePath,
-    ['--headless=new', '--hide-scrollbars', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'],
-    { stdio: 'ignore' },
-  );
+  const { s, ev, logs, close } = await openChrome();
   try {
-    for (let i = 0; i < 100 && !existsSync(join(profile, 'DevToolsActivePort')); i++) await sleep(100);
-    await sleep(200);
-    const [port, path] = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').trim().split('\n');
-    const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`);
-    await new Promise((r) => (ws.onopen = r));
-    let seq = 0;
-    const pend = new Map(),
-      logs = [];
-    ws.onmessage = (ev) => {
-      const m = JSON.parse(ev.data);
-      if (m.id) {
-        pend.get(m.id)?.(m);
-        pend.delete(m.id);
-      } else if (m.method === 'Runtime.exceptionThrown')
-        logs.push(
-          '异常 ' + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text).split('\n')[0],
-        );
-      else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error')
-        logs.push(
-          'console.error ' +
-            m.params.args
-              .map((a) => a.value ?? a.description)
-              .join(' ')
-              .slice(0, 200),
-        );
-    };
-    const send = (method, params = {}, sessionId) =>
-      new Promise((r) => {
-        const id = ++seq;
-        pend.set(id, r);
-        ws.send(JSON.stringify({ id, method, params, sessionId }));
-      });
-    const {
-      result: { targetId },
-    } = await send('Target.createTarget', { url: 'about:blank' });
-    const {
-      result: { sessionId },
-    } = await send('Target.attachToTarget', { targetId, flatten: true });
-    const s = (m, p) => send(m, p, sessionId);
-    await s('Runtime.enable');
-    await s('Page.enable');
     const vw = Number(opt('width')) || 1280,
       theme = opt('theme') === 'dark' ? 'dark' : 'light';
     await s('Emulation.setDeviceMetricsOverride', { width: vw, height: 900, deviceScaleFactor: 1, mobile: vw < 640 });
     await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
     await s('Page.navigate', { url: pathToFileURL(page).href + `#s.${tDom}.${tSec}` });
     await sleep(1500);
-    const ev = async (expression) =>
-      (await s('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.result?.value;
     await ev(`window.__kb.state.theme = 'system'; window.__kb.go(${JSON.stringify(tDom)}, ${JSON.stringify(tSec)}); 0`);
     await sleep(600);
     const list = await ev(`[...document.querySelectorAll('article.card')].map(c => c.id)`);
@@ -328,10 +264,6 @@ if (target && target !== true) {
     if (!bad.length) console.log('  全部示例正常挂载，没有 JS 错误');
     else process.exitCode = 1;
   } finally {
-    chrome.kill();
-    await sleep(300);
-    try {
-      rmSync(profile, { recursive: true, force: true });
-    } catch {}
+    await close();
   }
 }

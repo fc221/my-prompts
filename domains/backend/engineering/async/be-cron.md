@@ -1,7 +1,7 @@
 ---
 zh: 定时任务
 en: Scheduled jobs
-aka: cron 定时任务 调度 分布式调度 Quartz XXL-JOB CronJob ShedLock 任务锁 对账任务
+aka: cron 调度 分布式调度 Quartz XXL-JOB CronJob ShedLock 任务锁 对账任务
 order: 20
 ---
 

@@ -20,7 +20,7 @@ order: 70
 ## 要点
 
 - 用组件库的浮层卡片：Element Plus el-popover（trigger="click"、width、placement、title，触发器放 reference 插槽），Naive UI n-popover（trigger="click"、placement、width，触发器放 trigger 插槽，header / footer 插槽），Ant Design Vue a-popover（trigger="click"、title、content 插槽、placement）；箭头、贴边翻转、点外部关闭、Esc 由组件负责
-- 三家默认都是悬停触发，要显式写 trigger="click"；悬停只配一句解释，那是「文字提示」
+- 三家默认都是悬停触发，要显式写 trigger="click"；悬停只配一句解释，那是「文字提示」；人名、链接上悬停片刻浮出摘要卡片是另一种做法，要有打开延迟和离开缓冲，见「悬停预览」
 - 宽 240 至 320px：Element Plus 默认只有 150px，要写 width；Naive UI 用 width，Ant Design Vue 用 overlayStyle
 - 内容放资料或轻操作，最多 2 个按钮；点了按钮要把卡片关掉，用受控的 v-model:visible / v-model:show / v-model:open 置 false
 - 非模态：不压暗背景、不锁焦点，页面其他地方照常可点

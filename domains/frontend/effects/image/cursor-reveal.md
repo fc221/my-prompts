@@ -26,13 +26,13 @@ order: 20
 - 涂层是叠在图片上的 canvas，按容器尺寸 × devicePixelRatio 设像素尺寸；笔刷半径取画面短边的 10–12%，用圆头线段连接相邻两点，快速划动也不断开。
 - 鼠标移过就擦，触屏按住拖动擦；画布 touch-action: none，所以涂层区域不要超过屏幕高度的一半，留出能滚动页面的地方。
 - 擦开比例在停手约 250ms 后算一次：读一次像素，每隔 7 个像素看一次 alpha；在 pointermove 里读像素，手机上的笔迹会明显跟不上手指。
-- 擦开超过 55–65% 时，剩下的涂层 300–400ms 淡出，并用 role="status" 播报“已全部显示”；没到时播报“已擦开 N%”。
+- 擦开超过 55–65% 时，剩下的涂层约 320ms 淡出，并用 role="status" 播报“已全部显示”；没到时播报“已擦开 N%”。
 - 另给“一键揭开”“重新盖上”这类按钮，键盘和读屏用户不用擦也能看到结果；下层图片的 alt 或说明文字在擦开前就能读到。
 - 涂层上的提示（“擦一擦”）第一次落笔就隐藏；减少动态效果时去掉淡出，到阈值直接移除涂层。
 
 ## 提示词
 
-给{活动卡片}做「指针擦出另一张图」：{揭晓图片}上盖一层 canvas 涂层（{涂层样式}，中间提示“擦一擦”），鼠标移过、手指按住拖动时用 destination-out 圆头笔刷擦掉经过的区域（半径取短边 10–12%，相邻点连线），擦过的痕迹保留；画布 touch-action: none，涂层只占卡片大小；停手 250ms 后抽样统计擦开比例，超过 60% 时剩余涂层 350ms 淡出，用 role="status" 播报“已全部显示”，否则播报“已擦开 N%”；第一次落笔后隐藏提示；另给“一键揭开”“重新盖上”按钮；揭晓内容的文字说明擦开前就对读屏可读；减少动态效果时到阈值直接移除涂层。
+给{活动卡片}做「指针擦出另一张图」：{揭晓图片}上盖一层 canvas 涂层（{涂层样式}，中间提示“擦一擦”），鼠标移过、手指按住拖动时用 destination-out 圆头笔刷擦掉经过的区域（半径取短边 10–12%，相邻点连线），擦过的痕迹保留；画布 touch-action: none，涂层只占卡片大小；停手 250ms 后抽样统计擦开比例，超过 60% 时剩余涂层 320ms 淡出，用 role="status" 播报“已全部显示”，否则播报“已擦开 N%”；第一次落笔后隐藏提示；另给“一键揭开”“重新盖上”按钮；揭晓内容的文字说明擦开前就对读屏可读；减少动态效果时到阈值直接移除涂层。
 
 ## 示例
 
@@ -42,7 +42,7 @@ order: 20
 .st{padding:10px;background:#e8ebef}
 .rv{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#cfd8e0}
 .pic{position:absolute;inset:0}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .35s}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .32s}
 canvas.gone{opacity:0;pointer-events:none}
 .hint{position:absolute;left:50%;top:38%;margin:0;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.7);color:#3d4652;font-size:12px;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
 .ops{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}

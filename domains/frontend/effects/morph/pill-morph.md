@@ -24,7 +24,7 @@ order: 20
 
 - 三档尺寸都来自测量：圆点 12–16px；胶囊高 32–40px，宽 = 文字自然宽度 + 两侧内边距；卡片宽 min(300px, 容器宽 − 24px)，高按内容；锚定在顶部中点，向两侧和下方长。
 - 圆角用 px 跟着尺寸走：圆点 = 直径一半，胶囊 = 高度一半，卡片 20–24px；胶囊不要写 999px，否则过渡大半程都被夹成胶囊形，最后一刻才突然变方。
-- 展开：外壳 300–360ms、带一点回弹的减速曲线；旧内容 100ms 内先淡出，新内容等外壳长到七八成，再按标题 → 数据 → 按钮的顺序错开 40–60ms 淡入。
+- 展开：外壳约 320ms、带一点回弹的减速曲线；旧内容 100ms 内先淡出，新内容等外壳长到七八成，再按标题 → 数据 → 按钮的顺序错开 40–60ms 淡入。
 - 收起反过来：内容先退，外壳延后约 100ms 再缩；半路反悔从当前尺寸接着变，不从头重播；胶囊闲置 4–6s 自动缩回圆点（有焦点时不缩），Esc 每次退一档。
 - 圆点和胶囊是带 aria-expanded 的按钮，热区用伪元素补到 ≥ 44px；不在场的那层内容设 inert；展开成卡片后焦点移到卡片里的“收起”，收起后回到胶囊。
 - 会跳动的数字（计时、距离）用 tabular-nums，免得胶囊每秒抖一下；展开、收起、暂停各用 role="status" 播报一次，计时本身不播。
@@ -32,7 +32,7 @@ order: 20
 
 ## 提示词
 
-给{后台进行中的状态}做「小圆点长成卡片」：同一个外壳有三档：14px 小圆点（带缓慢呼吸的光圈）→ 高 36px 的胶囊（显示{简短状态}，宽 = 测量到的文字宽度 + 两侧 14px）→ 宽 min(300px, 容器宽 − 24px)、高按内容的卡片（{详细数据}和{操作按钮}）；外壳锚定在顶部中点，宽、高、圆角一起用 340ms 带轻微回弹的减速曲线过渡，圆角用 px（胶囊 = 高度一半，不写 999px）；展开时旧内容 100ms 淡出，新内容在外壳长到七八成后按标题、数据、按钮的顺序错开 50ms 淡入，不用 scale 拉伸文字；收起时内容先退、外壳延后 100ms 再缩，半路反悔从当前尺寸接着变；胶囊闲置 5s 且没有焦点时缩回圆点，Esc 每次退一档；圆点和胶囊是带 aria-expanded 的按钮，热区 ≥ 44px，不在场的层设 inert，展开成卡片后焦点移到“收起”，收起后回到胶囊；会变的数字用 tabular-nums；展开、收起、暂停用 role="status" 播报一次；减少动态效果时直接切到目标尺寸、内容同时出现、光圈不动。
+给{后台进行中的状态}做「小圆点长成卡片」：同一个外壳有三档：14px 小圆点（带缓慢呼吸的光圈）→ 高 36px 的胶囊（显示{简短状态}，宽 = 测量到的文字宽度 + 两侧 14px）→ 宽 min(300px, 容器宽 − 24px)、高按内容的卡片（{详细数据}和{操作按钮}）；外壳锚定在顶部中点，宽、高、圆角一起用 320ms 带轻微回弹的减速曲线过渡，圆角用 px（胶囊 = 高度一半，不写 999px）；展开时旧内容 100ms 淡出，新内容在外壳长到七八成后按标题、数据、按钮的顺序错开 50ms 淡入，不用 scale 拉伸文字；收起时内容先退、外壳延后 100ms 再缩，半路反悔从当前尺寸接着变；胶囊闲置 5s 且没有焦点时缩回圆点，Esc 每次退一档；圆点和胶囊是带 aria-expanded 的按钮，热区 ≥ 44px，不在场的层设 inert，展开成卡片后焦点移到“收起”，收起后回到胶囊；会变的数字用 tabular-nums；展开、收起、暂停用 role="status" 播报一次；减少动态效果时直接切到目标尺寸、内容同时出现、光圈不动。
 
 ## 示例
 
@@ -41,19 +41,19 @@ order: 20
 .st{--e:cubic-bezier(.3,1.2,.4,1);--w:14px;--h:14px;--r:7px;background:#e7eee5}
 .map{position:absolute;inset:0;width:100%;height:100%}
 .is,.tap{position:absolute;left:50%;top:12px;width:var(--w);height:var(--h);border-radius:var(--r);transform:translateX(-50%)}
-.is{z-index:2;overflow:hidden;background:#16181d;color:#fff;box-shadow:0 12px 28px -12px rgba(12,18,24,.6);transition:width .34s var(--e),height .34s var(--e),border-radius .34s var(--e),background-color .2s}
+.is{z-index:2;overflow:hidden;background:#16181d;color:#fff;box-shadow:0 12px 28px -12px rgba(12,18,24,.6);transition:width .32s var(--e),height .32s var(--e),border-radius .32s var(--e),background-color .2s}
 .is[data-s="0"]{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.25);animation:breathe 2.4s ease-in-out infinite}
 .is.paused[data-s="0"]{background:#f59e0b;animation:none}
 @keyframes breathe{50%{box-shadow:0 0 0 7px rgba(34,197,94,.25)}
 }
-.tap{z-index:3;padding:0;border:0;background:none;transition:width .34s var(--e),height .34s var(--e),border-radius .34s var(--e)}
+.tap{z-index:3;padding:0;border:0;background:none;transition:width .32s var(--e),height .32s var(--e),border-radius .32s var(--e)}
 .tap::before{content:"";position:absolute;inset:min(0px,calc(var(--h) / 2 - 22px)) min(0px,calc(var(--w) / 2 - 22px))}
 .tap:focus-visible{outline-offset:3px}
 .back .is,.back .tap{transition-delay:.1s}
 .l{position:absolute;top:0}
 .l1{left:50%;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;transform:translateX(-50%);white-space:nowrap;opacity:0;transition:opacity .1s}
 .l1.on{opacity:1;transition:opacity .18s .2s}
-.back .l1.on{transition-delay:.34s}
+.back .l1.on{transition-delay:.32s}
 .l1 svg,.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .l1 svg{color:#4ade80}
 .paused .l1 svg{color:#fbbf24}

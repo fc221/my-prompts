@@ -25,15 +25,15 @@ order: 50
 
 - 撤销条在底部居中，文案写清对象：“已删除「设计评审纪要」”+“撤销”。
 - 至少保留 10 秒；鼠标悬停或键盘聚焦时暂停倒计时；显示剩余秒数或进度条。
-- 被删项先做 200–250ms 的高度收起，下方行跟着上移，不瞬间跳位。
+- 被删项先做 240ms 的高度收起，下方行跟着上移，不瞬间跳位。
 - 撤销后恢复到原位置并高亮约 1 秒；撤销失败要说明真实结果。
-- 新的删除发生时，上一条立即生效，撤销条换成新内容，不堆叠多条。
+- 窗口内又删了别的：合并成一条“已删除 N 个”并重新计时，撤销一次全部恢复到各自原位，不堆叠多条。
 - 删除后焦点移到下一行（没有就上一行），不掉回页面顶部。
 - 列表删空时显示空状态和下一步入口。
 
 ## 提示词
 
-给{列表}的{删除 / 归档}加「操作后撤销」：点击后该行 200–250ms 收起，底部居中出现撤销条“已删除「{名称}」 撤销”，保留 10 秒并显示剩余时间，悬停或聚焦时暂停；时间到才真正调用删除接口；点撤销恢复到原位置并高亮一下；连续删除时上一条直接生效；删除后焦点移到相邻行；后端无法恢复时不显示撤销，改用确认对话框。
+给{列表}的{删除 / 归档}加「操作后撤销」：点击后该行 240ms 收起，底部居中出现撤销条“已删除「名称」 撤销”，保留 10 秒并显示剩余时间，悬停或聚焦时暂停；时间到才真正调用删除接口；点撤销恢复到原位置并高亮一下；窗口内连续删除时合并成一条“已删除 N 个”并重新计时，撤销一次全部恢复；删除后焦点移到相邻行；后端无法恢复时不显示撤销，改用确认对话框。
 
 ## 示例
 
@@ -78,27 +78,28 @@ order: 50
 export default function demo(root) {
   const D = [['设计评审纪要', '10-24'], ['Q4 预算草案', '10-23'], ['客户访谈录音', '10-22'], ['竞品功能对比', '10-20']];
   const list = root.querySelector('.list'), bar = root.querySelector('.bar'), undo = root.querySelector('.undo'), txt = root.querySelector('.txt'), sec = root.querySelector('.sec'), prog = root.querySelector('.prog'), empty = root.querySelector('.empty');
-  const DUR = 10000; let pending = null, left = 0, last = 0, paused = false, raf = 0;
+  const DUR = 10000; let pending = [], left = 0, last = 0, paused = false, raf = 0;
   const sync = () => { list.hidden = !list.children.length; empty.hidden = !list.hidden; };
-  const commit = () => { // 时间到或被新的删除顶掉：真正执行删除（示例里只是收起撤销条）
-    pending = null; cancelAnimationFrame(raf);
+  const live = () => [...list.children].filter((x) => !x.classList.contains('out'));
+  const commit = () => { // 时间到：真正执行删除（这里只收起撤销条）
+    pending = []; cancelAnimationFrame(raf);
     if (bar.contains(root.activeElement)) (list.querySelector('.del') || root.querySelector('.reset')).focus({ preventScroll: true });
     bar.hidden = true;
   };
   const tick = (t) => {
-    if (!root.host.isConnected || !pending) return;
+    if (!root.host.isConnected || !pending.length) return;
     if (!paused) left -= t - last; last = t;
     if (left <= 0) return commit();
     sec.textContent = Math.ceil(left / 1000) + ' 秒'; prog.style.transform = `scaleX(${left / DUR})`;
     raf = requestAnimationFrame(tick);
   };
   const remove = (li) => {
-    if (pending) commit();
-    const index = [...list.children].indexOf(li), hadFocus = root.activeElement === li.querySelector('.del');
-    const next = li.nextElementSibling || li.previousElementSibling;
+    const rows = live(), index = rows.indexOf(li), hadFocus = root.activeElement === li.querySelector('.del');
+    const next = rows[index + 1] || rows[index - 1];
     li.classList.add('out');
     setTimeout(() => { if (li.classList.contains('out')) { li.remove(); li.classList.remove('out'); sync(); } }, 240);
-    pending = { li, index }; txt.textContent = `已删除「${li.querySelector('b').textContent}」`;
+    pending.push({ li, index }); // 窗口内连删并进同一条，重新计时
+    txt.textContent = pending.length > 1 ? `已删除 ${pending.length} 个` : `已删除「${li.querySelector('b').textContent}」`;
     left = DUR; paused = false; bar.hidden = false; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
     if (hadFocus) (next ? next.querySelector('.del') : undo).focus({ preventScroll: true });
   };
@@ -109,12 +110,14 @@ export default function demo(root) {
   };
   const reset = () => { commit(); list.replaceChildren(...D.map(row)); sync(); };
   undo.onclick = () => {
-    if (!pending) return;
-    const { li, index } = pending, hadFocus = root.activeElement === undo; pending = null; cancelAnimationFrame(raf); bar.hidden = true;
-    li.classList.add('out'); list.insertBefore(li, list.children[index] || null); sync();
-    void li.offsetWidth; li.classList.remove('out'); li.classList.add('flash');
-    setTimeout(() => li.classList.remove('flash'), 1200);
-    if (hadFocus) li.querySelector('.del').focus({ preventScroll: true });
+    if (!pending.length) return;
+    const back = pending.reverse(), hadFocus = root.activeElement === undo; pending = []; cancelAnimationFrame(raf); bar.hidden = true;
+    // 后删的先放回，每一项都回到自己被删时的位置
+    back.forEach(({ li, index }) => { li.remove(); li.classList.remove('out'); list.insertBefore(li, live()[index] || null); });
+    back.forEach(({ li }) => li.classList.add('out')); sync();
+    void list.offsetWidth;
+    back.forEach(({ li }) => { li.classList.remove('out'); li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 1200); });
+    if (hadFocus) back[0].li.querySelector('.del').focus({ preventScroll: true });
   };
   ['pointerenter', 'focusin'].forEach((t) => bar.addEventListener(t, () => { paused = true; }));
   ['pointerleave', 'focusout'].forEach((t) => bar.addEventListener(t, () => { paused = false; }));

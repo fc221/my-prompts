@@ -23,21 +23,21 @@ order: 30
 
 ## 要点
 
-- 分类看 status 和 code，不看 message 文本：网络或超时（没有 status）、401 未登录、403 无权限、404 不存在、409 冲突、422 字段校验、429 限流、5xx 服务异常。分类函数只有一份，放 src/api/errors.ts。
+- 分类看 status 和 code，不看 detail 的文字：网络或超时（没有 status）、401 未登录、403 无权限、404 不存在、409 冲突、422 字段校验、429 限流、5xx 服务异常。分类函数只有一份，放 src/api/errors.ts。
 - 展示位置对应分类：422 回填到表单字段；查询失败在出错的区块里显示并给重试；写操作失败在原位或对话框内提示并保留输入；403、404 用页面级状态；401 全局跳登录并带回跳地址；断网用全局横幅。
-- 文案按错误码映射成中文（src/api/error-messages.ts），后端 message 只做兜底；界面上的错误都附 requestId，方便用户反馈。
-- 重试统一在缓存层：网络错误、5xx、429（按 Retry-After）自动重试，其他 4xx 不重试；界面上的“重试”按钮调用 refetch。
+- 文案按错误码映射成中文（src/api/error-messages.ts），后端的 detail 只做兜底；界面上的错误都附 traceId，方便用户反馈。
+- 重试统一在缓存层：网络错误、502、503、504 和 429（按 Retry-After）自动重试，500 和其他 4xx 不重试；界面上的“重试”按钮调用 refetch。
 - 查询的错误从缓存层的 error 状态读取渲染；写操作的错误由调用处处理（mutation 的 onError，或 try/catch 包住 await mutateAsync）。
-- 没预料到的异常交给兜底：React 用 Error Boundary 包住区块，Vue 用 onErrorCaptured 和 app.config.errorHandler，再加 unhandledrejection 监听；统一上报到监控，带路由和 requestId。
+- 没预料到的异常交给兜底：React 用 Error Boundary 包住区块，Vue 用 onErrorCaptured 和 app.config.errorHandler，再加 unhandledrejection 监听；统一上报到监控，带路由和 traceId。
 - 主动取消的请求（AbortError）和被作废的旧请求不算错误，直接忽略，规则见「改了条件旧结果作废」。
 
 ## 提示词
 
-整理 {产品} 前端的错误处理，让每个错误只在一个合适的位置提示一次：
-1. 盘点：请求拦截器里的错误处理、所有 try/catch 和 .catch、所有弹错误提示的地方；标出重复提示（拦截器和页面都弹）、吞掉错误（只打日志）、按 message 文本做判断的代码。
-2. 建 src/api/errors.ts：按状态码和业务码把错误分成网络、401、403、404、409、422、429、5xx，并按 {后端错误码清单} 写出错误码到中文文案的映射。
+整理{产品}前端的错误处理，让每个错误只在一个合适的位置提示一次：
+1. 盘点：请求拦截器里的错误处理、所有 try/catch 和 .catch、所有弹错误提示的地方；标出重复提示（拦截器和页面都弹）、吞掉错误（只打日志）、按错误文案做判断的代码。
+2. 建 src/api/errors.ts：按状态码和业务码把错误分成网络、401、403、404、409、422、429、5xx，并按{后端错误码清单}写出错误码到中文文案的映射。
 3. 按范围改：全局拦截器只处理 401、断网和 5xx 维护；查询错误在区块内显示并可重试；写操作错误在调用处提示并保留输入；422 回填到表单字段；AbortError 忽略。
-4. 未捕获异常接入错误边界和现有监控，上报带路由和 requestId。
+4. 未捕获异常接入错误边界和现有监控，上报带路由和后端返回的 traceId。
 5. 逐类模拟（断网、401、403、422、500、请求被取消），确认每类只提示一次、位置正确。汇报改动文件。
 
 ## 示例
@@ -48,8 +48,8 @@ order: 30
 import { draw, stack } from '../../_shared/diagram.ts';
 export default function demo(root) {
   draw(root, stack([
-    { t: '请求层', items: ['ApiError'], note: '各种失败归一，带 status、code、requestId' },
-    { t: '缓存层', items: ['网络错误', '5xx', '429'], note: '只这几类自动重试，其他 4xx 不重试' },
+    { t: '请求层', items: ['ApiError'], note: '各种失败归一，带 status、code、traceId' },
+    { t: '缓存层', items: ['网络错误', '502 / 503 / 504', '429'], note: '只这几类自动重试，500 和其他 4xx 不重试' },
     { t: '界面', items: ['422 → 字段', '查询 → 区块', '403/404 → 页面', '401 → 全局'], note: '一个错误只在一处展示', acc: true },
     { t: '兜底', items: ['Error Boundary', 'errorHandler'], note: '没预料到的异常，上报监控' },
   ]), { title: '前端错误分层 · 按来源和范围' });

@@ -26,13 +26,13 @@ order: 50
 - 按下时记住指针到分隔线的偏移，拖动只改左栏宽度，右栏自适应；拖动中不加过渡，旁边显示当前宽度“248px”
 - 两栏各有最小宽度（如列表 200px、正文 320px），到最小就停住；继续往里拖超过 40px 时提示“松手收起”，松手整栏收起，原位置留“展开”按钮
 - 拖动期间整页 user-select: none，页面里的 iframe 设 pointer-events: none，否则指针一进 iframe 拖动就断了
-- 双击分隔线恢复默认宽度；收起、展开用 200ms 过渡，减少动态效果时直接到位
+- 双击分隔线恢复默认宽度；收起、展开用 240ms 过渡，减少动态效果时直接到位
 - 键盘：分隔线是 role="separator"、可聚焦，aria-valuenow 用左栏占比（0–100）并带 aria-controls；←/→ 每次 16px，Enter 收起 / 展开，变化用 role="status" 播报
 - 宽度按用户记住；窗口变窄放不下两栏的最小宽度时，先收起次要的那一栏
 
 ## 提示词
 
-给{两栏页面}的{列表栏}和{正文栏}之间加「拖动分隔条改宽度」：分隔线 1px、命中区 10px，悬停或聚焦时加粗成 2px 主色并显示 col-resize 光标；拖动时保留按下偏移、只改{列表栏}宽度，不加过渡，旁边显示当前宽度；{列表栏}最小 {列表最小宽度}、{正文栏}最小 {正文最小宽度}，到最小停住，继续往里拖超过 40px 提示“松手收起”，松手收起{列表栏}并在原位置留“展开”按钮；双击恢复默认宽度；拖动期间禁止选中文字、iframe 不接收指针；分隔线 role="separator" 可聚焦，aria-valuenow 用左栏占比，←/→ 每次 16px、Enter 收起或展开；宽度按用户记住；减少动态效果时收起和展开直接到位。
+给{两栏页面}的{列表栏}和{正文栏}之间加「拖动分隔条改宽度」：分隔线 1px、命中区 10px，悬停或聚焦时加粗成 2px 主色并显示 col-resize 光标；拖动时保留按下偏移、只改{列表栏}宽度，不加过渡，旁边显示当前宽度；{列表栏}最小{列表最小宽度}、{正文栏}最小{正文最小宽度}，到最小停住，继续往里拖超过 40px 提示“松手收起”，松手收起{列表栏}并在原位置留“展开”按钮；双击恢复默认宽度；拖动期间禁止选中文字、iframe 不接收指针；分隔线 role="separator" 可聚焦，aria-valuenow 用左栏占比，←/→ 每次 16px、Enter 收起或展开；宽度按用户记住；减少动态效果时收起和展开直接到位。
 
 ## 示例
 
@@ -45,7 +45,7 @@ order: 50
 .tb span{margin-left:6px;font-weight:600;color:#1f2329}
 .tb .ctl{height:22px;margin-left:auto;padding:0 9px;border-radius:6px;font-size:11.5px}
 .body{position:relative;display:grid;grid-template-columns:var(--w,120px) minmax(0,1fr);min-height:0}
-.body.anim{transition:grid-template-columns .2s cubic-bezier(.2,0,0,1)}
+.body.anim{transition:grid-template-columns .24s cubic-bezier(.2,0,0,1)}
 .ns{user-select:none;-webkit-user-select:none}
 .ls{min-width:0;margin:0;padding:6px;overflow:hidden auto;list-style:none;background:#f7f8fa;scrollbar-width:none}
 .ls.off{visibility:hidden}
@@ -64,7 +64,7 @@ order: 50
 .doc li.ok::before{border-color:#3b5bdb;background:#3b5bdb;box-shadow:inset 0 0 0 2px #fff}
 .doc li span{overflow:hidden;text-overflow:ellipsis}
 .gut{position:absolute;top:0;bottom:0;left:calc(var(--w,120px) - 5px);z-index:2;width:10px;cursor:col-resize;touch-action:none}
-.body.anim .gut,.body.anim .wb{transition:left .2s cubic-bezier(.2,0,0,1)}
+.body.anim .gut,.body.anim .wb{transition:left .24s cubic-bezier(.2,0,0,1)}
 .gut::before{content:"";position:absolute;top:0;bottom:0;left:4.5px;width:1px;background:#e3e6eb}
 .gut:hover::before,.gut:focus-visible::before,.drag .gut::before{left:4px;width:2px;background:#3b5bdb}
 .gut:focus-visible{outline:none}
@@ -107,7 +107,7 @@ export default function demo(root) {
   const badge = (ms) => { clearTimeout(hide); body.classList.add('show'); if (ms) hide = setTimeout(() => body.classList.remove('show'), ms); };
   const fold = () => {
     folded = true; set(0, true); ls.inert = true; exp.hidden = false; body.classList.remove('show');
-    setTimeout(() => { if (folded) ls.classList.add('off'); }, 200);
+    setTimeout(() => { if (folded) ls.classList.add('off'); }, 240);
     say.textContent = '已收起笔记列表';
   };
   const unfold = (v, msg) => {

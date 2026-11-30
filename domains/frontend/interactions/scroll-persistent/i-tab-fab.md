@@ -26,14 +26,14 @@ order: 80
 - 标签栏 56px 加底部安全区，5 等分，中间一格放直径 52–56px 的圆按钮，向上凸出 14–18px；按钮和标签在任何页面都在同一个位置。
 - 标签用 aria-current="page" 标当前页；切走再切回时，各页的滚动位置和输入保持不变；再点当前标签回到顶部。
 - “+”带 aria-expanded、aria-controls 和可读名称（“新建”），打开后图标旋转 45° 变成“×”，名称改为“收起新建菜单”。
-- 3 个选项从按钮中心沿弧线弹出，相邻错开 40ms，单个约 220ms，只动 transform 和 opacity；页面压暗约 45%，标签栏一起压暗，只有“+”留在遮罩上面。
+- 3 个选项从按钮中心沿弧线弹出，相邻错开 40ms，单个约 240ms，只动 transform 和 opacity；页面压暗约 45%，标签栏一起压暗，只有“+”留在遮罩上面。
 - 用户点开时焦点移到第一个选项，方向键在选项之间移动；Esc、点遮罩、再点“+”都关闭菜单，焦点回到“+”；用 Tab 把焦点移出菜单时直接收起，焦点留在用户去的地方。
 - 内容区底部留出标签栏高度 + 凸出部分 + 安全区，最后一条能完整滚到标签栏上方，不被圆按钮挡住。
 - 菜单打开和关闭用 role="status" 播报；减少动态效果时选项直接出现，图标直接换成“×”。
 
 ## 提示词
 
-给{产品}的底部标签栏做「标签栏正中的主按钮」：56px 标签栏加安全区，{标签数}个标签分在两侧，正中一个 54px 的圆形“+”按钮向上凸出 16px；标签只负责切页，用 aria-current="page" 标当前页，切走再切回时保留各页的滚动位置，再点当前标签回到顶部；“+”不是标签，不带 aria-current，带 aria-expanded、aria-controls 和名称“新建”；点开后“+”旋转 45° 变“×”，{新建选项}沿弧线从按钮中心依次弹出（错开 40ms，每个约 220ms，只动 transform 和 opacity），页面和标签栏压暗约 45%，只有“+”在遮罩上面；用户点开时焦点移到第一个选项，方向键切换选项，Esc、点遮罩、再点“+”关闭并把焦点还给“+”，用 Tab 把焦点移出菜单时直接收起；内容区底部留出标签栏高度 + 凸出部分 + 安全区；开关用 role="status" 播报；减少动态效果时直接出现。
+给{产品}的底部标签栏做「标签栏正中的主按钮」：56px 标签栏加安全区，{标签数}个标签分在两侧，正中一个 54px 的圆形“+”按钮向上凸出 16px；标签只负责切页，用 aria-current="page" 标当前页，切走再切回时保留各页的滚动位置，再点当前标签回到顶部；“+”不是标签，不带 aria-current，带 aria-expanded、aria-controls 和名称“新建”；点开后“+”旋转 45° 变“×”，{新建选项}沿弧线从按钮中心依次弹出（错开 40ms，每个约 240ms，只动 transform 和 opacity），页面和标签栏压暗约 45%，只有“+”在遮罩上面；用户点开时焦点移到第一个选项，方向键切换选项，Esc、点遮罩、再点“+”关闭并把焦点还给“+”，用 Tab 把焦点移出菜单时直接收起；内容区底部留出标签栏高度 + 凸出部分 + 安全区；开关用 role="status" 播报；减少动态效果时直接出现。
 
 ## 示例
 
@@ -69,7 +69,7 @@ order: 80
 .tab[aria-current=page]{color:#e0603a;font-weight:600}
 .mid{position:relative}
 .fab{position:absolute;left:50%;top:-16px;z-index:4;display:grid;place-items:center;width:54px;height:54px;margin-left:-27px;padding:0;border:0;border-radius:50%;background:linear-gradient(145deg,#f4835a,#e0503a);color:#fff;box-shadow:0 0 0 4px #fff,0 8px 18px -6px rgba(224,80,58,.65)}
-.fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:transform .22s cubic-bezier(.2,0,0,1)}
+.fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:transform .24s cubic-bezier(.2,0,0,1)}
 .fab[aria-expanded=true] svg{transform:rotate(45deg)}
 .ov{position:absolute;inset:0;z-index:2;background:rgba(24,18,12,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .open .ov{opacity:1;visibility:visible;transition:opacity .2s}
@@ -80,7 +80,7 @@ order: 80
 .opt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 .opt:focus-visible{outline:none}
 .opt:focus-visible i{outline:2px solid #fff;outline-offset:2px}
-.open .opt{opacity:1;transform:translate(var(--dx),var(--dy));transition:transform .22s cubic-bezier(.2,.9,.3,1.25),opacity .14s}
+.open .opt{opacity:1;transform:translate(var(--dx),var(--dy));transition:transform .24s cubic-bezier(.2,.9,.3,1.25),opacity .14s}
 .open .opt:nth-child(2){transition-delay:.04s}
 .open .opt:nth-child(3){transition-delay:.08s}
 @container (max-width:320px){.pg{padding-left:12px;padding-right:12px}

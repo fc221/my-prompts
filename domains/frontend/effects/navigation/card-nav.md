@@ -24,15 +24,15 @@ order: 60
 
 - 收起时导航条高约 44–52px；展开高度 = 导航条 + 卡片区的实测高度，窗口变窄、卡片换行后用 ResizeObserver 重新量
 - 展开：容器高度约 320ms 缓出变高，卡片从下方 14px 处淡入上移，比容器晚 80ms 起步，相邻错开 50ms
-- 收起：卡片在 150ms 内先淡出，容器等约 100ms 再收回；两段都用 CSS transition，连点时从当前高度直接反向，不跳到头或尾
+- 收起：卡片在 160ms 内先淡出，容器等约 100ms 再收回；两段都用 CSS transition，连点时从当前高度直接反向，不跳到头或尾
 - 菜单按钮是带 aria-expanded 的 `<button>`，图标两条线变成叉；收起时卡片区加 inert，Tab 走不到看不见的链接
 - Esc 收起，焦点原本在卡片里就送回菜单按钮；点导航条外面的页面也收起
 - 容器的 overflow: hidden 会裁掉焦点框：卡片留出内边距，卡片里的链接焦点框贴着文字画
-- 减少动态效果时高度直接切换，卡片只做 150ms 淡入
+- 减少动态效果时高度直接切换，卡片只做 160ms 淡入
 
 ## 提示词
 
-把{产品}的顶部导航做成「菜单展开成卡片」：收起时是一条高 48px 的圆角导航条（左边菜单按钮、中间 Logo、右边主按钮）；点菜单按钮后同一个容器向下变高，里面放{分类数}张不同底色的分类卡片，每张一个栏目名和 2–3 个子链接，卡片从下方 14px 淡入上移、相邻错开 50ms；展开高度按卡片实际内容测量，尺寸变化时重算，不写死；再点一次时卡片先在 150ms 内淡出，容器再收回；高度和卡片都用 CSS transition，连续点击从当前状态反向；按钮用 aria-expanded，收起后卡片区加 inert；Esc 或点导航外部收起，焦点在卡片里时送回菜单按钮；减少动态效果时高度直接切换、卡片只淡入。
+把{产品}的顶部导航做成「菜单展开成卡片」：收起时是一条高 48px 的圆角导航条（左边菜单按钮、中间 Logo、右边主按钮）；点菜单按钮后同一个容器向下变高，里面放{分类数}张不同底色的分类卡片，每张一个栏目名和 2–3 个子链接，卡片从下方 14px 淡入上移、相邻错开 50ms；展开高度按卡片实际内容测量，尺寸变化时重算，不写死；再点一次时卡片先在 160ms 内淡出，容器再收回；高度和卡片都用 CSS transition，连续点击从当前状态反向；按钮用 aria-expanded，收起后卡片区加 inert；Esc 或点导航外部收起，焦点在卡片里时送回菜单按钮；减少动态效果时高度直接切换、卡片只淡入。
 
 ## 示例
 
@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cup{right:40px;bottom:28px;width:120px;height:120px}
 }
 @media (prefers-reduced-motion:reduce){.nav,.nav.open,.ic::before,.ic::after{transition:none}
-.cd,.open .cd{transform:none;transition:opacity .15s}
+.cd,.open .cd{transform:none;transition:opacity .16s}
 }
 </style>
 

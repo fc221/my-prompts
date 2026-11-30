@@ -16,7 +16,7 @@ order: 80
 
 ## 不适合
 
-入口超过 5 个时把次要的收进“我的”或分类页；桌面端用侧栏或顶栏；“发布”“支付”这类动作不要放进标签栏。
+入口超过 5 个时把次要的收进“我的”或分类页；桌面端用侧栏或顶栏；“发布”“支付”这类动作不要放进标签栏；新建是最核心的高频动作时例外，见「标签栏正中的主按钮」。
 
 ## 要点
 
@@ -30,7 +30,7 @@ order: 80
 
 ## 提示词
 
-给{H5 / App 式页面}做「底部标签栏」：在项目组件库的标签页或横向菜单上做（切换页面内容：Element Plus el-tabs tab-position="bottom" stretch / Naive UI n-tabs placement="bottom" justify-content="space-evenly" / Ant Design Vue a-tabs tabPosition="bottom" centered；按路由跳转：el-menu / n-menu / a-menu mode="horizontal"），切换和当前项用组件的，外观靠样式覆盖。{3–5} 个一级入口等分宽度，高 56px 并加 env(safe-area-inset-bottom)；每项 24px 图标 + 12px 文字，当前项强调色 + 实心图标（其余线框图标）；消息角标用组件库的徽标（el-badge / n-badge / a-badge），超过 99 显示 99+，只提示新内容用小圆点；切换时保留各板块的滚动位置和状态，再点当前项回到顶部；进入二级页面时隐藏；软键盘弹出时不顶起；桌面宽度改为侧栏或顶栏。
+给{H5 / App 式页面}做「底部标签栏」：在项目组件库的标签页或横向菜单上做（切换页面内容：Element Plus el-tabs tab-position="bottom" stretch / Naive UI n-tabs placement="bottom" justify-content="space-evenly" / Ant Design Vue a-tabs tabPosition="bottom" centered；按路由跳转：el-menu / n-menu / a-menu mode="horizontal"），切换和当前项用组件的，外观靠样式覆盖。{入口数，如 3–5} 个一级入口等分宽度，高 56px 并加 env(safe-area-inset-bottom)；每项 24px 图标 + 12px 文字，当前项强调色 + 实心图标（其余线框图标）；消息角标用组件库的徽标（el-badge / n-badge / a-badge），超过 99 显示 99+，只提示新内容用小圆点；切换时保留各板块的滚动位置和状态，再点当前项回到顶部；进入二级页面时隐藏；软键盘弹出时不顶起；桌面宽度改为侧栏或顶栏。
 
 ## 示例
 

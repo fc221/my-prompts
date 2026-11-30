@@ -23,7 +23,7 @@ App 和 H5 里需要随时找得到、又不能长期挡住内容的入口：在
 ## 要点
 
 - 直径 44–48px，圆形带阴影；默认停在右侧、距底约 1/3 屏，记住上次的位置
-- 按下后移动超过 6px 才算拖动，否则当作点击；拖动时跟手，不加过渡
+- 按下后移动超过 4px 才算拖动，否则当作点击；拖动时跟手，不加过渡
 - 松手按中心点吸到较近的一侧，距边 12px（再加左右安全区），上下限制在顶栏以下、底栏和底部安全区以上；240ms 缓出，只动 transform
 - 页面滚动时向所在一侧缩进半个按钮、不透明度降到 0.6，停止滚动 200ms 后滑回
 - 键盘：聚焦后 ←/→ 换到左侧或右侧，↑/↓ 每次移 24px；按钮有明确的名称，如“联系客服”
@@ -32,7 +32,7 @@ App 和 H5 里需要随时找得到、又不能长期挡住内容的入口：在
 
 ## 提示词
 
-给{H5 / App 页面}加「吸边悬浮球」：{客服}入口做成 48px 圆形按钮，默认在右侧距底约 1/3 屏，记住上次位置；按下移动超过 6px 才算拖动，拖动时跟手；松手按中心点吸到较近的左侧或右侧，距边 12px 并让出安全区，上下不进入顶栏、底栏和底部安全区，240ms 缓出只动 transform；页面滚动时向所在一侧缩进半个按钮、不透明度 0.6，停止滚动 200ms 后滑回；聚焦时 ←/→ 换边、↑/↓ 移 24px，按钮有可读名称；换边和打开用 role="status" 播报；页面里另外保留一个常规入口；减少动态效果时直接到位。
+给{H5 / App 页面}加「吸边悬浮球」：{客服}入口做成 48px 圆形按钮，默认在右侧距底约 1/3 屏，记住上次位置；按下移动超过 4px 才算拖动，拖动时跟手；松手按中心点吸到较近的左侧或右侧，距边 12px 并让出安全区，上下不进入顶栏、底栏和底部安全区，240ms 缓出只动 transform；页面滚动时向所在一侧缩进半个按钮、不透明度 0.6，停止滚动 200ms 后滑回；聚焦时 ←/→ 换边、↑/↓ 移 24px，按钮有可读名称；换边和打开用 role="status" 播报；页面里另外保留一个常规入口；减少动态效果时直接到位。
 
 ## 示例
 
@@ -87,7 +87,7 @@ export default function demo(root) {
   });
   fab.addEventListener('pointermove', (e) => {
     if (!drag) return;
-    if (!drag.moved) { if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return; drag.moved = true; tucked = false; fab.classList.add('drag'); }
+    if (!drag.moved) { if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return; drag.moved = true; tucked = false; fab.classList.add('drag'); }
     const { r, f } = drag; x = Math.max(0, Math.min(W - S, (e.clientX - r.left) * f - drag.ox)); y = Math.max(0, Math.min(H - S, (e.clientY - r.top) * f - drag.oy)); render();
   });
   const end = () => { if (!drag) return; const d = drag; drag = null; dragged = d.moved; fab.classList.remove('drag'); if (d.moved) dock(x + S / 2 < W / 2 ? 'l' : 'r'); };

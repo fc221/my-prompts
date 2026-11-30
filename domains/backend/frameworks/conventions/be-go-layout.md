@@ -25,23 +25,23 @@ Go 后端服务的目录和包约定：cmd/ 放程序入口，internal/ 下按�
 ## 要点
 
 - 目录：cmd/api/main.go 只做读配置、建依赖、启动和退出；业务包 internal/order/（handler.go、service.go、store.go、model.go 和对应的 _test.go）、internal/member/；横切代码放 internal/platform/（db、log、middleware）；migrations/ 放 SQL；根目录放 go.mod、Makefile、.env.example。确实要给外部仓库引用的代码才放 pkg/。
-- 组装：每层一个结构体配 New 开头的构造函数，依赖作为参数传入，如 order.NewService(store, logger)；main 里按 db → store → service → handler → 路由的顺序组装；不用包级全局变量，也不在 init() 里建连接。依赖多到手写吃力时，再引入 wire 一类生成工具。
+- 组装：每层一个结构体配 New 开头的构造函数，依赖作为参数传入，如 order.NewService(store, logger)；main 里按 db → store → service → handler → 路由的顺序组装；不用包级全局变量，也不在 init() 里建连接。依赖多到手写吃力时，再引入 uber-go/fx 这类依赖注入库（google/wire 已归档，不再维护）。
 - 接口：在使用方按需定义小接口，只列用到的方法（service 需要的 Store 通常 3–5 个方法）；只有一个实现、测试也不需要替换的地方，直接用具体类型。
 - 配置：启动时从环境变量读到一个 Config 结构体（os.Getenv 或 caarlos0/env 这类库），缺必填项立刻退出并打印缺的键名；环境差异只体现在环境变量上，代码里不写 if env == "prod" 分支；本地 .env 不提交，提交 .env.example。
 - 数据库：database/sql 配 pgx 驱动，或直接用 pgxpool；SQL 写在 store 层，想要类型安全就用 sqlc 从 SQL 生成代码；迁移用 golang-migrate 或 goose，文件带序号或时间戳并写 up / down，作为部署步骤单独执行，不在应用启动时自动建表。
 - 错误：往上返回时用 fmt.Errorf 加 %w 包一层上下文（如 "get order 1024: %w"）；业务错误定义成包级哨兵变量（ErrOrderNotFound）或自定义错误类型，调用方用 errors.Is、errors.As 判断；同一个错误只在最上层记一次日志。
-- 日志和 context：用标准库 log/slog，生产用 slog.NewJSONHandler；凡是做 IO 的函数，第一个参数都是 ctx context.Context，一路传到数据库调用，不存进结构体字段；请求 ID 由中间件生成并放进 context，记日志时带上。
+- 日志和 context：用标准库 log/slog，生产用 slog.NewJSONHandler；凡是做 IO 的函数，第一个参数都是 ctx context.Context，一路传到数据库调用，不存进结构体字段；trace_id 由中间件从 traceparent 读取或生成后放进 context，记日志时带上（见「结构化日志」）。
 - 测试和命令：测试文件和被测代码放同一目录，用表格驱动加 t.Run 子测试；store 层用 testcontainers-go 起真实数据库测；Makefile 收拢 go run ./cmd/api、go test -race ./...、go vet ./...、golangci-lint run 和迁移命令。
 
 ## 提示词
 
-在{服务名}（Go 1.22+）里{新建业务包 / 检查现有布局并纠正}，业务：{模块}（如订单、门店、会员）。
+在{项目}（Go 1.22+）里{新建业务包 / 检查现有布局并纠正}，业务：{模块}（如订单、门店、会员）。
 先读 go.mod、cmd/ 下的 main.go 和一个现有业务包，确认 Go 版本、数据库驱动、迁移工具和日志库；已经在用的库继续用，不新增同类依赖。按这套布局做：
 {{要点}}
 
 新建时：建 internal/{模块}/，写 model、store、service、handler 和表格驱动的 service 单测，在 main.go 里接上组装和路由，在 migrations/ 加一对 up / down 文件。
 检查时：先画出现有包之间的依赖关系，标出按层分包、全局变量、init 里建连接、接口定义在实现方这些问题，给出搬迁清单等我确认，再按包分批改，每批跑 go build ./... 和 go test ./...。
-最后说明改了哪些文件，以及本地怎么启动和验证。
+最后列出改动的文件和验证命令。
 
 ## 示例
 

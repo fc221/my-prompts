@@ -1,7 +1,7 @@
 ---
 zh: 滚动放大到满屏
 en: Scroll zoom to full bleed
-aka: 滚动缩放 滚动放大 卡片放大铺满 图片放大到全屏 scroll zoom
+aka: 滚动缩放 卡片放大铺满 图片放大到全屏 scroll zoom
 order: 95
 ---
 

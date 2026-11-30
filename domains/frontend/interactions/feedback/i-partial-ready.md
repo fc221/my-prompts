@@ -28,12 +28,12 @@ tab: 先好先用
 - 占位先按最终尺寸留好（比例框或骨架），结果出来原地替换，不挤动别的格子和正在看的位置
 - 第一项可用时播报“方图已就绪（1 / 4），可以先下载”，之后每项就绪播报一次，数量变化不刷屏
 - 一项失败只标这一项，其他项照常可用；“打包下载”这类整批操作等全部结束才开放，并写明还差几项
-- 新结果只做 150–200ms 淡入，减少动态效果时直接出现
+- 新结果只做 160ms 淡入，减少动态效果时直接出现
 - 流式输出的文字区分“草稿”和“最终版”，最终版到了才能复制或导出
 
 ## 提示词
 
-把{批量任务，如 导出 4 个尺寸的海报}改成「先好的先能用」：每份结果一个固定格子，按结果 id 原地更新，不按完成先后重排；每项显示排队 / 生成中 / 可用 / 失败，占位按最终比例预留，完成后原地替换；某一项完整可用后立即开放这一项的预览和下载，没完成的按钮显示“生成中…”且不可执行；一项失败只影响这一项；“打包下载”等整批操作等全部结束再开放并写明还差几项；每项就绪时用 role="status" 播报一次“{名称}已就绪（已就绪数 / 总数）”。
+把{批量任务，如 导出 4 个尺寸的海报}改成「先好的先能用」：每份结果一个固定格子，按结果 id 原地更新，不按完成先后重排；每项显示排队 / 生成中 / 可用 / 失败，占位按最终比例预留，完成后原地替换；某一项完整可用后立即开放这一项的预览和下载，没完成的按钮显示“生成中…”且不可执行；一项失败只影响这一项；“打包下载”等整批操作等全部结束再开放并写明还差几项；每项就绪时用 role="status" 播报一次“「名称」已就绪（已就绪数 / 总数）”。
 
 ## 示例
 
@@ -54,7 +54,7 @@ li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:5px;border:1px
 li[data-s=run] .shape{border-style:solid;border-color:#dfe3ea;background:linear-gradient(100deg,#eceef2 30%,#f8f9fb 50%,#eceef2 70%) 0 0/300% 100%;animation:sh 1.2s linear infinite}
 @keyframes sh{to{background-position:-150% 0}
 }
-li[data-s=ready] .shape{border:0;background:radial-gradient(circle at 72% 30%,#ffd88a 0 13%,transparent 14%),linear-gradient(165deg,#f08a4b,#c2413c 60%,#6e2340);animation:in .2s ease-out}
+li[data-s=ready] .shape{border:0;background:radial-gradient(circle at 72% 30%,#ffd88a 0 13%,transparent 14%),linear-gradient(165deg,#f08a4b,#c2413c 60%,#6e2340);animation:in .16s ease-out}
 li[data-s=ready] .shape::after{content:"";position:absolute;left:12%;bottom:16%;width:46%;height:9%;border-radius:2px;background:rgba(255,255,255,.88);box-shadow:0 calc(var(--h) * -.14) 0 -1px rgba(255,255,255,.6)}
 @keyframes in{from{opacity:0}
 }

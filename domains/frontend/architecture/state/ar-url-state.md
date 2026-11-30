@@ -25,7 +25,7 @@ URL 和组件状态各存一份、再用 watch / useEffect 互相同步，会出
 
 - 路径放身份，查询参数放视图：/orders/:id 表示哪个订单，?status=paid&page=2 表示怎么看。
 - 每个页面一份参数 schema（Zod、Valibot 均可），写清参数名、类型、默认值和合法取值；缺失或非法的值回退默认值，页面照常渲染。
-- 写法统一：默认值不写进 URL；参数名用短的小写英文（q、page、size、sort、status）；多选用逗号拼接（status=paid,refunded）；排序写成 sort=createdAt.desc。
+- 写法统一：默认值不写进 URL；参数名和接口的查询参数同名（q、page、pageSize、sort、status，约定见「列表分页」「过滤、排序与字段选择」）；多选用逗号拼接（status=paid,refunded）；排序写成 sort=-createdAt，减号表示倒序。
 - push 还是 replace：切标签页、打开详情这类用户会想退回去的用 push；输入搜索词、拖滑块、改筛选用 replace。
 - 实现：React Router 用 useSearchParams；TanStack Router 用 validateSearch 绑定 schema；Next.js App Router 用 useSearchParams 读、router.replace 写；参数多的 React 项目可用 nuqs 这类类型化查询参数库。Vue Router 读 route.query、写 router.replace，可用 VueUse 的 useRouteQuery 得到可写的 ref。
 - 每个页面封装一个读写参数的 hook / 组合式函数（useOrderListParams），返回类型化的参数对象和 setParams；改筛选时同时把 page 重置为 1。
@@ -34,9 +34,9 @@ URL 和组件状态各存一份、再用 watch / useEffect 互相同步，会出
 
 ## 提示词
 
-把 {列表页} 的筛选、排序、分页和标签页状态改为以 URL 为准：
+把{列表页}的筛选、排序、分页和标签页状态改为以 URL 为准：
 1. 读现状：列出这些状态现在存在哪（组件状态、store、URL）以及相互同步的代码。
-2. 为页面写参数 schema：参数名、类型、默认值、合法取值（{筛选项}）；非法值回退默认值，默认值不写进 URL，多选用逗号拼接。
+2. 为页面写参数 schema：参数名（和接口查询参数同名：page、pageSize，排序写成 sort=-createdAt，减号表示倒序）、类型、默认值、合法取值（{筛选项}）；非法值回退默认值，默认值不写进 URL，多选用逗号拼接。
 3. 封装一个读写参数的 hook / 组合式函数（如 useOrderListParams）：从 URL 解析出类型化对象；改筛选用 replace 并把页码重置为 1，切换标签页和打开详情用 push；搜索框防抖 300ms 后再写 URL。
 4. 请求直接用解析后的参数做查询键，删掉旧的筛选状态和同步代码。
 5. 验证：刷新、复制链接到新标签页、前进后退、手动把参数改成非法值，页面都能还原或回退默认。汇报改动文件。

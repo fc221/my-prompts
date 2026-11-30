@@ -7,7 +7,7 @@ order: 30
 
 ## 是什么
 
-用 Vite 搭的 Vue 单页应用的目录、组件、路由、数据、样式和测试约定，以 Vue 3.5 为准（3.6 尚在测试版）：组合式 API 加 script setup 加 TypeScript，全局状态用 Pinia。需要服务端渲染的看「Nuxt 项目约定」。
+用 Vite 搭的 Vue 单页应用的目录、组件、路由、数据、样式和测试约定，以 Vue 3.5 为准（更新的版本等正式版发布后再升，候选版和测试版不进项目）：组合式 API 加 script setup 加 TypeScript，全局状态用 Pinia。需要服务端渲染的看「Nuxt 项目约定」。
 
 ## 适合
 

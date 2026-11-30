@@ -28,7 +28,7 @@ order: 20
 
 ## 提示词
 
-{列表 / 卡片 / 详情}首次加载时用骨架屏：用项目组件库自带的骨架屏（Element Plus el-skeleton :loading animated :rows :count，template 插槽配 el-skeleton-item；Naive UI n-skeleton text :repeat 加 circle / height / width 拼形状；Ant Design Vue a-skeleton :loading active :avatar :title :paragraph="{ rows: N }"），不手写。动画一定要开（animated / active）；形状和真实内容一致：头像、标题、文字行数、图片区都按真实布局预留，列表画 {3} 条；加载完成直接替换且不跳动；300ms 内完成的请求不显示（Element Plus 用 throttle，其他两家自己延迟）；刷新已有数据时不用骨架，保留旧内容；表格保留真实表头和列宽；骨架和转圈不叠加。
+{列表 / 卡片 / 详情}首次加载时用骨架屏：用项目组件库自带的骨架屏（Element Plus el-skeleton :loading animated :rows :count，template 插槽配 el-skeleton-item；Naive UI n-skeleton text :repeat 加 circle / height / width 拼形状；Ant Design Vue a-skeleton :loading active :avatar :title :paragraph="{ rows: N }"），不手写。动画一定要开（animated / active）；形状和真实内容一致：头像、标题、文字行数、图片区都按真实布局预留，列表画{骨架条数，如 3} 条；加载完成直接替换且不跳动；300ms 内完成的请求不显示（Element Plus 用 throttle，其他两家自己延迟）；刷新已有数据时不用骨架，保留旧内容；表格保留真实表头和列宽；骨架和转圈不叠加。
 
 ## 示例
 

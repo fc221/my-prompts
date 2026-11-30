@@ -35,9 +35,9 @@ order: 15
 
 ## 提示词
 
-写一个脚本把 {数据来源}（如题库导出的 JSON）批量编译成 {文档类型}（如单元测验试卷）PDF，用 XeLaTeX + ctex。
+写一个脚本把{数据来源，如 题库导出的 JSON}批量编译成{文档类型，如 单元测验试卷} PDF，用 XeLaTeX + ctex。
 1. 先读现有模板和数据；模板里用占位标记，由脚本填入转义后的数据：反斜杠、花括号、$、&、%、#、_、^、~ 全部转义，只有可信来源的公式字段原样放入。
-2. 文档类用 ctexart，fontset=none，正文和标题字体指定项目 fonts/ 里的思源宋体和思源黑体；页眉放 {页眉内容}，页脚用 fancyhdr + lastpage 显示“第 X 页 / 共 Y 页”。
+2. 文档类用 ctexart，fontset=none，正文和标题字体指定项目 fonts/ 里的思源宋体和思源黑体；页眉放{页眉内容}，页脚用 fancyhdr + lastpage 显示“第 X 页 / 共 Y 页”。
 3. 用 latexmk -xelatex -interaction=nonstopmode -halt-on-error -no-shell-escape 编译，只允许读写当前目录；每份在独立临时目录里编译，完成后清理中间文件。
 4. 单份超时 60 秒，超时杀掉整个进程组；日志里出现 Missing character 或 Undefined control sequence 判定失败，报告出错行号和数据 id。
 5. 给出 Dockerfile：TeX Live 精简安装加用到的宏包、中文字体，构建时先编译一份样本生成字体缓存。
@@ -58,7 +58,7 @@ export default function demo(root) {
 \setCJKsansfont{Source Han Sans SC}
 \usepackage{fancyhdr,lastpage}
 \pagestyle{fancy}
-\cfoot{第 \thepage{} 页 共 \pageref{LastPage} 页}
+\cfoot{第 \thepage{} 页 / 共 \pageref{LastPage} 页}
 ` },
     { t: '编译', text: String.raw`
 latexmk -xelatex -no-shell-escape \

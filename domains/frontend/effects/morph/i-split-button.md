@@ -22,17 +22,17 @@ order: 70
 
 ## 要点
 
-- 空闲时一个整宽胶囊（高 48px）；开始后同一位置从中间分成左右两半，缝隙从 0 张开到 10px，内侧圆角同时变圆，约 300ms 缓出。
+- 空闲时一个整宽胶囊（高 48px）；开始后同一位置从中间分成左右两半，缝隙从 0 张开到 10px，内侧圆角同时变圆，约 320ms 缓出。
 - 两个按钮等宽、位置固定：左边“暂停 / 继续”是同一个按钮换文字，右边“结束”用警示色浅底，两者不要一样重。
 - 裂开后焦点移到“暂停”，结束后移回“开始”；藏起来的按钮设 visibility: hidden，Tab 不到。
 - 计时数字用等宽数字；状态用文字写出（“计时中”“已暂停”），暂停时数字变淡，不只靠颜色。
 - 结束时两半合拢、“开始”淡回，原位写出本次结果（“本次专注 25:00，已记入今日”），用 role="status" 播报一次。
-- 录了很久的内容，“结束”后给 5 秒撤销，不要叠两层确认框。
+- 录了很久的内容，“结束”后给至少 10 秒撤销，不要叠两层确认框。
 - 减少动态效果时去掉缝隙和圆角过渡，直接换成两个按钮。
 
 ## 提示词
 
-给{计时页}的主按钮做「开始键拆成暂停 / 结束」：空闲时是整宽“开始”胶囊（高 48px）；点下后同一位置从中间裂开成“暂停”和“结束”两个等宽按钮，缝隙从 0 张开到 10px、内侧圆角变圆，约 300ms 缓出，同时开始计时；“暂停 / 继续”是同一个按钮换文字，“结束”用警示色浅底；裂开后焦点落在“暂停”，藏起的按钮 visibility: hidden；结束后两个按钮合回“开始”，焦点回到“开始”，原位显示本次结果并用 role="status" 播报；计时数字等宽，状态用文字写出；减少动态效果时直接切换，不做缝隙过渡。
+给{计时页}的主按钮做「开始键拆成暂停 / 结束」：空闲时是整宽“开始”胶囊（高 48px）；点下后同一位置从中间裂开成“暂停”和“结束”两个等宽按钮，缝隙从 0 张开到 10px、内侧圆角变圆，约 320ms 缓出，同时开始计时；“暂停 / 继续”是同一个按钮换文字，“结束”用警示色浅底；裂开后焦点落在“暂停”，藏起的按钮 visibility: hidden；结束后两个按钮合回“开始”，焦点回到“开始”，原位显示本次结果并用 role="status" 播报；计时数字等宽，状态用文字写出；减少动态效果时直接切换，不做缝隙过渡。
 
 ## 示例
 
@@ -46,10 +46,10 @@ order: 70
 .time{display:flex;align-items:baseline;font-size:40px;font-weight:600;line-height:46px;font-variant-numeric:tabular-nums;transition:opacity .2s}
 .time small{font-size:22px;font-weight:500;color:#5b616e}
 .pause .time{opacity:.5}
-.sb{position:relative;display:flex;gap:0;width:100%;height:48px;margin-top:2px;transition:gap .3s cubic-bezier(.2,0,0,1)}
+.sb{position:relative;display:flex;gap:0;width:100%;height:48px;margin-top:2px;transition:gap .32s cubic-bezier(.2,0,0,1)}
 .sb button{border:0;font-size:15px;font-weight:600;white-space:nowrap}
 .sb button:active{filter:brightness(.92)}
-.h{flex:1 1 0;min-width:0;background:#3b5bdb;color:transparent;visibility:hidden;transition:border-radius .3s cubic-bezier(.2,0,0,1),background-color .3s,color .2s,visibility 0s .3s}
+.h{flex:1 1 0;min-width:0;background:#3b5bdb;color:transparent;visibility:hidden;transition:border-radius .32s cubic-bezier(.2,0,0,1),background-color .32s,color .2s,visibility 0s .32s}
 .p{border-radius:24px 0 0 24px}
 .e{border-radius:0 24px 24px 0}
 .go{position:absolute;inset:0;border-radius:24px;background:#3b5bdb;color:#fff;transition:opacity .15s .28s}

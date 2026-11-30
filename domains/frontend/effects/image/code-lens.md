@@ -32,12 +32,12 @@ tab: 代码透视
 - 鼠标移入淡入、移出淡出（120ms）。
 - 触屏按住才出现，镜头放在手指上方（半径 + 16px）；画框 touch-action: none，所以高度控制在屏幕一半以内。
 - 画框可聚焦：聚焦时出现镜头，方向键移动 10px，Shift 30px，Esc 收起。
-- 另给“全部透视”按钮，半径涨到盖满画框（约 360ms），键盘、触屏、想看全貌的人都用得上；结果用 role="status" 播报。
-- 减少动态效果时半径直接切换，不做自动滑动。
+- 另给“全部透视”按钮，半径涨到盖满画框（约 320ms），键盘、触屏、想看全貌的人都用得上；结果用 role="status" 播报。
+- 减少动态效果时半径直接切换。
 
 ## 提示词
 
-给{首屏产品示意}做「代码透视镜」：用同一份结构叠两层，成品在下，线框层在上；线框层由成品 DOM 克隆而来，原文字设为透明以保留盒子，每块用 ::after 写一行 11px 等宽的{代码标注}，虚线框配深色蓝图底，层上加 inert 和 aria-hidden，成品里的按钮照常能点；线框层用 clip-path: circle(r at x y) 只露出指针处直径 150px 的圆，x、y 放在 CSS 变量里，pointermove 用 requestAnimationFrame 合并，镜头紧跟指针，外圈单独一个元素画白边和阴影；鼠标移入淡入、移出淡出 120ms；触屏按住才出现，镜头放在手指上方（半径 + 16px），画框 touch-action: none；画框可聚焦，聚焦时出现镜头，方向键移动 10px、Shift 30px，Esc 收起；另给“全部透视”按钮，半径 360ms 涨到盖满画框，再点收回，用 role="status" 播报；减少动态效果时半径直接切换。
+给{首屏产品示意}做「代码透视镜」：用同一份结构叠两层，成品在下，线框层在上；线框层由成品 DOM 克隆而来，原文字设为透明以保留盒子，每块用 ::after 写一行 11px 等宽的{代码标注}，虚线框配深色蓝图底，层上加 inert 和 aria-hidden，成品里的按钮照常能点；线框层用 clip-path: circle(r at x y) 只露出指针处直径 150px 的圆，x、y 放在 CSS 变量里，pointermove 用 requestAnimationFrame 合并，镜头紧跟指针，外圈单独一个元素画白边和阴影；鼠标移入淡入、移出淡出 120ms；触屏按住才出现，镜头放在手指上方（半径 + 16px），画框 touch-action: none；画框可聚焦，聚焦时出现镜头，方向键移动 10px、Shift 30px，Esc 收起；另给“全部透视”按钮，半径 320ms 涨到盖满画框，再点收回，用 role="status" 播报；减少动态效果时半径直接切换。
 
 ## 示例
 
@@ -121,7 +121,7 @@ export default function demo(root) {
     let t0 = 0;
     const tick = (t) => {
       if (!root.host.isConnected) return;
-      t0 ||= t; const k = Math.min(1, (t - t0) / 360), e = 1 - (1 - k) ** 3;
+      t0 ||= t; const k = Math.min(1, (t - t0) / 320), e = 1 - (1 - k) ** 3;
       fr.style.setProperty('--r', from + (to - from) * e + 'px');
       if (k < 1) tween = requestAnimationFrame(tick); else done();
     };

@@ -24,15 +24,15 @@ order: 70
 
 - 每颗气泡高至少 40px、左右内边距 16px 以上、文字 16px 起；横竖间距 ≥ 8px，任何屏宽下都不重叠，放不下就换行
 - 弹出：从 0.5 倍、透明开始放大到原尺寸，用带回弹的曲线（如 cubic-bezier(.34,1.4,.64,1)）约 400ms，相邻错开 40–50ms
-- 收起：不错开，150ms 内一起缩小淡出；都用 CSS transition，连点时从当前状态直接反向
+- 收起：不错开，160ms 内一起缩小淡出；都用 CSS transition，连点时从当前状态直接反向
 - 可以给每颗气泡 ±4° 以内的固定倾角增加手作感，停稳后角度和位置都不再变
 - 打开时背后铺一层半透明底色，把气泡和页面内容分开；点这层底色也能收起
 - 菜单按钮带 aria-expanded 和 aria-controls，图标变成叉；Esc 收起，焦点在气泡上时送回按钮；收起后整组气泡加 inert
-- 减少动态效果时去掉缩放和回弹，只做 150ms 淡入淡出
+- 减少动态效果时去掉缩放和回弹，只做 160ms 淡入淡出
 
 ## 提示词
 
-给{个人主页}做「圆泡弹出菜单」：右上角一个 40px 的圆形菜单按钮，点开后页面铺一层半透明底色，{入口数}个导航入口以胶囊气泡的形式在中间依次弹出（从 0.5 倍放大到原尺寸，带轻微回弹，约 400ms，相邻错开 45ms），每颗不同底色、高至少 40px、文字 16px 起、互不重叠，可带 ±4° 以内的固定倾角，停稳后不再移动；再点按钮、点底色或按 Esc 时 150ms 内一起缩小淡出，焦点在气泡上时送回按钮；按钮用 aria-expanded，收起后气泡组加 inert；全部用 CSS transition，连点可直接反向；减少动态效果时只做淡入淡出。
+给{个人主页}做「圆泡弹出菜单」：右上角一个 40px 的圆形菜单按钮，点开后页面铺一层半透明底色，{入口数}个导航入口以胶囊气泡的形式在中间依次弹出（从 0.5 倍放大到原尺寸，带轻微回弹，约 400ms，相邻错开 45ms），每颗不同底色、高至少 40px、文字 16px 起、互不重叠，可带 ±4° 以内的固定倾角，停稳后不再移动；再点按钮、点底色或按 Esc 时 160ms 内一起缩小淡出，焦点在气泡上时送回按钮；按钮用 aria-expanded，收起后气泡组加 inert；全部用 CSS transition，连点可直接反向；减少动态效果时只做淡入淡出。
 
 ## 示例
 
@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}
 .open .scrim{opacity:1;visibility:visible;transition:opacity .25s}
 .bm{position:absolute;z-index:2;inset:52px 12px 12px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 8px;visibility:hidden;transition:visibility 0s .18s}
 .open .bm{visibility:visible;transition:none}
-.bm a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:0 6px 16px rgba(43,34,56,.14);opacity:0;transform:scale(.5) rotate(var(--r));transition:transform .15s cubic-bezier(.4,0,1,1),opacity .15s}
+.bm a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:0 6px 16px rgba(43,34,56,.14);opacity:0;transform:scale(.5) rotate(var(--r));transition:transform .16s cubic-bezier(.4,0,1,1),opacity .16s}
 .open .bm a{opacity:1;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.34,1.4,.64,1) calc(var(--i) * 45ms),opacity .18s calc(var(--i) * 45ms)}
 .bm a:hover{box-shadow:0 8px 20px rgba(43,34,56,.22)}
 .b1{background:#ffcf5c;color:#3a2600}
@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none}
 .bm a{height:52px;padding:0 26px;font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){.ic::before,.ic::after{transition:none}
-.bm a,.open .bm a{transform:rotate(var(--r));transition:opacity .15s}
+.bm a,.open .bm a{transform:rotate(var(--r));transition:opacity .16s}
 }
 </style>
 

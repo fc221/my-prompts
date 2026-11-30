@@ -33,7 +33,7 @@ order: 90
 
 ## 提示词
 
-给{横滑卡片区}做「越靠中间越大」：容器 overflow-x: auto + scroll-snap-type: x mandatory，卡片 scroll-snap-align: center，两端 padding-inline: calc(50% − 卡宽 / 2) 让首尾也能居中；按每张卡片中心到容器可视中线的距离设置 scale（居中 1，距离一个卡位及以上 0.85）和透明度（最低 0.6），只动 transform 和 opacity，布局尺寸和间距不变；卡片中心位置在挂载和尺寸变化时缓存，scroll 里只读 scrollLeft、用 requestAnimationFrame 合并写入；点两侧的卡片先滚到中间，点居中的卡片才切换选中（aria-pressed），居中不等于选中；左右方向键和 Tab 聚焦都把对应卡片滚到中间；滚动停下后用 role="status" 播报居中的{卡片名称}；减少动态效果时不缩放，居中那张只加描边，跳转不做平滑滚动。
+给{横滑卡片区}做「越靠中间越大」：容器 overflow-x: auto + scroll-snap-type: x mandatory，卡片 scroll-snap-align: center，两端 padding-inline: calc(50% − 卡宽 / 2) 让首尾也能居中；按每张卡片中心到容器可视中线的距离设置 scale（居中 1，距离一个卡位及以上 0.85）和透明度（最低 0.6），布局尺寸和间距不变；卡片中心位置在挂载和尺寸变化时缓存，scroll 里只读 scrollLeft、用 requestAnimationFrame 合并写入；点两侧的卡片先滚到中间，点居中的卡片才切换选中（aria-pressed），居中不等于选中；左右方向键和 Tab 聚焦都把对应卡片滚到中间；滚动停下后用 role="status" 播报居中的{卡片名称}；减少动态效果时不缩放，居中那张只加描边，跳转不做平滑滚动。
 
 ## 示例
 

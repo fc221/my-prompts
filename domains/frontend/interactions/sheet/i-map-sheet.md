@@ -22,7 +22,7 @@ order: 80
 
 ## 要点
 
-- 两档：收起只露 44–52px 的把手和标题条（写清“范围内 N 个”），半屏约占屏高 50–60%；用 transform 在两档之间移动，松手按位置和速度吸附（约 280ms 减速曲线）。
+- 两档：收起只露 44–52px 的把手和标题条（写清“范围内 N 个”），半屏约占屏高 50–60%；用 transform 在两档之间移动，松手按位置和速度吸附（约 320ms 减速曲线）。
 - 面板用 role="region" 加名称，不用 dialog；把手是一个按钮，带 aria-expanded，点按、Enter / 空格切换两档，方向键上下也能切换。
 - 只有把手和标题条响应拖动，移动超过 4px 才算拖；滑杆、列表的触摸和滚动交给它们自己，列表滚到顶时也不带动面板。
 - 点地图上的点位：选中该点，面板切到对应那一项并滚到可见位置；面板收起时自动升到半屏，不关闭面板，也不移动地图。
@@ -32,7 +32,7 @@ order: 80
 
 ## 提示词
 
-在{地图页}上做「不挡地图的底部面板」：面板压在地图上，无遮罩、不设 aria-modal、不锁焦点，用 role="region" 加名称；两档：收起只露 48px 的把手和标题条（“{范围} 内 N 个{地点}”），半屏约 55%，用 transform 切换，松手按位置和速度吸附（280ms 减速）；只从把手和标题条起手拖动，移动超过 4px 才算拖，滑杆和列表的手势不被拖动抢走；把手按钮带 aria-expanded，点按、Enter / 空格、方向键上下都能切换；点地图上的点位时选中该点、面板切到对应项并滚到可见，面板收起时自动升到半屏，不关面板；面板里的{筛选滑杆}实时改地图上的范围圈和计数，松手后用 role="status" 播报一次；收起时面板内容 inert，焦点在里面就移到把手；减少动态效果时直接切换。
+在{地图页}上做「不挡地图的底部面板」：面板压在地图上，无遮罩、不设 aria-modal、不锁焦点，用 role="region" 加名称；两档：收起只露 48px 的把手和标题条（“{范围}内 N 个{地点}”），半屏约 55%，用 transform 切换，松手按位置和速度吸附（320ms 减速）；只从把手和标题条起手拖动，移动超过 4px 才算拖，滑杆和列表的手势不被拖动抢走；把手按钮带 aria-expanded，点按、Enter / 空格、方向键上下都能切换；点地图上的点位时选中该点、面板切到对应项并滚到可见，面板收起时自动升到半屏，不关面板；面板里的{筛选滑杆}实时改地图上的范围圈和计数，松手后用 role="status" 播报一次；收起时面板内容 inert，焦点在里面就移到把手；减少动态效果时直接切换。
 
 ## 示例
 
@@ -52,7 +52,7 @@ order: 80
 .pin.out{opacity:.45}
 .pin[aria-pressed=true]{z-index:2;background:#16a34a;color:#fff;opacity:1;transform:scale(1.2)}
 .pin.full[aria-pressed=true]{background:#667085;border-color:#667085}
-.sh{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;height:56cqh;border-radius:16px 16px 0 0;background:#fff;box-shadow:0 -6px 24px rgba(15,23,42,.16);transition:transform .28s cubic-bezier(.2,.8,.2,1);--hd:46px}
+.sh{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;height:56cqh;border-radius:16px 16px 0 0;background:#fff;box-shadow:0 -6px 24px rgba(15,23,42,.16);transition:transform .32s cubic-bezier(.2,.8,.2,1);--hd:46px}
 .sh.min{transform:translateY(calc(100% - var(--hd)))}
 .hd{position:relative;flex:none;display:flex;align-items:center;gap:8px;height:var(--hd);padding:8px 14px 0;touch-action:none;cursor:grab}
 .grab{position:absolute;inset:0;z-index:1;padding:0;border:0;border-radius:16px 16px 0 0;background:none;cursor:inherit;outline-offset:-3px}

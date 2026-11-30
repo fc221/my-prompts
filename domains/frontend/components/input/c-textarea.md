@@ -27,7 +27,7 @@ order: 20
 
 ## 提示词
 
-把{反馈表单的“问题描述”}做成文本域：用项目组件库自带的多行输入（Element Plus el-input type="textarea"；Naive UI n-input type="textarea"；Ant Design Vue a-textarea），不手写。标签在上方；autosize 最少 3 行、最多 8 行，之后内部滚动；只允许纵向拉伸（resize="vertical" 或 CSS）；字数上限 {500}：{用 maxlength + show-word-limit / show-count / showCount 直接截断 / 不设 maxlength，超出标红并在校验里报错}；框下左侧的填写提示走表单项的说明；Enter 只换行不提交；样式和输入框一致；窄屏撑满、字号 16px。
+把{反馈表单的“问题描述”}做成文本域：用项目组件库自带的多行输入（Element Plus el-input type="textarea"；Naive UI n-input type="textarea"；Ant Design Vue a-textarea），不手写。标签在上方；autosize 最少 3 行、最多 8 行，之后内部滚动；只允许纵向拉伸（resize="vertical" 或 CSS）；最多{字数上限，如 500} 字：{用 maxlength + show-word-limit / show-count / showCount 直接截断 / 不设 maxlength，超出标红并在校验里报错}；框下左侧的填写提示走表单项的说明；Enter 只换行不提交；样式和输入框一致；窄屏撑满、字号 16px。
 
 ## 示例
 

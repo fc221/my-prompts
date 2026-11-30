@@ -27,7 +27,7 @@ tab: 边缘返回
 
 - 只在左边缘 16–24px 内按下才接管，横向位移超过 10px 且大于纵向 1.5 倍才算返回手势，否则交还给页面滚动
 - 拖动中进度 p = 横移 ÷ 屏宽：当前页 translateX 跟手并在左侧投影，上一页从 −25% 移到 0，遮罩透明度从 0.2 降到 0；全程不加过渡
-- 松手：向右速度 > 0.4px/ms 就返回（只拉了 15% 也算），向左回拉速度 > 0.4px/ms 就留下，其余看 p 是否过半
+- 松手：向右速度 > 0.5px/ms 就返回（只拉了 15% 也算），向左回拉速度 > 0.5px/ms 就留下，其余看 p 是否过半
 - 收尾从当前进度接着走，时长按剩余距离 120–300ms 缓出，不能先跳回 0 再播一遍完整动画
 - 返回完成后只提交一次后退，焦点回到上一页里打开它的那一项；取消则恢复原页面的焦点和 inert 状态
 - 左上角始终有“‹ 返回”按钮，键盘和读屏走按钮；返回结果用 role="status" 播报
@@ -35,7 +35,7 @@ tab: 边缘返回
 
 ## 提示词
 
-给{产品}的{详情页}做「从屏幕边拖回上一页」：只在左边缘 20px 内按下、横向位移超过 10px 且大于纵向 1.5 倍时接管，其余交给页面滚动；拖动中进度 p = 横移 ÷ 屏宽，当前页跟手右移并在左侧投影，上一页从 −25% 同步移入、遮罩从 0.2 淡到 0，全程不加过渡；松手时向右速度大于 0.4px/ms 直接返回，向左回拉速度大于 0.4px/ms 留下，否则看是否过半；收尾从当前进度继续，按剩余距离 120–300ms 缓出；完成后只后退一次，焦点回到打开它的那一项，取消则恢复原页面状态；左上角保留“‹ 返回”按钮；运行环境已有系统侧滑返回时不再自己实现；减少动态效果时去掉错位，收尾直接到位。
+给{产品}的{详情页}做「从屏幕边拖回上一页」：只在左边缘 20px 内按下、横向位移超过 10px 且大于纵向 1.5 倍时接管，其余交给页面滚动；拖动中进度 p = 横移 ÷ 屏宽，当前页跟手右移并在左侧投影，上一页从 −25% 同步移入、遮罩从 0.2 淡到 0，全程不加过渡；松手时向右速度大于 0.5px/ms 直接返回，向左回拉速度大于 0.5px/ms 留下，否则看是否过半；收尾从当前进度继续，按剩余距离 120–300ms 缓出；完成后只后退一次，焦点回到打开它的那一项，取消则恢复原页面状态；左上角保留“‹ 返回”按钮；运行环境已有系统侧滑返回时不再自己实现；减少动态效果时去掉错位，收尾直接到位。
 
 ## 示例
 
@@ -116,7 +116,7 @@ export default function demo(root) {
     under.style.transform = still ? '' : `translateX(${-0.25 * w * (1 - q)}px)`; // 上一页从 -25% 移到 0
     dim.style.opacity = String(0.2 * (1 - q));
   };
-  const goes = (q, v) => (v > 0.4 ? true : v < -0.4 ? false : q > 0.5);
+  const goes = (q, v) => (v > 0.5 ? true : v < -0.5 ? false : q > 0.5);
   const show = (q, v) => { vp.textContent = Math.round(q * 100) + '%'; vv.textContent = v.toFixed(2); const g = goes(q, v); vd.textContent = '松手会：' + (g ? '返回' : '留下'); vd.classList.toggle('go', g); };
   const run = (to, done) => { // 从当前进度接着走，时长按剩余距离
     const id = ++anim, a = p, ms = still ? 0 : 120 + 180 * Math.abs(to - a), t0 = performance.now();
@@ -163,8 +163,8 @@ export default function demo(root) {
     if (!drag) return;
     const g = drag; drag = null; if (!g.on) return;
     const v = vel(g.s), back = goes(p, v), n = Math.round(p * 100); show(p, v);
-    if (back) run(1, () => finish(v > 0.4 ? `向右甩得快，只拉到 ${n}% 也返回了` : `拖过一半（${n}%）`));
-    else { run(0); msg.textContent = v < -0.4 ? `往回拉了，留在「${SHOPS[from][0]}」` : `只拉到 ${n}%、速度不够，留在「${SHOPS[from][0]}」`; }
+    if (back) run(1, () => finish(v > 0.5 ? `向右甩得快，只拉到 ${n}% 也返回了` : `拖过一半（${n}%）`));
+    else { run(0); msg.textContent = v < -0.5 ? `往回拉了，留在「${SHOPS[from][0]}」` : `只拉到 ${n}%、速度不够，留在「${SHOPS[from][0]}」`; }
   };
   top.addEventListener('pointerup', up); top.addEventListener('pointercancel', up);
   top.querySelector('.back').addEventListener('click', () => { if (open) { show(p, 0); run(1, () => finish('点了返回按钮')); } });
@@ -180,7 +180,7 @@ export default function demo(root) {
       return t0 + steps * gap + hold;
     };
     const t1 = swipe(() => W() * 0.3, 16, 36, 200, 300);
-    swipe(() => W() * 0.24, 4, 16, 8, t1 + 480);
+    swipe(() => W() * 0.3, 4, 12, 8, t1 + 480);
   };
   root.querySelector('.rp').addEventListener('click', play);
   openShop(0, true);

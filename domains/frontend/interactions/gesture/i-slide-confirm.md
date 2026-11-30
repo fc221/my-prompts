@@ -26,7 +26,7 @@ tab: 滑到头
 ## 要点
 
 - 轨道高 52–56px、全圆角，圆钮比轨道小 8px；圆钮只沿水平方向跟手，不加过渡，拖过头就停在尽头。
-- 圆钮走过可移动距离的 85% 时松手才执行，否则 260ms 弹回起点；弹回用 ease-out，不来回晃。
+- 圆钮走过可移动距离的 85% 时松手才执行，否则 240ms 弹回起点；弹回用 ease-out，不来回晃。
 - 到头后圆钮锁住，轨道变成功色，文字换成结果（如“已确认收货”）；提交失败时轨道恢复原样并写原因。
 - 轨道里的提示文字带一道缓慢扫过的高光（做法同「文字上的扫光」），拖动时随进度淡出。
 - 圆钮本身是按钮：点按、Enter 或空格一次进入“再按一次确认”状态，4 秒内再按一次执行，超时恢复；键盘、读屏、开关控制都走这条路。
@@ -34,7 +34,7 @@ tab: 滑到头
 
 ## 提示词
 
-给{操作，如 确认收货}做「滑到头才执行」：高 54px 的全圆角轨道，左端一个比轨道小 8px 的圆钮，轨道里居中写“向右滑动，{动作}”并带一道缓慢扫过的高光；圆钮只沿水平方向跟手，轨道设 touch-action: pan-y，已划过的部分用浅一档的强调色填充，提示文字随进度淡出；圆钮走过可移动距离的 85% 时松手才执行，否则 260ms ease-out 弹回起点；到头后圆钮锁住、轨道变成功色、文字换成结果，提交失败时恢复并写原因；圆钮是按钮，点按或 Enter / 空格进入“再按一次确认”，4 秒内再按执行；用 role="status" 播报；减少动态效果时去掉高光、弹回直接到位。
+给{操作，如 确认收货}做「滑到头才执行」：高 54px 的全圆角轨道，左端一个比轨道小 8px 的圆钮，轨道里居中写“向右滑动，{动作}”并带一道缓慢扫过的高光；圆钮只沿水平方向跟手，轨道设 touch-action: pan-y，已划过的部分用浅一档的强调色填充，提示文字随进度淡出；圆钮走过可移动距离的 85% 时松手才执行，否则 240ms ease-out 弹回起点；到头后圆钮锁住、轨道变成功色、文字换成结果，提交失败时恢复并写原因；圆钮是按钮，点按或 Enter / 空格进入“再按一次确认”，4 秒内再按执行；用 role="status" 播报；减少动态效果时去掉高光、弹回直接到位。
 
 ## 示例
 
@@ -52,8 +52,8 @@ tab: 滑到头
 .lb{position:absolute;inset:0;display:grid;place-items:center;padding:0 14px 0 58px;color:#2f4fc4;font-weight:600;white-space:nowrap;opacity:calc(1 - var(--p,0) * 1.6)}
 .kn{position:absolute;left:4px;top:4px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#3b5bdb;color:#fff;box-shadow:0 2px 6px rgba(30,50,120,.3);transform:translateX(var(--x,0px));touch-action:none;cursor:grab}
 .kn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.back .kn{transition:transform .26s cubic-bezier(.2,.8,.2,1)}
-.back .fill{transition:width .26s cubic-bezier(.2,.8,.2,1)}
+.back .kn{transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.back .fill{transition:width .24s cubic-bezier(.2,.8,.2,1)}
 .armed .tr{background:#dfe6fd}
 .done .tr{background:#12805c}
 .done .fill{background:#12805c}

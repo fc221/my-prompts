@@ -25,14 +25,14 @@ order: 50
 - 碰撞体就是看得见的圆，质量按面积算；相撞时按质量反比分开重叠、沿法线交换速度，恢复系数 0.4–0.6，慢速贴在一起时取 0，免得挤成一团时一直抖；撞墙同样处理。
 - 固定步长 1/120s 推进，一帧最多补算 4 步，速度上限约 1500px/s，快甩也不会穿过去或炸开。
 - 速度每秒衰减到原来的一成左右，再加一个指向中心的弱弹簧，撞散后慢慢回拢；所有球都低于约 4px/s 时休眠并停掉 requestAnimationFrame，被拖或被撞时再唤醒。
-- 按下后移动超过 6px 才算拖动：被拖的球跟手、当作质量无穷大去推别人，松手时带上最近几帧的速度甩出去；没超过 6px 就是点按，切换选中。
+- 按下后移动超过 4px 才算拖动：被拖的球跟手、当作质量无穷大去推别人，松手时带上最近几帧的速度甩出去；没超过 4px 就是点按，切换选中。
 - 每个球是 button，aria-pressed 表示选中，Tab 逐个聚焦，Enter / 空格切换，方向键给聚焦的球一个推力，键盘也能撞；已选数量用 role="status" 播报。
 - 容器尺寸变化时按比例缩放位置和半径，不让球卡在墙外。
 - 减少动态效果时不播放弹开过程：直接算出不重叠的静止位置一次画好，拖动和方向键之后也直接排好。
 
 ## 提示词
 
-在{兴趣选择页}做「互相推开的小球」：{标签数}个圆形标签挤在一块区域里，半径按{热度}在 26–40px 之间，碰撞体就是可见的圆，质量按面积；用固定步长 1/120s 的简易物理：相撞时按质量反比分开重叠、沿法线交换速度（恢复系数 0.5，慢速接触取 0），撞墙同理，速度上限 1500px/s；速度每秒衰减到原来的一成左右，再加一个指向中心的弱弹簧，撞散后慢慢回拢，全部低于 4px/s 时休眠并停掉 requestAnimationFrame；按下移动超过 6px 才算拖动，被拖的球跟手、按无穷大质量推开别人，松手带上最近速度甩出；不到 6px 是点按，切换选中，碰撞和拖动不改变选中；每个球是 button，aria-pressed 表示选中，Enter / 空格切换，方向键给聚焦的球一个推力；已选数量用 role="status" 播报；容器尺寸变化时按比例缩放；减少动态效果时直接排成不重叠的静止位置，不播弹开过程。
+在{兴趣选择页}做「互相推开的小球」：{标签数}个圆形标签挤在一块区域里，半径按{热度}在 26–40px 之间，碰撞体就是可见的圆，质量按面积；用固定步长 1/120s 的简易物理：相撞时按质量反比分开重叠、沿法线交换速度（恢复系数 0.5，慢速接触取 0），撞墙同理，速度上限 1500px/s；速度每秒衰减到原来的一成左右，再加一个指向中心的弱弹簧，撞散后慢慢回拢，全部低于 4px/s 时休眠并停掉 requestAnimationFrame；按下移动超过 4px 才算拖动，被拖的球跟手、按无穷大质量推开别人，松手带上最近速度甩出；不到 4px 是点按，切换选中，碰撞和拖动不改变选中；每个球是 button，aria-pressed 表示选中，Enter / 空格切换，方向键给聚焦的球一个推力；已选数量用 role="status" 播报；容器尺寸变化时按比例缩放；减少动态效果时直接排成不重叠的静止位置，不播弹开过程。
 
 ## 示例
 
@@ -132,7 +132,7 @@ export default function demo(root) {
     el.addEventListener('pointermove', (e) => {
       if (!drag || drag.p !== p) return;
       const [x, y] = local(e);
-      if (!drag.on) { if (Math.hypot(x - drag.sx, y - drag.sy) < 6) return; drag.on = true; el.classList.add('dg'); try { el.setPointerCapture(drag.id); } catch {} }
+      if (!drag.on) { if (Math.hypot(x - drag.sx, y - drag.sy) < 4) return; drag.on = true; el.classList.add('dg'); try { el.setPointerCapture(drag.id); } catch {} }
       const dt = Math.max(8, e.timeStamp - drag.lt) / 1000;
       p.vx = p.vx * 0.3 + ((x - drag.lx) / dt) * 0.7; p.vy = p.vy * 0.3 + ((y - drag.ly) / dt) * 0.7;
       drag.lx = x; drag.ly = y; drag.lt = e.timeStamp;

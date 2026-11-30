@@ -21,7 +21,7 @@ order: 60
 
 - 用组件库的文字提示：Element Plus el-tooltip（content、placement、show-after、hide-after、enterable、disabled），Naive UI n-tooltip（placement、delay、duration、keep-alive-on-hover，文字放默认插槽、元素放 trigger 插槽），Ant Design Vue a-tooltip（title、placement、mouseEnterDelay、mouseLeaveDelay、arrow）；深色样式、箭头、贴边翻转、鼠标移进提示不消失都由组件负责
 - 出现延迟约 500ms，离开后约 100ms 消失：Element Plus show-after 和 hide-after 是毫秒，Naive UI delay 和 duration 是毫秒，Ant Design Vue mouseEnterDelay / mouseLeaveDelay 是秒，写 0.5 不是 500
-- 只挂在可聚焦元素上；三家默认只在悬停时出现，键盘聚焦不一定显示，所以图标按钮自己写 aria-label，别把名称只放在提示里；提示只是补充说明
+- 只挂在可聚焦元素上；三家默认只在悬停时出现；要键盘聚焦也出现，el-tooltip、a-tooltip 的 trigger 传 ['hover', 'focus']，Naive UI 的 trigger 只能取一个值，要自己控制 show；图标按钮自己写 aria-label，别把名称只放在提示里，提示只是补充说明
 - 禁用按钮收不到鼠标事件，提示不会出现：外面包一层 span 再挂提示，Ant Design Vue 的文档专门提醒了这一点
 - 文字最多 2 行、最宽 280px，不放链接和按钮；更长的说明写在界面上或用「浮层卡片」
 - 一组图标按钮各自一个提示，不要把整条工具栏包进一个提示里

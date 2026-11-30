@@ -2,7 +2,7 @@
 zh: 单选组与复选组
 en: Radio & checkbox group
 aka: 单选框 复选框 勾选框 多选框 全选 半选 radio checkbox
-order: 30
+order: 31
 ---
 
 ## 是什么

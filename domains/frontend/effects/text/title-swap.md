@@ -23,16 +23,16 @@ order: 70
 ## 要点
 
 - 标题按行拆开，每行包一层 overflow: hidden 的裁切框，里层用 translateY(100%) 移动，文字不会越出自己的行。
-- 退场：旧标题每行 translateY 0 → 100% 并淡出，180ms，ease-in，从第一行开始、行间错开 60ms。
-- 入场：新标题每行从 translateY(100%) 升到原位，260ms，cubic-bezier(.2,0,0,1)，行间错开 60ms；3 行的总时长控制在 700ms 内。
+- 退场：旧标题每行 translateY 0 → 100% 并淡出，160ms，ease-in，从第一行开始、行间错开 60ms。
+- 入场：新标题每行从 translateY(100%) 升到原位，240ms，cubic-bezier(.2,0,0,1)，行间错开 60ms；3 行的总时长控制在 700ms 内。
 - 动画中再次点击：立刻结束当前切换，直接换成目标标题并只播入场，不排队、不叠加。
 - 配上一条 / 下一条按钮和分页点（当前点拉长成胶囊），首尾循环；编号用等宽数字。
 - 可见标题不加 aria-live；另放一个读屏可见的 role="status"，切换完成后播报一次“第 N 条，共 M 条”和完整标题。
-- 减少动态效果时整块标题 150ms 淡出再淡入，不做位移。
+- 减少动态效果时整块标题 160ms 淡出再淡入，不做位移。
 
 ## 提示词
 
-给{首屏轮播标题}做「多行标题换场」：标题按行拆开，每行包一层 overflow: hidden 的裁切框；切换时旧标题每行依次下沉淡出（translateY 0 → 100%，180ms，ease-in，行间错开 60ms），然后新标题每行从下方依次升起（260ms，cubic-bezier(.2,0,0,1)，错开 60ms），总时长不超过 700ms；配上一条 / 下一条按钮和{条数}个分页点，当前点拉长，首尾循环；动画中再次点击时立刻结束当前切换，直接换成目标标题并只播入场；可见标题不加 aria-live，另用一个 role="status" 在切换完成后播报一次新标题全文；首次显示不走切换动画；减少动态效果时整块标题 150ms 淡出再淡入，不做位移。
+给{首屏轮播标题}做「多行标题换场」：标题按行拆开，每行包一层 overflow: hidden 的裁切框；切换时旧标题每行依次下沉淡出（translateY 0 → 100%，160ms，ease-in，行间错开 60ms），然后新标题每行从下方依次升起（240ms，cubic-bezier(.2,0,0,1)，错开 60ms），总时长不超过 700ms；配上一条 / 下一条按钮和{条数}个分页点，当前点拉长，首尾循环；动画中再次点击时立刻结束当前切换，直接换成目标标题并只播入场；可见标题不加 aria-live，另用一个 role="status" 在切换完成后播报一次新标题全文；首次显示不走切换动画；减少动态效果时整块标题 160ms 淡出再淡入，不做位移。
 
 ## 示例
 
@@ -84,10 +84,10 @@ export default function demo(root) {
     const my = ++seq, skipOut = busy;
     cur = i; busy = true; stop();
     // 动画中再次点击：跳过退场，直接换成目标标题只播入场
-    if (!skipOut) await (still ? play([tt], [{ opacity: 1 }, { opacity: 0 }], 150, 'linear') : play([...tt.querySelectorAll('.in')], [{ transform: 'none', opacity: 1 }, { transform: 'translateY(100%)', opacity: 0 }], 180, 'cubic-bezier(.4,0,1,1)'));
+    if (!skipOut) await (still ? play([tt], [{ opacity: 1 }, { opacity: 0 }], 160, 'linear') : play([...tt.querySelectorAll('.in')], [{ transform: 'none', opacity: 1 }, { transform: 'translateY(100%)', opacity: 0 }], 160, 'cubic-bezier(.4,0,1,1)'));
     if (my !== seq) return;
     render(i);
-    await (still ? play([tt], [{ opacity: 0 }, { opacity: 1 }], 150, 'linear') : play([...tt.querySelectorAll('.in')], [{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260, 'cubic-bezier(.2,0,0,1)'));
+    await (still ? play([tt], [{ opacity: 0 }, { opacity: 1 }], 160, 'linear') : play([...tt.querySelectorAll('.in')], [{ transform: 'translateY(100%)', opacity: 0 }, { transform: 'none', opacity: 1 }], 240, 'cubic-bezier(.2,0,0,1)'));
     if (my !== seq) return;
     stop(); busy = false;
     msg.textContent = `第 ${i + 1} 条，共 ${T.length} 条：${T[i].join('')}`;

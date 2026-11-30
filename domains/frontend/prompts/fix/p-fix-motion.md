@@ -25,7 +25,7 @@ order: 230
 4. 全站只用 3–4 条缓动曲线：进入先快后慢、退出先慢后快、轻微回弹只给小元素的确认反馈；时长只取 100 / 160 / 240 / 320ms（颜色与透明度、下拉与提示、弹窗、抽屉各一档），退出比进入快约 30%。
 5. 只在有因果关系的地方错开 50–100ms（先让位再退场、计数逐层更新），其余同时动。
 6. 高频操作（列表切换、快捷键、表格选择）不加进出动画，只做颜色变化。
-7. 只动 transform 和 opacity；开启减少动态效果时直接切换。
+7. 开启减少动态效果时去掉位移和缩放，只留淡入淡出。
 保留的特效：{没有就写“无”}。
 
 ## 示例
@@ -60,7 +60,7 @@ order: 230
 .good .pp{right:8px;bottom:30px;opacity:0;transform:scale(.6);transform-origin:100% 100%;transition:transform .16s cubic-bezier(0,0,.2,1),opacity .16s}
 .good .pop .pp{opacity:1;transform:none}
 .rst *{transition:none!important}
-@media (prefers-reduced-motion:reduce){.bad .cd,.bad .pp,.good .tb b,.good .pp{transition:none}.bad .fab{animation:none}}
+@media (prefers-reduced-motion:reduce){.bad .cd,.bad .pp{transition:none}.good .pp{transform:none;transition:opacity .16s}.bad .fab{animation:none}}
 </style>
 
 <div class="fx">

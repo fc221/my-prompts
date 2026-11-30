@@ -31,7 +31,7 @@ order: 20
 
 ## 提示词
 
-把{文章编辑页的“标签”}做成可搜索的多选：用组件库选择器的多选模式（Element Plus el-select multiple filterable allow-create；Naive UI n-select multiple filterable tag；Ant Design Vue a-select mode="tags"），不手写标签输入框。显示方式选{折叠 / 不折叠}：折叠时用 collapse-tags + collapse-tags-tooltip / max-tag-count="responsive" / maxTagCount，框固定一行，放不下收成 +N，悬停看全部；不折叠时不设这些属性，框随内容长高。打字过滤选项，没有匹配时给“新建”；最多 {8} 个，到上限后未选项置灰并说明；重复值不重复添加。
+把{文章编辑页的“标签”}做成可搜索的多选：用组件库选择器的多选模式（Element Plus el-select multiple filterable allow-create；Naive UI n-select multiple filterable tag；Ant Design Vue a-select mode="tags"），不手写标签输入框。显示方式选{折叠 / 不折叠}：折叠时用 collapse-tags + collapse-tags-tooltip / max-tag-count="responsive" / maxTagCount，框固定一行，放不下收成 +N，悬停看全部；不折叠时不设这些属性，框随内容长高。打字过滤选项，没有匹配时给“新建”；最多{标签上限，如 8} 个，到上限后未选项置灰并说明；重复值不重复添加。
 
 ## 示例
 

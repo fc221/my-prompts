@@ -19,7 +19,7 @@ order: 40
 
 ## 要点
 
-- 输入停顿 150–200ms 再请求；新请求发出时取消旧的，旧结果晚到也不覆盖新结果。
+- 输入停顿 300ms 再请求；新请求发出时取消旧的，旧结果晚到也不覆盖新结果。
 - 建议最多 8 条，命中的字加粗或高亮；同时搜多种对象时按类型分组，并标出类型。
 - 中文内容支持全拼和首字母匹配（输“zyn”或“zhouyi”都能找到“周以宁”），多余的空格和全角、半角写法不影响结果；用拼音命中时，高亮对应的那几个汉字。
 - 方向键在建议里移动（首尾循环），回车选中，Esc 先关列表、再按一次清空输入；鼠标悬停和键盘高亮是同一个状态。
@@ -29,7 +29,7 @@ order: 40
 
 ## 提示词
 
-给{搜索框}加「搜索联想」：输入停顿 180ms 后请求建议，新请求取消旧请求；列表最多 8 条，命中的字高亮，多种对象按类型分组；方向键移动（首尾循环）、回车选中、Esc 先关列表再清空；输入框为空时显示最近搜索（可删除、可清空）；没有匹配时给“直接搜索‘{关键词}’”兜底项；按 combobox 模式写 ARIA，焦点始终在输入框；加载中显示“正在搜索…”，失败可重试且不清空输入。
+给{搜索框}加「搜索联想」：输入停顿 300ms 后请求建议，新请求取消旧请求；列表最多 8 条，命中的字高亮，多种对象按类型分组；方向键移动（首尾循环）、回车选中、Esc 先关列表再清空；输入框为空时显示最近搜索（可删除、可清空）；没有匹配时给“直接搜索‘关键词’”兜底项；按 combobox 模式写 ARIA，焦点始终在输入框；加载中显示“正在搜索…”，失败可重试且不清空输入。
 
 ## 示例
 
@@ -63,7 +63,7 @@ export default function demo(root) {
   const open = (v) => { lb.hidden = !v; q.setAttribute('aria-expanded', String(v)); if (!v) q.removeAttribute('aria-activedescendant'); };
   const mark = (i) => { act = (i + items.length) % items.length; lb.querySelectorAll('[role=option]').forEach((o, j) => o.setAttribute('aria-selected', String(j === act))); q.setAttribute('aria-activedescendant', 'o' + act); };
   const pick = (i) => { const t = items[i][0]; q.value = t.startsWith('直接搜索') ? q.value : t; res.textContent = '已选择：' + (t.startsWith('直接搜索') ? '搜索 ' + q.value : t); open(false); };
-  let timer; q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 180); }); q.addEventListener('focus', render);
+  let timer; q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 300); }); q.addEventListener('focus', render);
   q.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (lb.hidden) render(); mark(act + (e.key === 'ArrowDown' ? 1 : -1)); } else if (e.key === 'Enter' && !lb.hidden) { e.preventDefault(); pick(act < 0 ? 0 : act); } else if (e.key === 'Escape') { if (!lb.hidden) open(false); else q.value = ''; } });
   lb.addEventListener('mousedown', (e) => e.preventDefault()); lb.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) pick(+o.dataset.i); }); lb.addEventListener('mousemove', (e) => { const o = e.target.closest('[role=option]'); if (o && +o.dataset.i !== act) mark(+o.dataset.i); });
   q.addEventListener('blur', () => open(false));

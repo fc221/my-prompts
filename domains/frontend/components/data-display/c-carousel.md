@@ -15,7 +15,7 @@ order: 140
 
 ## 不适合
 
-大多数人只看第一张，重要信息别放进首页焦点图，改用静态主视觉或平铺卡片；需要阅读的文字不要放进自动轮播。
+大多数人只看第一张，重要信息别放进首页焦点图，改用静态主视觉或平铺卡片；需要阅读的文字不要放进自动轮播；一排同级内容卡片让人自己横滑的，用「吸附分页滑动」，要自动播放和位置指示器的才用轮播。
 
 ## 要点
 
@@ -29,7 +29,7 @@ order: 140
 
 ## 提示词
 
-为{商品图 / 推荐卡片}做「轮播」，{3–5} 张：用项目组件库自带的轮播（Element Plus el-carousel :autoplay="false" arrow="always" + el-carousel-item；Naive UI n-carousel show-arrow show-dots draggable keyboard；Ant Design Vue a-carousel dots arrows），不手写滚动容器。有上一张 / 下一张按钮和“2 / 4”位置文字（用 change / on-update:current-index / afterChange 的索引写）；露出下一张一部分暗示可滑（Naive UI slides-per-view="auto" + space-between，Element Plus type="card"）；默认不自动播放，若需要则 interval 5000 以上，悬停或聚焦时暂停，并有可见的暂停按钮；减少动态效果时不自动播放；重要信息不要放在第 2 张以后；如需背景随当前一张换色，主色预先写在数据里，文字在每种底色上都满足对比度。
+为{商品图 / 推荐卡片}做「轮播」，{张数，如 3–5} 张：用项目组件库自带的轮播（Element Plus el-carousel :autoplay="false" arrow="always" + el-carousel-item；Naive UI n-carousel show-arrow show-dots draggable keyboard；Ant Design Vue a-carousel dots arrows），不手写滚动容器。有上一张 / 下一张按钮和“2 / 4”位置文字（用 change / on-update:current-index / afterChange 的索引写）；露出下一张一部分暗示可滑（Naive UI slides-per-view="auto" + space-between，Element Plus type="card"）；默认不自动播放，若需要则 interval 5000 以上，悬停或聚焦时暂停，并有可见的暂停按钮；减少动态效果时不自动播放；重要信息不要放在第 2 张以后；如需背景随当前一张换色，主色预先写在数据里，文字在每种底色上都满足对比度。
 
 ## 示例
 

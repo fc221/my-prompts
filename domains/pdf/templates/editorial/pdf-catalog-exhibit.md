@@ -27,7 +27,7 @@ order: 30
 - 左页上部：单元名和编号（如 第三单元 · EX-03）一左一右，7pt 无衬线、字距 0.2em，下接 0.5pt 线，都用砖红 #9b4a26；下面是思源宋体 Heavy 140–150pt 的两行标题，行距 0.95，第二行可用砖红，再下一行 8pt 副标题写展览全名和年代。
 - 引言：思源宋体 Bold 12–13pt，左侧 1.5pt 砖红竖线，2 行以内；署名 7pt，写人名和身份。
 - 正文：贴着左页下边，思源宋体 Regular 8.5–9pt，行距 1.7，两端对齐，段首缩进 2 字，单元导语 300 字以内，长文放到后面的内页。
-- 档案图：先转灰度，再整体叠暖褐色调（高光 #d2b187、暗部 #2b1e14），保留颗粒，四角压暗 20%–30%；图注 7pt 放在图片下沿内侧，左写“图号 年代 事件”，右写收藏单位。
+- 档案图：先转灰度，再整体叠暖褐色调（高光 #d2b187、暗部 #2b1e14），保留颗粒，四角压暗 20%–30%；图注 8pt 浅色粗体放在图片下沿内侧，左写“图号 年代 事件”，右写收藏单位。
 - 小图：宽约右页的 1/3，3mm 白边，旋转不超过 3°，加一层柔和投影，放在主图主体以外的角落，和主图讲同一件事（人物、证件、信件）。
 - 配色：纸色 #efe7d8、文字深褐 #2e2219、强调砖红 #9b4a26；每个单元换一个开篇对页结构不变，单元编号和图号全书连续。
 - 整套页面：封面、目录、前言、单元开篇对页（本条）、展品图版页（每页 1–4 件，带编号和说明）、展品清单页、版权页和封底。封面同样用纸色和砖红细线，上半部放一张暖褐调的档案图版，标题一行横排；图版页沿用 2 栏网格和“图号 年代 事件”的图注格式。
@@ -37,7 +37,7 @@ order: 30
 为{机构或品牌}的{展览或项目名}做一整套展览图录 PDF，每个单元一组开篇对页，实现方式按{实现方式，如 HTML + 打印 CSS}：
 1. 页面是两张 A4 竖版组成的 420×297mm 跨页，文档设成双页视图、封面单独。
 2. 左页只放文字，纸色 #efe7d8：顶部单元名和编号（7pt，砖红 #9b4a26，下接 0.5pt 线）；两行超大标题（思源宋体 Heavy 140–150pt，行距 0.95，第二行砖红）；一行 8pt 副标题；一段带署名的引言（12–13pt，左侧砖红竖线）；底部两栏正文（8.5–9pt，行距 1.7，栏距 9mm）。
-3. 右页是满版出血的档案图：灰度后叠暖褐色调，保留颗粒，四角压暗；图注 7pt 放图片下沿，写图号、年代和收藏单位。
+3. 右页是满版出血的档案图：灰度后叠暖褐色调，保留颗粒，四角压暗；图注 8pt 浅色粗体放图片下沿，写图号、年代和收藏单位。
 4. 右页角上叠一张宽约 1/3 页的小图，3mm 白边，旋转不超过 3°，不遮挡主图主体。
 5. 单元内容来自{单元清单}，每个单元重复这一结构，编号和图号全书连续；原始扫描件单独保存，只用调色后的副本排版。
 6. 整套页面包括封面、目录、前言、单元开篇对页、展品图版页、展品清单页、版权页和封底，每种页各给一个示例页；封面沿用纸色、砖红细线和思源宋体标题。
@@ -78,7 +78,7 @@ order: 30
 .m-rail{position:absolute;left:0;right:0;bottom:0;height:117px;background:repeating-linear-gradient(-8deg,transparent 0 10px,rgba(214,178,132,.12) 10px 11px),linear-gradient(rgba(0,0,0,0),rgba(20,12,6,.45))}
 .m-stack{position:absolute;left:112px;bottom:38px;width:88px;height:18px;background:repeating-linear-gradient(#20160e 0 3px,#4a3423 3px 4px);clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}
 .m-man.m-big{transform:scale(2.4);transform-origin:50% 100%}
-.m-cap{position:absolute;left:16px;right:16px;bottom:15px;z-index:4;display:flex;justify-content:space-between;color:#eadcc4;font:500 4.6px/1.4 system-ui,"PingFang SC",sans-serif;letter-spacing:.06em}
+.m-cap{position:absolute;left:16px;right:16px;bottom:15px;z-index:4;display:flex;justify-content:space-between;color:#eadcc4;font:700 5px/1.4 system-ui,"PingFang SC",sans-serif;letter-spacing:.06em}
 .m-inset{position:absolute;right:16px;top:18px;z-index:5;width:72px;height:54px;border:3.5px solid #f6f0e4;background:radial-gradient(80% 70% at 50% 40%,#c7a47a,#8c6845);box-shadow:3px 5px 10px rgba(0,0,0,.5);transform:rotate(3deg);overflow:hidden}
 .m-bust{position:absolute;bottom:-6px;width:20px;height:18px;border-radius:50% 50% 0 0;background:#3b2a1b}
 .m-bust::before{content:"";position:absolute;left:5.5px;top:-11px;width:9px;height:10px;border-radius:50%;background:#4a3625}

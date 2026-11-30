@@ -23,16 +23,16 @@ order: 50
 ## 要点
 
 - 摘要区只放起止、时间、座位等两行关键信息和“展开”按钮（aria-expanded、aria-controls）。
-- 票根放在 perspective: 600px 的容器里，transform-origin 在顶边，rotateX(-90deg) → 0，420ms、cubic-bezier(.2,.8,.2,1)；翻折时叠一层由 30% 到 0 的阴影增加立体感。
+- 票根放在 perspective: 600px 的容器里，transform-origin 在顶边，rotateX(-90deg) → 0，420ms、cubic-bezier(.2,0,0,1)；翻折时叠一层由 30% 到 0 的阴影增加立体感。
 - 两段之间 2px 虚线撕口，两侧用半径约 7px 的半圆缺口（mask 径向渐变）。
 - 拖动：在摘要上向下拖，票根角度跟手；松手拖过票根高度 35%（收起时回拖过 35%）或速度 > 0.5px/ms 就切换，否则回到原状态。
-- 移动不足 6px 当作点击；确认是拖动后才 setPointerCapture，不吞掉摘要里按钮的点击。
+- 移动不足 4px 当作点击；确认是拖动后才 setPointerCapture，不吞掉摘要里按钮的点击。
 - 展开 / 收起用 role="status" 播报（“已展开票根”）；按钮就是拖动的键盘替代。
 - 减少动态效果时直接切换显示，不做翻转。
 
 ## 提示词
 
-给{产品}的{凭证面板}做「票根式展开」：面板弹出后先只显示紧凑的{票据摘要}；向下拖摘要或点“展开”按钮（aria-expanded），下半截票根用 perspective: 600px + rotateX(-90deg→0)、transform-origin 顶边翻下来（420ms 缓出，翻折时叠一层渐隐的阴影），露出{完整信息}和核销码，两段之间是虚线撕口和两侧半圆缺口；拖动时角度跟手，松手按 35% 阈值或 0.5px/ms 速度决定展开或收起，移动不足 6px 当点击；再点按钮收起；收起后票根设 inert；用 role="status" 播报状态；减少动态效果时直接切换。
+给{产品}的{凭证面板}做「票根式展开」：面板弹出后先只显示紧凑的{票据摘要}；向下拖摘要或点“展开”按钮（aria-expanded），下半截票根用 perspective: 600px + rotateX(-90deg→0)、transform-origin 顶边翻下来（420ms 缓出，翻折时叠一层渐隐的阴影），露出{完整信息}和核销码，两段之间是虚线撕口和两侧半圆缺口；拖动时角度跟手，松手按 35% 阈值或 0.5px/ms 速度决定展开或收起，移动不足 4px 当点击；再点按钮收起；收起后票根设 inert；用 role="status" 播报状态；减少动态效果时直接切换。
 
 ## 示例
 
@@ -48,7 +48,7 @@ order: 50
 .scrim{position:absolute;inset:0;background:rgba(17,20,28,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .on .scrim{opacity:1;visibility:visible;transition:opacity .3s}
 .tk{position:absolute;left:12px;right:12px;top:52px;max-width:380px;margin:0 auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.2));transform:translateY(100cqh);visibility:hidden;transition:transform .24s cubic-bezier(.4,0,1,1),visibility 0s .24s}
-.on .tk{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.on .tk{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.2,0,0,1)}
 .sm{padding:14px 16px;border-radius:16px;background:#fff;touch-action:none;user-select:none}
 .open-t .sm{border-radius:16px 16px 4px 4px;-webkit-mask:radial-gradient(circle 7px at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
 .r1,.r2{display:flex;align-items:center;gap:8px}
@@ -61,8 +61,8 @@ h3 i{margin:0 6px;color:#8a909b;font-style:normal}
 .tg::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .open-t .tg::after{transform:translateY(1px) rotate(-135deg)}
 .fold{perspective:600px}
-.stub{--sd:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border-top:2px dashed #d5d9e0;border-radius:4px 4px 16px 16px;background:#fff;transform-origin:50% 0;transform:rotateX(-90deg);visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.2,1),visibility 0s .42s;-webkit-mask:radial-gradient(circle 7px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
-.open-t .stub{--sd:0;transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.stub{--sd:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border-top:2px dashed #d5d9e0;border-radius:4px 4px 16px 16px;background:#fff;transform-origin:50% 0;transform:rotateX(-90deg);visibility:hidden;transition:transform .42s cubic-bezier(.2,0,0,1),visibility 0s .42s;-webkit-mask:radial-gradient(circle 7px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.open-t .stub{--sd:0;transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,0,0,1)}
 .stub::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,24,32,.3),rgba(20,24,32,.06));opacity:var(--sd);transition:opacity .42s;pointer-events:none}
 .stub.dr,.stub.dr::after{transition:none}
 .inf{display:grid;gap:6px;min-width:0}
@@ -110,7 +110,7 @@ export default function demo(root) {
   sm.addEventListener('pointerdown', (e) => { if (e.button > 0) return; d = { y: e.clientY, ly: e.clientY, lt: e.timeStamp, v: 0, from: +isOpen, p: +isOpen, id: e.pointerId, on: false }; });
   sm.addEventListener('pointermove', (e) => {
     if (!d) return; const dy = e.clientY - d.y;
-    if (!d.on) { if (Math.abs(dy) < 6) return; d.on = true; sm.setPointerCapture(d.id); stub.classList.add('dr'); stub.style.visibility = 'visible'; }
+    if (!d.on) { if (Math.abs(dy) < 4) return; d.on = true; sm.setPointerCapture(d.id); stub.classList.add('dr'); stub.style.visibility = 'visible'; }
     d.v = (e.clientY - d.ly) / Math.max(1, e.timeStamp - d.lt); d.ly = e.clientY; d.lt = e.timeStamp;
     d.p = Math.max(0, Math.min(1, d.from + dy / stub.offsetHeight));
     stub.style.transform = `rotateX(${(d.p - 1) * 90}deg)`; stub.style.setProperty('--sd', 1 - d.p);

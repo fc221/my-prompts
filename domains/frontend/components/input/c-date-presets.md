@@ -35,7 +35,7 @@ order: 66
 
 ## 提示词
 
-给{报表页的时间筛选}做带快捷选项的日期范围：用组件库自带的范围选择器，快捷选项用它自带的位置（Element Plus el-date-picker type="daterange" :shortcuts；Naive UI n-date-picker type="daterange" :shortcuts；Ant Design Vue a-range-picker :presets），不在选择器外面另做一排按钮。快捷选项：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认{最常用的一档}；口径：“近 N 天”截至昨天，“今天”到当前时刻并标明还没走完，“本月”含今天，在面板底部或框下写一句；选完框里写出两端日期；自定义最多 {天数} 天，超出和晚于今天的日期用禁用回调置灰并说明；手动改日期后快捷选项取消高亮；时间范围写进地址栏；窄屏改单月底部面板。
+给{报表页的时间筛选}做带快捷选项的日期范围：用组件库自带的范围选择器，快捷选项用它自带的位置（Element Plus el-date-picker type="daterange" :shortcuts；Naive UI n-date-picker type="daterange" :shortcuts；Ant Design Vue a-range-picker :presets），不在选择器外面另做一排按钮。快捷选项：今天 / 昨天 / 近 7 天 / 近 30 天 / 本月 / 上月，默认{最常用的一档}；口径：“近 N 天”截至昨天，“今天”到当前时刻并标明还没走完，“本月”含今天，在面板底部或框下写一句；选完框里写出两端日期；自定义最多{天数}天，超出和晚于今天的日期用禁用回调置灰并说明；手动改日期后快捷选项取消高亮；时间范围写进地址栏；窄屏改单月底部面板。
 
 ## 示例
 
