@@ -20,7 +20,7 @@ order: 60
 
 ## 要点
 
-- 用组件库自带的日期选择器，不手写日历：Element Plus el-date-picker（type="date"、value-format="YYYY-MM-DD"），Naive UI n-date-picker（type="date"），Ant Design Vue a-date-picker（valueFormat="YYYY-MM-DD"）
+- 用组件库自带的日期选择器，不手写日历：Element Plus el-date-picker（type="date"、value-format="YYYY-MM-DD"），Naive UI n-date-picker（type="date"，要字符串就绑 v-model:formatted-value 加 value-format（date-fns 记号，如 yyyy-MM-dd），直接绑 value 拿到的是时间戳），Ant Design Vue a-date-picker（valueFormat="YYYY-MM-DD"）
 - 占位写格式 YYYY-MM-DD，允许直接键入；绑定值统一用字符串，不把 Date 对象或时间戳直接传给接口
 - 有业务默认值（今天、下一个工作日）就填上，不留空让人翻
 - 不可选的日期用组件的禁用回调（disabled-date / is-date-disabled / disabledDate）置灰，悬停或旁边文字说明原因（“不能晚于今天”）

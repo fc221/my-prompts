@@ -72,6 +72,6 @@ Content-Type: application/json
   { "field": "remak",
     "code": "UNKNOWN_FIELD", … }
 ]
-`), { title: '入参校验 · 一次返回全部字段错误' });
+`), { title: '一次返回全部字段错误' });
 }
 </script>

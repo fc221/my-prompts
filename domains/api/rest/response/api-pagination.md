@@ -66,6 +66,6 @@ GET /orders?limit=20&cursor=eyJjIjoiMjAyNi0xMC0y…
 "nextCursor": "eyJjIjoiMjAyNi0xMC0yN1Qw…",
 "hasMore": true
 ` },
-  ]), { title: '列表分页 · offset 与游标' });
+  ]), { title: 'offset 与游标' });
 }
 </script>

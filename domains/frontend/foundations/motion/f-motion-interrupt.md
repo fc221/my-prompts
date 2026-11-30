@@ -24,16 +24,16 @@ order: 30
 ## 要点
 
 - 开关状态只切一个类名或属性（aria-expanded、data-open），开和关的差别全写成 transition；用 JS 驱动时用 Web Animations，被打断就从当前进度 reverse() 或以当前值为起点新建动画，不要 cancel() 后重播
-- 打开：opacity 0→1，translateY(-4px) scale(.97) 回到原样，160–200ms，缓出曲线（先快后慢、收尾轻），不用 linear
-- 关闭用时约为打开的 60–70%（如开 180ms、关 120ms），曲线先慢后快
+- 打开：opacity 0→1，translateY(-4px) scale(.97) 回到原样，下拉和菜单 160ms（弹窗 240ms、抽屉 320ms），缓出曲线（先快后慢、收尾轻），不用 linear
+- 关闭用时约为打开的 60–70%（如开 160ms、关 100ms），曲线先慢后快
 - 退场只走一小段：位移 8–16px 或自身尺寸的 5–10%，同时淡出；只动 transform 和 opacity，不加 blur；不要整块飞出屏幕，除非它真的被放到了别处（如移进回收站）
 - visibility 跟着 opacity 走：打开时立刻 visible，关闭时延迟到过渡结束再 hidden，收起途中和收起后都点不到，Tab 和读屏也碰不到
 - 连点时以最后一次为准，aria-expanded 立即更新，不等动画；Esc 关闭并把焦点还给触发按钮
-- 减少动态效果时去掉位移和缩放，只留 120–160ms 的淡入淡出
+- 减少动态效果时去掉位移和缩放，只留 160ms 的淡入淡出
 
 ## 提示词
 
-把{产品}里会反复开关的{下拉、菜单、抽屉等组件}改成「可打断的开关动画」：开关状态只切 aria-expanded 或 data-open，动画全部用 CSS transition（JS 驱动的用 Web Animations，被打断时从当前进度反向，不从头重播），不用 @keyframes 做开关；打开 180ms，opacity 0→1、translateY(-4px) scale(.97) 回到原样，缓出曲线；关闭 120ms、先慢后快，只退 8–12px 并淡出，只动 transform 和 opacity、不加 blur，不整块飞出屏幕；visibility 打开时立即可见，关闭时延迟到过渡结束再隐藏；连点时以最后一次为准，aria-expanded 立即更新；Esc 关闭并把焦点还给触发按钮；减少动态效果时只保留 150ms 淡入淡出。
+把{产品}里会反复开关的{下拉、菜单、抽屉等组件}改成「可打断的开关动画」：开关状态只切 aria-expanded 或 data-open，动画全部用 CSS transition（JS 驱动的用 Web Animations，被打断时从当前进度反向，不从头重播），不用 @keyframes 做开关；打开 160ms（弹窗 240ms、抽屉 320ms），opacity 0→1、translateY(-4px) scale(.97) 回到原样，缓出曲线；关闭 100ms（大面板取打开时长的 60–70%）、先慢后快，只退 8–12px 并淡出，只动 transform 和 opacity、不加 blur，不整块飞出屏幕；visibility 打开时立即可见，关闭时延迟到过渡结束再隐藏；连点时以最后一次为准，aria-expanded 立即更新；Esc 关闭并把焦点还给触发按钮；减少动态效果时只保留 160ms 淡入淡出。
 
 ## 示例
 
@@ -67,8 +67,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .menu [aria-current=true]{color:#3b5bdb;font-weight:600}
 .menu [aria-current=true]::after{content:"✓"}
 /* 关键帧：开、关各一段动画，被打断时新动画从自己的第一帧开始 */
-.kf .open .menu{visibility:visible;animation:kin calc(.22s * var(--k)) var(--out) both}
-.kf .shut .menu{visibility:visible;animation:kout calc(.15s * var(--k)) var(--in) both}
+.kf .open .menu{visibility:visible;animation:kin calc(.16s * var(--k)) var(--out) both}
+.kf .shut .menu{visibility:visible;animation:kout calc(.1s * var(--k)) var(--in) both}
 @keyframes kin{from{opacity:0;transform:translateY(-4px) scale(.97)}
 to{opacity:1;transform:none}
 }
@@ -76,8 +76,8 @@ to{opacity:1;transform:none}
 to{opacity:0;transform:translateY(-4px) scale(.97)}
 }
 /* 过渡：只切类名，起点永远是当前值；关闭等过渡结束再 visibility:hidden */
-.tr .menu{transform:translateY(-4px) scale(.97);transition:opacity calc(.15s * var(--k)) var(--in),transform calc(.15s * var(--k)) var(--in),visibility 0s calc(.15s * var(--k))}
-.tr .open .menu{visibility:visible;opacity:1;transform:none;transition:opacity calc(.22s * var(--k)) var(--out),transform calc(.22s * var(--k)) var(--out),visibility 0s}
+.tr .menu{transform:translateY(-4px) scale(.97);transition:opacity calc(.1s * var(--k)) var(--in),transform calc(.1s * var(--k)) var(--in),visibility 0s calc(.1s * var(--k))}
+.tr .open .menu{visibility:visible;opacity:1;transform:none;transition:opacity calc(.16s * var(--k)) var(--out),transform calc(.16s * var(--k)) var(--out),visibility 0s}
 .plot{position:relative;flex:1;min-height:24px;border-radius:8px;background:#f7f8fa}
 .plot svg{position:absolute;left:6px;top:5px;width:calc(100% - 12px);height:calc(100% - 10px);overflow:visible}
 .plot polyline{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -90,7 +90,7 @@ to{opacity:0;transform:translateY(-4px) scale(.97)}
 .toast svg{flex:none;width:16px;height:16px;fill:none;stroke:#6ee7b7;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .toast span{overflow:hidden;text-overflow:ellipsis}
 .fly.gone .toast{transform:translateX(calc(100% + 40px));transition:transform .42s var(--in)}
-.lite.gone .toast{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .12s var(--in),transform .12s var(--in)}
+.lite.gone .toast{opacity:0;transform:translateY(8px) scale(.98);transition:opacity .16s var(--in),transform .16s var(--in)}
 .bar{height:6px;border-radius:3px;background:#eef0f4}
 .bar i{display:block;width:var(--w);height:100%;border-radius:3px;background:var(--c)}
 .nt,.nt *{transition:none!important;animation:none!important}
@@ -108,13 +108,13 @@ to{opacity:1}
 to{opacity:0}
 }
 .tr .menu,.lite.gone .toast,.fly.gone .toast{transform:none;filter:none}
-.fly.gone .toast{opacity:0;transition:opacity .15s}
-.toast{transition:opacity .15s}
+.fly.gone .toast{opacity:0;transition:opacity .16s}
+.toast{transition:opacity .16s}
 .trg svg{transition:none}
 }
 </style>
 
-<div class="st"><div class="top"><div class="seg" role="group" aria-label="对比"><button type="button" aria-pressed="true" data-t="0">被打断</button><button type="button" aria-pressed="false" data-t="1">退场</button></div><button type="button" class="ctl go">连点演示</button></div><div class="pane p1"><section class="col kf" aria-label="关键帧写法"><div class="lb"><i></i>关键帧 <code>@keyframes</code></div><div class="dd"><button type="button" class="trg" aria-expanded="false"><span>排序 · <b class="v">最新</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="menu"><li><button type="button" data-v="最新" aria-current="true">最新</button></li><li><button type="button" data-v="最热" aria-current="false">最热</button></li><li><button type="button" data-v="离我近" aria-current="false">离我近</button></li></ul></div><div class="plot" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><line class="base" x1="0" y1="38" x2="100" y2="38"/><line class="mk" x1="0" y1="0" x2="0" y2="40"/><polyline points=""/></svg></div><p class="cap">打开后半路关闭，看面板怎么走</p></section><section class="col tr" aria-label="过渡写法"><div class="lb"><i></i>过渡 <code>transition</code></div><div class="dd"><button type="button" class="trg" aria-expanded="false"><span>排序 · <b class="v">最新</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="menu"><li><button type="button" data-v="最新" aria-current="true">最新</button></li><li><button type="button" data-v="最热" aria-current="false">最热</button></li><li><button type="button" data-v="离我近" aria-current="false">离我近</button></li></ul></div><div class="plot" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><line class="base" x1="0" y1="38" x2="100" y2="38"/><line class="mk" x1="0" y1="0" x2="0" y2="40"/><polyline points=""/></svg></div><p class="cap">打开后半路关闭，看面板怎么走</p></section></div><div class="pane p2" hidden><section class="col fly" aria-label="飞出屏幕"><div class="lb"><i></i>飞出屏幕 <code>420ms</code></div><div class="stage"><div class="toast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>已保存</span></div></div><div class="bar" aria-hidden="true"><i style="--w:100%"></i></div><p class="cap">退得比进来还慢，视线被拽到屏幕外</p></section><section class="col lite" aria-label="轻退场"><div class="lb"><i></i>轻退场 <code>150ms</code></div><div class="stage"><div class="toast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>已保存</span></div></div><div class="bar" aria-hidden="true"><i style="--w:36%"></i></div><p class="cap">下沉 8px、淡出、微糊，<b>比入场快</b></p></section></div><p class="msg" role="status"></p></div>
+<div class="st"><div class="top"><div class="seg" role="group" aria-label="对比"><button type="button" aria-pressed="true" data-t="0">被打断</button><button type="button" aria-pressed="false" data-t="1">退场</button></div><button type="button" class="ctl go">连点演示</button></div><div class="pane p1"><section class="col kf" aria-label="关键帧写法"><div class="lb"><i></i>关键帧 <code>@keyframes</code></div><div class="dd"><button type="button" class="trg" aria-expanded="false"><span>排序 · <b class="v">最新</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="menu"><li><button type="button" data-v="最新" aria-current="true">最新</button></li><li><button type="button" data-v="最热" aria-current="false">最热</button></li><li><button type="button" data-v="离我近" aria-current="false">离我近</button></li></ul></div><div class="plot" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><line class="base" x1="0" y1="38" x2="100" y2="38"/><line class="mk" x1="0" y1="0" x2="0" y2="40"/><polyline points=""/></svg></div><p class="cap">打开后半路关闭，看面板怎么走</p></section><section class="col tr" aria-label="过渡写法"><div class="lb"><i></i>过渡 <code>transition</code></div><div class="dd"><button type="button" class="trg" aria-expanded="false"><span>排序 · <b class="v">最新</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="menu"><li><button type="button" data-v="最新" aria-current="true">最新</button></li><li><button type="button" data-v="最热" aria-current="false">最热</button></li><li><button type="button" data-v="离我近" aria-current="false">离我近</button></li></ul></div><div class="plot" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><line class="base" x1="0" y1="38" x2="100" y2="38"/><line class="mk" x1="0" y1="0" x2="0" y2="40"/><polyline points=""/></svg></div><p class="cap">打开后半路关闭，看面板怎么走</p></section></div><div class="pane p2" hidden><section class="col fly" aria-label="飞出屏幕"><div class="lb"><i></i>飞出屏幕 <code>420ms</code></div><div class="stage"><div class="toast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>已保存</span></div></div><div class="bar" aria-hidden="true"><i style="--w:100%"></i></div><p class="cap">退得比进来还慢，视线被拽到屏幕外</p></section><section class="col lite" aria-label="轻退场"><div class="lb"><i></i>轻退场 <code>160ms</code></div><div class="stage"><div class="toast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>已保存</span></div></div><div class="bar" aria-hidden="true"><i style="--w:36%"></i></div><p class="cap">下沉 8px、淡出、微糊，<b>比入场快</b></p></section></div><p class="msg" role="status"></p></div>
 
 <script type="module">
 export default function demo(root) {
@@ -196,7 +196,7 @@ export default function demo(root) {
   const exit = async () => {
     const id = ++run;
     exits.forEach((c) => c.classList.add('gone'));
-    say('退场：飞出用 420ms 拖到屏幕外，轻退场 150ms 原地淡掉');
+    say('退场：飞出用 420ms 拖到屏幕外，轻退场 160ms 原地淡掉');
     await wait(1000); if (id !== run) return;
     exits.forEach((c) => c.classList.remove('gone'));
   };

@@ -85,6 +85,6 @@ class GlobalExceptionHandler {
   ProblemDetail other(Exception e) { … }
 }
 ` },
-  ]), { title: 'Spring 常见约定 · 注入、事务、统一错误' });
+  ]), { title: '注入、事务、统一错误' });
 }
 </script>

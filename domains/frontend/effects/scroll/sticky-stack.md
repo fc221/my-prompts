@@ -22,7 +22,7 @@ order: 70
 
 ## 要点
 
-- 卡片放在同一个父元素里，各自 position: sticky，top = 起始间距 + 序号 × 8px；滚动容器有 padding 时 top 从 padding 内侧算起，计算停靠位置要加上；祖先不能有 overflow: hidden 或 transform，否则吸不住。
+- 卡片放在同一个父元素里，各自 position: sticky，top = 起始间距 + 序号 × 8px；滚动容器有 padding 时 top 从 padding 内侧算起，计算停靠位置要加上；祖先不能有 overflow: hidden，否则吸不住。
 - 被盖程度按“后一张从它的底边滑到停靠位置”这段滚动距离算 0–1；每压上来一张，它缩小 4–5%（transform-origin: top center）、加一层 10–12% 的暗色，最多算 3 层。
 - 卡片高度、间距在挂载和尺寸变化时量一次；scroll 里只读 scrollTop，用 requestAnimationFrame 合并写入，只动 transform 和遮罩的 opacity。
 - 最后一张后面放占位块，高度 = 可视高度 − 卡片高度 − 它的 top，里面可以放“到底了”的收尾文字。
@@ -32,7 +32,7 @@ order: 70
 
 ## 提示词
 
-把{有顺序的卡片组}做成「往上叠压的卡片」：卡片放在同一个父元素里、高度统一，各自 position: sticky、top = 12px + 序号 × 8px，下一张滚上来时盖住上一张；按“后一张从它底边滑到停靠位置”的滚动距离算被盖程度 0–1，每压上来一张缩小 5%（transform-origin: top center）并加一层 12% 的暗色，最多叠 3 层；卡片高度和间距在挂载和尺寸变化时量一次，scroll 里只读 scrollTop、用 requestAnimationFrame 合并写入，只动 transform 和 opacity；最后一张后面放高度 = 可视高度 − 卡片高度 − 它的 top 的占位块，放收尾文字；祖先不要有 overflow: hidden 或 transform；滚动容器 tabindex="0" 配 aria-label，键盘用原生滚动；减少动态效果时保留叠放，不缩放、不变暗。
+把{有顺序的卡片组}做成「往上叠压的卡片」：卡片放在同一个父元素里、高度统一，各自 position: sticky、top = 12px + 序号 × 8px，下一张滚上来时盖住上一张；按“后一张从它底边滑到停靠位置”的滚动距离算被盖程度 0–1，每压上来一张缩小 5%（transform-origin: top center）并加一层 12% 的暗色，最多叠 3 层；卡片高度和间距在挂载和尺寸变化时量一次，scroll 里只读 scrollTop、用 requestAnimationFrame 合并写入，只动 transform 和 opacity；最后一张后面放高度 = 可视高度 − 卡片高度 − 它的 top 的占位块，放收尾文字；祖先不要有 overflow: hidden；滚动容器 tabindex="0" 配 aria-label，键盘用原生滚动；减少动态效果时保留叠放，不缩放、不变暗。
 
 ## 示例
 

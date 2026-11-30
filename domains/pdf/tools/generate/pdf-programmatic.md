@@ -21,7 +21,7 @@ order: 16
 
 ## 注意
 
-PDF 的坐标单位是 pt（1pt = 1/72 英寸 ≈ 0.353mm），A4 是 595.28 × 841.89pt。PDF 本身和 pdf-lib 的原点在左下角，PDFKit 换成了左上角，混用时最容易把内容画到页面外。pdf-lib 的 drawText 不会自动换行，要用 font.widthOfTextAtSize 量宽自己断行，中文要能逐字断开。
+PDF 的坐标单位是 pt（1pt = 1/72 英寸 ≈ 0.353mm），A4 是 595.28 × 841.89pt。PDF 本身和 pdf-lib 的原点在左下角，PDFKit 换成了左上角，混用时最容易把内容画到页面外。pdf-lib 的 drawText 默认不换行；传 maxWidth 后按 wordBreaks（默认空格）断行，中文没有空格，仍要用 font.widthOfTextAtSize 逐字量宽断行，中文要能逐字断开。
 
 ## 要点
 
@@ -63,6 +63,6 @@ for (const f of fields) {
   while (font.widthOfTextAtSize(t, size) > f.w && size > 8) size--
   page.drawText(t, { x: f.x, y: f.y, size, font })
 }
-` }]), { title: '代码直接绘制 · 按坐标写字' });
+` }]), { title: '按坐标写字' });
 }
 </script>

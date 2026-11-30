@@ -109,6 +109,6 @@ export default function demo(root) {
       <div class="m-g">${['一', '二', '三', '四', '五', '六', '日'].map((w) => `<div class="m-wh">${w}</div>`).join('')}${cells}</div>
     </div>
     <div class="xt"><span class="on">日历看板</span><span>明细</span><span>类别</span></div>
-  </div>`, { title: '收支日历看板 · 第一格 = 1 号所在那周的周一', min: 0.35 });
+  </div>`, { title: '第一格 = 1 号所在那周的周一', min: 0.35 });
 }
 </script>

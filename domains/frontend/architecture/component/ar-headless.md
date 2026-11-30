@@ -52,6 +52,6 @@ export default function demo(root) {
     { t: '业务代码', items: ['门店筛选', '退款对话框'], note: '只引项目组件，看不到库的类型' },
     { t: '项目组件', items: ['Select', 'Dialog', 'Menu'], note: 'src/components/ui，样式挂 data-state', acc: true },
     { t: '无头库', items: ['Select.Root', 'Select.Trigger', 'Portal'], note: '键盘、焦点、读屏、aria-*' },
-  ], { arrow: '换库只改中间这层' }), { title: '无头组件 · 行为归库，外观归项目' });
+  ], { arrow: '换库只改中间这层' }), { title: '行为归库，外观归项目' });
 }
 </script>

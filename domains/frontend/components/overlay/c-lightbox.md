@@ -21,7 +21,7 @@ order: 120
 
 - 用组件库的图片预览：Element Plus el-image（src、alt、preview-src-list、initial-index、preview-teleported、hide-on-click-modal、zoom-rate、infinite、@switch），或手动打开的 el-image-viewer（url-list、initial-index）；Naive UI n-image-group 包住 n-image（src、preview-src、alt、lazy、preview-disabled）；Ant Design Vue a-image-preview-group 包住 a-image（src、alt、width、fallback、placeholder、preview）；深色背景、缩放、拖动、左右切换、Esc、焦点由组件负责
 - 一组图要成“组”才能左右切换：Element Plus 把整组地址传给每张的 preview-src-list 并给 initial-index，Naive UI 用 n-image-group，Ant Design Vue 用 a-image-preview-group；只传单张就没有切换按钮
-- 显示“2 / 8”：Ant Design Vue 自带；Element Plus 和 Naive UI 没有，要的话在 toolbar 插槽 / render-toolbar 里自己写当前序号
+- 显示“2 / 8”：Ant Design Vue 自带；Element Plus 开 show-progress（2.9.4 起）；Naive UI 没有，要的话在 render-toolbar 里自己写当前序号
 - 点深色背景关闭：Element Plus 默认不关，要开 hide-on-click-modal
 - Element Plus 的预览层默认渲染在原地（preview-teleported 默认 false），放在带 transform、overflow 或 z-index 的容器里会被裁掉或压住，开 preview-teleported；另两家默认挂到 body
 - 缩略图的 alt 写图片内容；加载中和失败有占位：Element Plus placeholder / error 插槽，Naive UI fallback-src，Ant Design Vue placeholder / fallback；列表长时开 lazy（Ant Design Vue 透传 loading="lazy"）
@@ -29,7 +29,7 @@ order: 120
 
 ## 提示词
 
-给{图片列表}做图片预览：用项目组件库自带的预览（Element Plus el-image :preview-src-list :initial-index preview-teleported hide-on-click-modal；Naive UI n-image-group 包住 n-image；Ant Design Vue a-image-preview-group 包住 a-image），不手写灯箱、缩放和切换。整组图片放进同一个组，点第 N 张就从第 N 张开始；左右切换、缩放、Esc 用组件默认；显示“N / 总数”（Ant Design Vue 自带，Element Plus 用 toolbar 插槽、Naive UI 用 render-toolbar 自己写）；点深色背景关闭（Element Plus 开 hide-on-click-modal）；缩略图写 alt“{图片内容}”，加载中显示占位、失败显示“加载失败”（placeholder / error 插槽、fallback-src、fallback）；列表长时开 lazy；移动端系统返回键先关闭预览（popstate 时把控制显示的状态置 false）。
+给{图片列表}做图片预览：用项目组件库自带的预览（Element Plus el-image :preview-src-list :initial-index preview-teleported hide-on-click-modal；Naive UI n-image-group 包住 n-image；Ant Design Vue a-image-preview-group 包住 a-image），不手写灯箱、缩放和切换。整组图片放进同一个组，点第 N 张就从第 N 张开始；左右切换、缩放、Esc 用组件默认；显示“N / 总数”（Ant Design Vue 自带，Element Plus 开 show-progress，Naive UI 用 render-toolbar 自己写）；点深色背景关闭（Element Plus 开 hide-on-click-modal）；缩略图写 alt“{图片内容}”，加载中显示占位、失败显示“加载失败”（placeholder / error 插槽、fallback-src、fallback）；列表长时开 lazy；移动端系统返回键先关闭预览（popstate 时把控制显示的状态置 false）。
 
 ## 示例
 

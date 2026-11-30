@@ -54,6 +54,6 @@ export default function demo(root) {
     { t: 'api/', items: ['每个上下文的对外契约', '别人只引用这里的类型'] },
     { t: 'shared-kernel/', items: ['只放 Money、ID'] },
     { t: '跨上下文 join 表', items: ['只传 ID 和契约字段'], dash: true },
-  ], { cols: 3, note: '边界按业务能力划，每块能由一个团队独立修改、独立发布' }), { title: '限界上下文 · 同一个“商品”三种模型' });
+  ], { cols: 3, note: '边界按业务能力划，每块能由一个团队独立修改、独立发布' }), { title: '同一个“商品”三种模型' });
 }
 </script>

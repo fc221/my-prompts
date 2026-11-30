@@ -25,9 +25,9 @@ order: 50
 
 - 量级：单库、没有热点账户时，条件更新加流水表就够，不需要 TCC 或缓冲记账；单账户每秒几十笔以上入账才考虑热点方案。
 - 表：account(account_id, user_id, type 储值 / 积分 / 待结算, balance, frozen, currency, version)，account_ledger(ledger_id, txn_no, account_id, direction 借 / 贷, amount, balance_after, biz_type, biz_no, created_at)；金额为分的 BIGINT；(biz_type, biz_no, account_id, direction) 唯一，重复请求返回首次结果（见「幂等键」）。
-- 扣款：UPDATE account SET balance = balance − ?, version = version + 1 WHERE account_id = ? AND balance >= ?，影响 0 行返回余额不足；随后插入流水并记 balance_after。
+- 扣款：UPDATE account SET balance = balance - ?, version = version + 1 WHERE account_id = ? AND balance >= ?，影响 0 行返回余额不足；随后插入流水并记 balance_after。
 - 转账：同一事务里按 account_id 升序执行两条条件更新（或先按升序 SELECT … FOR UPDATE），写一借一贷两条流水和一条 transfer(txn_no, from_id, to_id, amount, status) 记录；事务里不调外部服务。
-- 冻结：提现、待确认交易先冻结，UPDATE … SET balance = balance − ?, frozen = frozen + ? WHERE account_id = ? AND balance >= ?；成功再扣减 frozen，失败解冻；冻结单有状态和超时，超时未确认自动解冻。
+- 冻结：提现、待确认交易先冻结，UPDATE … SET balance = balance - ?, frozen = frozen + ? WHERE account_id = ? AND balance >= ?；成功再扣减 frozen，失败解冻；冻结单有状态和超时，超时未确认自动解冻。
 - 热点账户：平台收款户、大商户每秒上百笔入账时，入账只写流水，每 1–5 秒按账户汇总一次更新余额；或拆成 8 个子账户随机入账，查询时求和。扣减必须实时，不能缓冲。
 - 校验：每日任务按账户核对 balance + frozen = 期初 + 贷方合计 − 借方合计，并核对全平台借贷相等；有差异先冻结该账户再告警。
 - 冲正：错账记一笔 biz_type = reversal、关联原流水的反向流水；人工调账要审批并写审计日志。

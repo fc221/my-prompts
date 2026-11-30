@@ -81,6 +81,6 @@ type UserError {
   message: String!
 }
 ` },
-  ]), { title: 'GraphQL Schema' });
+  ]));
 }
 </script>

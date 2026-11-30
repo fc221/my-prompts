@@ -56,6 +56,6 @@ export default function demo(root) {
     { t: 'LaTeX 排版', items: ['XeLaTeX + ctex', '公式多、已有模板'] },
     { t: '代码直接绘制', items: ['ReportLab · pdf-lib', '量大、套打、无浏览器'] },
     { t: '组件式生成', items: ['@react-pdf/renderer', 'React 团队、前端下载'] },
-  ], { cols: 3, note: '先查许可证：iText、PyMuPDF、Ghostscript 是 AGPL' }), { title: 'PDF 生成方案选型' });
+  ], { cols: 3, note: '先查许可证：iText、PyMuPDF、Ghostscript 是 AGPL' }));
 }
 </script>

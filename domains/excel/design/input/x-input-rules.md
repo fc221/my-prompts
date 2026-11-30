@@ -82,6 +82,6 @@ export default function demo(root) {
       freeze: true,
       tabs: ['销售', '说明'],
     }),
-  ], { title: '录入规范 · 用 =ISNUMBER() 检查日期和数字是不是真的', min: 0.45 });
+  ], { title: '用 =ISNUMBER() 检查日期和数字是不是真的', min: 0.45 });
 }
 </script>

@@ -25,7 +25,7 @@ order: 64
 
 ## 要点
 
-- 用组件库的范围类型，一个控件管两端：Element Plus el-date-picker type="daterange"，Naive UI n-date-picker type="daterange"，Ant Design Vue a-range-picker；不要拼两个单日期框再自己校验先后
+- 用组件库的范围类型，一个控件管两端：Element Plus el-date-picker type="daterange"，Naive UI n-date-picker type="daterange"（字符串值用 v-model:formatted-value 加 value-format="yyyy-MM-dd"），Ant Design Vue a-range-picker；不要拼两个单日期框再自己校验先后
 - 并排两个月是组件自带的，别改成单月翻页；跨年范围才考虑 Element Plus 的 unlink-panels
 - 两端占位“开始日期 / 结束日期”（start-placeholder、end-placeholder 或 placeholder 数组），分隔符用组件默认的，全站一致
 - 选到一半的状态组件已处理：开始日先写进框、焦点移到结束端；范围选完或点确认才查询，不用中途的 change 事件提交
@@ -35,7 +35,7 @@ order: 64
 
 ## 提示词
 
-在{订单列表的筛选区}加日期范围选择：用组件库自带的范围选择器（Element Plus el-date-picker type="daterange" value-format="YYYY-MM-DD"；Naive UI n-date-picker type="daterange"；Ant Design Vue a-range-picker valueFormat="YYYY-MM-DD"），不要拼两个单日期框。保留它默认并排两个月的面板，两端占位“开始日期 / 结束日期”；范围选完或点确认才触发查询，中途不提交；最长 {天数} 天和晚于今天的日期用组件的禁用回调置灰并说明原因；绑定值是两端的 YYYY-MM-DD；提交时写清结束日{含 / 不含}当天；窄屏改单月或底部面板。
+在{订单列表的筛选区}加日期范围选择：用组件库自带的范围选择器（Element Plus el-date-picker type="daterange" value-format="YYYY-MM-DD"；Naive UI n-date-picker type="daterange" v-model:formatted-value value-format="yyyy-MM-dd"；Ant Design Vue a-range-picker valueFormat="YYYY-MM-DD"），不要拼两个单日期框。保留它默认并排两个月的面板，两端占位“开始日期 / 结束日期”；范围选完或点确认才触发查询，中途不提交；最长 {天数} 天和晚于今天的日期用组件的禁用回调置灰并说明原因；绑定值是两端的 YYYY-MM-DD；提交时写清结束日{含 / 不含}当天；窄屏改单月或底部面板。
 
 ## 示例
 

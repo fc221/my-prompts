@@ -23,7 +23,7 @@ order: 70
 ## 要点
 
 - 每颗气泡高至少 40px、左右内边距 16px 以上、文字 16px 起；横竖间距 ≥ 8px，任何屏宽下都不重叠，放不下就换行
-- 弹出：从 0.5 倍、透明开始放大到原尺寸，用带回弹的曲线（如 cubic-bezier(.34,1.56,.64,1)）约 400ms，相邻错开 40–50ms
+- 弹出：从 0.5 倍、透明开始放大到原尺寸，用带回弹的曲线（如 cubic-bezier(.34,1.4,.64,1)）约 400ms，相邻错开 40–50ms
 - 收起：不错开，150ms 内一起缩小淡出；都用 CSS transition，连点时从当前状态直接反向
 - 可以给每颗气泡 ±4° 以内的固定倾角增加手作感，停稳后角度和位置都不再变
 - 打开时背后铺一层半透明底色，把气泡和页面内容分开；点这层底色也能收起
@@ -66,7 +66,7 @@ a{color:inherit;text-decoration:none}
 .bm{position:absolute;z-index:2;inset:52px 12px 12px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px 8px;visibility:hidden;transition:visibility 0s .18s}
 .open .bm{visibility:visible;transition:none}
 .bm a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:0 6px 16px rgba(43,34,56,.14);opacity:0;transform:scale(.5) rotate(var(--r));transition:transform .15s cubic-bezier(.4,0,1,1),opacity .15s}
-.open .bm a{opacity:1;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * 45ms),opacity .18s calc(var(--i) * 45ms)}
+.open .bm a{opacity:1;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.34,1.4,.64,1) calc(var(--i) * 45ms),opacity .18s calc(var(--i) * 45ms)}
 .bm a:hover{box-shadow:0 8px 20px rgba(43,34,56,.22)}
 .b1{background:#ffcf5c;color:#3a2600}
 .b2{background:#ff9fb8;color:#3d0f22}

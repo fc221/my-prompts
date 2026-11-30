@@ -52,6 +52,6 @@ export default function demo(root) {
   draw(root, flow([
     [{ t: '写新界面' }, { t: '先搜现有组件', note: '能用就用，差点加 variant' }, { t: '第 2 次出现', note: '先复制，两处注释互指', via: '没有' }],
     [{ t: '第 3 次出现' }, { t: '会因同一原因改？', note: '否：保持分开' }, { t: '抽成组件', note: '替换全部，删旧副本', via: '是', acc: true }],
-  ]), { title: '抽组件的时机' });
+  ]));
 }
 </script>

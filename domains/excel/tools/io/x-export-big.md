@@ -80,6 +80,6 @@ for await (const batch of readByCursor('id', 5000)) {   // 按主键游标，不
 ws.commit()
 await wb.commit()
 ` }]);
-  draw(root, steps + '<div style="height:10px"></div>' + js, { title: '大数据量导出 · 后台任务 + 流式写入 + 分表', min: 0.45 });
+  draw(root, steps + '<div style="height:10px"></div>' + js, { title: '后台任务 + 流式写入 + 分表', min: 0.45 });
 }
 </script>

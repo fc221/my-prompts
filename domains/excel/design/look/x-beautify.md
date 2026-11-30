@@ -82,6 +82,6 @@ export default function demo(root) {
       marks: { A2: 'b', A3: 'b', A4: 'b' },
       freeze: true,
     }),
-  ], { title: '表格美化 · 颜色只用来表达含义', min: 0.45 });
+  ], { title: '颜色只用来表达含义', min: 0.45 });
 }
 </script>

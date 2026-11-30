@@ -95,6 +95,6 @@ export default function demo(root) {
     ${card('看增减来源', '瀑布图', waterfall)}
     ${card('看分布', '直方图', hist)}
     ${card('看关系', '散点图 + 趋势线', scatter)}
-  </div>`, { title: '图表选型 · 先问这张图要回答什么', min: 0.45 });
+  </div>`, { title: '先问这张图要回答什么', min: 0.45 });
 }
 </script>

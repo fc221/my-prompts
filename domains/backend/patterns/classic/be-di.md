@@ -63,6 +63,6 @@ src/
     aliyun_sms
     tencent_sms     按配置二选一
 `),
-  ], { title: '依赖注入 · 组装只在一处' });
+  ], { title: '组装只在一处' });
 }
 </script>

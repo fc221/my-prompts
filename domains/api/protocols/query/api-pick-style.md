@@ -54,6 +54,6 @@ export default function demo(root) {
     { t: 'BFF', items: ['只有两三个端', '差异在聚合和裁剪'] },
     { t: '写为主的流程', items: ['下单、支付、退款、审批', '用 REST 或 gRPC'] },
     { t: '推送单独选', items: ['单向、AI 流式：SSE', '双向高频：WebSocket', '跨系统：Webhook'], dash: true },
-  ], { cols: 3, note: '先按调用方定协议；一个系统的主协议最多两种' }), { title: 'REST、GraphQL、gRPC 选型' });
+  ], { cols: 3, note: '先按调用方定协议；一个系统的主协议最多两种' }));
 }
 </script>

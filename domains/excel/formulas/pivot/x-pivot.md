@@ -73,6 +73,6 @@ export default function demo(root) {
       { t: '行', items: ['门店'], acc: true },
       { t: '值', items: ['求和项:金额'], acc: true },
     ], { cols: 2, note: '数据源：超级表 订单 · 改了明细要刷新' }),
-  ], { title: '数据透视表 · 行放门店、列放月份、值放金额求和', min: 0.45 });
+  ], { title: '行放门店、列放月份、值放金额求和', min: 0.45 });
 }
 </script>

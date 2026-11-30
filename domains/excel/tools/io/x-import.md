@@ -70,6 +70,6 @@ export default function demo(root) {
     tabs: ['会员导入', '填写说明', '门店编码'],
     freeze: true,
   });
-  draw(root, steps + '<div style="height:10px"></div><div class="m-fit">' + report + '</div>', { title: '导入校验 · 共 5 行：通过 1 行，失败 4 行', min: 0.45 });
+  draw(root, steps + '<div style="height:10px"></div><div class="m-fit">' + report + '</div>', { title: '共 5 行：通过 1 行，失败 4 行', min: 0.45 });
 }
 </script>

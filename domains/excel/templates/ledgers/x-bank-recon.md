@@ -72,6 +72,6 @@ export default function demo(root) {
     foot: ['调节后余额', '87,635.00', '调节后余额 · 差额 0.00 平', '87,635.00'],
     marks: { C5: 'good', D5: 'good' },
   });
-  draw(root, pick + '<div style="height:8px"></div>' + adj, { title: '银行存款余额调节表 · 先勾对，再把未达账项加减到两边', min: 0.45 });
+  draw(root, pick + '<div style="height:8px"></div>' + adj, { title: '先勾对，再把未达账项加减到两边', min: 0.45 });
 }
 </script>

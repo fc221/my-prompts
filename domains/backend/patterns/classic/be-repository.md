@@ -59,6 +59,6 @@ domain/order/
 infra/persistence/
   order_repository_mysql  实现
 `),
-  ], { title: '仓储模式 · 一个聚合一个仓储' });
+  ], { title: '一个聚合一个仓储' });
 }
 </script>

@@ -68,6 +68,6 @@ export default function demo(root) {
     marks,
     tabs: ['花名册', '统计', '通讯录', '参数'],
     freeze: true,
-  }), { title: '员工花名册 · 今天 2026-10-30，身份证列已隐藏，出生、性别、年龄由它算出', min: 0.45 });
+  }), { title: '今天 2026-10-30，身份证列已隐藏，出生、性别、年龄由它算出', min: 0.45 });
 }
 </script>

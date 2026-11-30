@@ -147,7 +147,7 @@ export default function demo(root) {
     </div>
     <div class="xt"><span class="on">看板</span><span>明细</span><span>透视</span><span>参数</span></div>
     <p class="m-st" role="status"></p>
-  </div>`, { title: '动态看板 · 点月份切片器，指标卡、图表和明细一起变', min: 0.35 });
+  </div>`, { title: '点月份切片器，指标卡、图表和明细一起变', min: 0.35 });
 
   const $ = (s) => root.querySelector(s);
   const show = (i) => {

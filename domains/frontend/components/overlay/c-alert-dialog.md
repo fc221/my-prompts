@@ -22,7 +22,7 @@ order: 20
 - 标题写成问句“删除 3 个文件？”，正文说明影响范围、数量和能否恢复；按钮写具体动作“删除 3 个文件”，不写“确定 / 是”
 - 列表里的删除入口用中性色，只有确认框里的确认键用危险色
 - 初始焦点不落在危险键上：Ant Design Vue autoFocusButton: 'cancel'；Element Plus 的 autofocus 默认落在确认键，设 autofocus: false；Naive UI 的 autoFocus 默认落在第一个按钮，也就是“取消”
-- Esc 和点遮罩都只取消，不确认，三家默认就是这样；不要为了逼人点按钮把 closeOnPressEscape / closeOnEsc / keyboard 关掉
+- Esc 和点遮罩都只取消，不确认：Element Plus、Naive UI 默认如此，Ant Design Vue 的 Modal.confirm 默认点遮罩不关，要它取消就传 maskClosable: true；不要为了逼人点按钮把 closeOnPressEscape / closeOnEsc / keyboard 关掉
 - 执行中确认键加载并防重复：Ant Design Vue 的 onOk 返回 Promise，自动加载、resolve 后关闭；Naive UI 的 onPositiveClick 返回 Promise，配合 loading: true，resolve false 或 reject 时不关闭；Element Plus 在 beforeClose(action, instance, done) 里把 instance.confirmButtonLoading 设 true，成功后 done()；失败在框内说明，不关框
 - 极高风险（注销账号、删除工作区）要求输入对象名称后才能确认：Element Plus 用 ElMessageBox.prompt 加 inputValidator、inputErrorMessage；Naive UI 和 Ant Design Vue 没有现成的，在 content 里放输入框，positiveButtonProps / okButtonProps 的 disabled 跟着输入变
 - 窄屏仍居中（Ant Design Vue 加 centered: true），两个按钮并排、取消在左

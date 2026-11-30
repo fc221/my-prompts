@@ -70,6 +70,6 @@ export default function demo(root) {
 "changes": {
   "refundAmount": [0, 12800] }
 ` },
-  ]), { title: '调用日志与审计 · 令牌、密码不记录' });
+  ]), { title: '令牌、密码不记录' });
 }
 </script>

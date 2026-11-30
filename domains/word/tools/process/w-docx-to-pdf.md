@@ -68,6 +68,6 @@ soffice -env:UserInstallation=file:///tmp/lo-2 --headless \\
 pdfinfo out/合同_0012.pdf | grep Pages    # 和 docx 里记录的页数对比
 pdffonts out/合同_0012.pdf                 # 嵌入的应是宋体、黑体等原字体
 ` }]);
-  draw(root, '<div class="m-col">' + f + c + '</div>', { title: '批量转 PDF · 先装字体，转完核对页数', min: 0.45 });
+  draw(root, '<div class="m-col">' + f + c + '</div>', { title: '先装字体，转完核对页数', min: 0.45 });
 }
 </script>

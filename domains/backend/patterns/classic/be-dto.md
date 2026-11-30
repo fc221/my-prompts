@@ -63,6 +63,6 @@ src/order/
   domain/           Order
   persistence/      数据库映射
 `),
-  ], { title: '接口模型与领域模型分开' });
+  ]);
 }
 </script>

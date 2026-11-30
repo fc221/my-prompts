@@ -111,6 +111,6 @@ export default function demo(root) {
       ${card('退货率', '1.9', '%', '目标 ≤ 2.0% · 达成 105.3%', '较上月 ▼ 0.4pt', true)}
     </div>
     ${table}
-  </div>`, { title: '指标汇总页 · 越低越好的指标反向算达成、反向着色', min: 0.4 });
+  </div>`, { title: '越低越好的指标反向算达成、反向着色', min: 0.4 });
 }
 </script>

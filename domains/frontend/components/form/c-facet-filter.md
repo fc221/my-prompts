@@ -23,7 +23,7 @@ order: 54
 
 ## 要点
 
-- 用组件库的复选组、标签、抽屉拼，布局和行为按下面的要求：每组一个 el-checkbox-group / n-checkbox-group / a-checkbox-group，选项文字后跟数量；已选条件用 el-tag / n-tag / a-tag 开 closable；没有现成的分面组件，分组、数量、展开收起自己排
+- 用组件库的复选组、标签、抽屉拼：每组一个 el-checkbox-group / n-checkbox-group / a-checkbox-group，选项文字后跟数量；已选条件用 el-tag / n-tag / a-tag 开 closable；没有现成的分面组件，分组、数量、展开收起自己排
 - 同组内是“或”，组之间是“且”；组的顺序按用户决策先后排，不按数据库字段排；价格这类区间选项写成“100 至 300 元”
 - 数量随其他组的勾选实时变；数量为 0 的项用选项的 disabled 置灰、位置不动，已勾的项即使变成 0 也不设 disabled，始终能取消
 - 每组默认露出 5–6 项，其余收进“展开 N 项”；选项上百时组内加搜索

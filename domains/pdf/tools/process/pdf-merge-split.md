@@ -60,6 +60,6 @@ qpdf in.pdf --pages in.pdf 3,1,2,4-z -- out.pdf
 qpdf --collate --empty --pages 正面.pdf 反面.pdf z-1 -- out.pdf
 # 旋转第 2、4 页
 qpdf in.pdf out.pdf --rotate=+90:2,4
-` }]), { title: '合并、拆分与重排' });
+` }]));
 }
 </script>

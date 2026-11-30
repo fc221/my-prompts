@@ -55,6 +55,6 @@ export default function demo(root) {
     { t: '409 / 412 / 428', items: ['409 和当前状态冲突', '412 ETag 已变', '428 缺 If-Match'] },
     { t: '429 / 503', items: ['带 Retry-After', '按秒数重试'] },
     { t: '5xx', items: ['500 通用提示 + traceId', '502 / 504 上游出错、超时'] },
-  ], { cols: 3, note: '客户端改了请求能成功就是 4xx，不能就是 5xx' }), { title: 'HTTP 状态码选用' });
+  ], { cols: 3, note: '客户端改了请求能成功就是 4xx，不能就是 5xx' }));
 }
 </script>
