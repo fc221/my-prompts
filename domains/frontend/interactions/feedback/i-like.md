@@ -21,14 +21,14 @@ tab: 点赞
 ## 要点
 
 - 点击后立刻切换图标和数字（乐观更新），同时发请求；失败时恢复原状，并用一句话说明。
-- 图标切换时做 200–300ms 的缩放弹一下（1 → 1.25 → 1），只动 transform；减少动态效果时只换图标。
+- 图标切换时做 240–320ms 的缩放弹一下（1 → 1.25 → 1），只动 transform；减少动态效果时只换图标。
 - 按钮用 aria-pressed 表示状态，名称写清对象（“点赞，当前 128”）；数字变化不需要读屏逐次播报。
 - 快速连点时合并请求，只提交最后的状态。
 - 数字超过 1 万显示“1.2 万”，悬停或长按显示精确值。
 
 ## 提示词
 
-给{内容卡片}的点赞和收藏按钮加「即时反馈」：点击立刻切换实心图标和数字（乐观更新）并发请求，失败时恢复原状并提示“点赞失败，已恢复”；切换时图标 1 → 1.25 → 1 弹一下（250ms，只动 transform），减少动态效果时只换图标；按钮用 aria-pressed；快速连点只提交最后状态；数字等宽、超过 1 万显示“1.2 万”。
+给{内容卡片}的点赞和收藏按钮加「即时反馈」：点击立刻切换实心图标和数字（乐观更新）并发请求，失败时恢复原状并提示“点赞失败，已恢复”；切换时图标 1 → 1.25 → 1 弹一下（240ms，只动 transform），减少动态效果时只换图标；按钮用 aria-pressed；快速连点只提交最后状态；数字等宽、超过 1 万显示“1.2 万”。
 
 ## 示例
 
@@ -44,7 +44,7 @@ tab: 点赞
 .act .n{font-variant-numeric:tabular-nums;min-width:3ch;text-align:left}
 .like[aria-pressed=true]{color:#e11d48;border-color:#fecdd3;background:#fff1f2}
 .save[aria-pressed=true]{color:#d97706;border-color:#fde68a;background:#fffbeb}
-.pop{animation:pp .25s cubic-bezier(.34,1.56,.64,1)}
+.pop{animation:pp .24s cubic-bezier(.34,1.4,.64,1)}
 @keyframes pp{50%{transform:scale(1.25)}
 }
 .msg{margin:0;min-height:20px;color:#b42318;font-size:12px}

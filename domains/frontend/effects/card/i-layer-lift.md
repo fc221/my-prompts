@@ -25,7 +25,7 @@ tab: 分层
 ## 要点
 
 - 外层 perspective: 800px，卡片 transform-style: preserve-3d；背景、照片、文字、按钮各是一层，平时都在 translateZ(0)，圆角裁切放在各层自己身上。
-- 按下后卡片后仰 rotateX 约 10°，各层抬高：背景 0、照片 30px、文字 50px、按钮 60px；过渡约 360ms、cubic-bezier(.2,.8,.2,1)，抬高的层加投影。
+- 按下后卡片后仰 rotateX 约 10°，各层抬高：背景 0、照片 30px、文字 50px、按钮 60px；过渡约 320ms、cubic-bezier(.2,0,0,1)，抬高的层加投影。
 - 按住时朝指针方向倾斜：rotateY = (x − 0.5) × 16°，rotateX 在 8–12° 之间，偏转最多约 8°；跟随时过渡缩短到 80ms。
 - 松手、pointercancel 时各层同时合回平卡；位移小于 8px 的松手才算点击（打开详情）。
 - 卡片可聚焦，按住空格同样分层，松开合回并打开；另给一个“分层查看”开关（aria-pressed），给不方便长按的人和演示用。
@@ -34,7 +34,7 @@ tab: 分层
 
 ## 提示词
 
-给{主角卡片}加「立体分层卡片」：外层 perspective 800px，卡片 transform-style: preserve-3d，把{背景、照片、文字、按钮}拆成独立的层，圆角裁切放在各层上（卡片和祖先不能 overflow: hidden）；按住卡片时卡片后仰约 10°（rotateX），各层分别抬高 translateZ 0 / 30px / 50px / 60px，抬高的层加投影，过渡 360ms；按住时随指针位置朝指针方向倾斜，最多约 8°；松手或指针取消时各层合回一张平卡，位移小于 8px 才算点击；卡片可聚焦，按住空格同样分层；另给一个“分层查看”开关（aria-pressed）；减少动态效果时不倾斜不抬高，按下只加深阴影。
+给{主角卡片}加「立体分层卡片」：外层 perspective 800px，卡片 transform-style: preserve-3d，把{背景、照片、文字、按钮}拆成独立的层，圆角裁切放在各层上（卡片和祖先不能 overflow: hidden）；按住卡片时卡片后仰约 10°（rotateX），各层分别抬高 translateZ 0 / 30px / 50px / 60px，抬高的层加投影，过渡 320ms；按住时随指针位置朝指针方向倾斜，最多约 8°；松手或指针取消时各层合回一张平卡，位移小于 8px 才算点击；卡片可聚焦，按住空格同样分层；另给一个“分层查看”开关（aria-pressed）；减少动态效果时不倾斜不抬高，按下只加深阴影。
 
 ## 示例
 
@@ -44,9 +44,9 @@ tab: 分层
 .st{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 12px}
 .wrap{display:flex;align-items:center;gap:40px}
 .scene{perspective:800px}
-.card{position:relative;display:block;width:min(288px,calc(100cqw - 24px));height:128px;border-radius:16px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .36s cubic-bezier(.2,.8,.2,1);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:relative;display:block;width:min(288px,calc(100cqw - 24px));height:128px;border-radius:16px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .32s cubic-bezier(.2,0,0,1);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .card.follow{transition-duration:.08s}
-.ly{position:absolute;display:block;transform:translateZ(0);transition:transform .36s cubic-bezier(.2,.8,.2,1),box-shadow .36s,text-shadow .36s}
+.ly{position:absolute;display:block;transform:translateZ(0);transition:transform .32s cubic-bezier(.2,0,0,1),box-shadow .32s,text-shadow .32s}
 .l0{inset:0;border-radius:16px;background:radial-gradient(circle at 92% 0,rgba(255,255,255,.14) 0 30%,transparent 30.5%),linear-gradient(135deg,#1f3a5c,#33597f);box-shadow:0 4px 12px rgba(31,35,41,.18)}
 .l1{left:10px;top:10px;bottom:10px;width:92px;border-radius:10px}
 .l2{left:114px;top:12px;right:12px;display:flex;flex-direction:column;color:#fff;line-height:1.45}

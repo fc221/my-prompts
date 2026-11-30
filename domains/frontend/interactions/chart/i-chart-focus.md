@@ -22,7 +22,7 @@ order: 60
 
 ## 要点
 
-- 共享元素式过渡：先记下每个模块的位置和尺寸，切换布局后用 transform 从旧位置过渡到新位置（FLIP），约 300ms；放大的和缩小的模块同时动
+- 共享元素式过渡：先记下每个模块的位置和尺寸，切换布局后用 transform 从旧位置过渡到新位置（FLIP），约 320ms；放大的和缩小的模块同时动
 - 缩略条每格 56–80px 高：标题 + 迷你图，整格是按钮，可 Tab、可点，当前放大的那张不在条里
 - 放大后多给信息：完整坐标轴、图例、最新值；缩回后恢复看板里的精简样式
 - 与「点柱子看下一层」不同：这里不换数据层级，只换视图大小；同页多张图的读数联动见「十字线跟随读数」
@@ -30,7 +30,7 @@ order: 60
 
 ## 提示词
 
-给{看板}的每个图表模块加「图表原地放大」：模块右上角“放大”按钮，点后该模块从原位置长大占满看板，其余模块缩成下方一排 56–80px 高的缩略条（标题 + 迷你图，整格是按钮），点缩略条换成那张图放大；用 FLIP 做过渡：切换布局前记下各模块位置，切换后用 transform 从旧位置过渡到新位置，约 300ms，放大和缩小的模块同时动；放大后显示完整坐标轴、图例和最新值；放大状态写进地址 ?focus={模块 id}，刷新后直接打开；Esc 或“收起”沿原路缩回，焦点回到原模块的“放大”按钮；切换时用 role="status" 播报“已放大 {模块名}”；减少动态效果时直接切换。
+给{看板}的每个图表模块加「图表原地放大」：模块右上角“放大”按钮，点后该模块从原位置长大占满看板，其余模块缩成下方一排 56–80px 高的缩略条（标题 + 迷你图，整格是按钮），点缩略条换成那张图放大；用 FLIP 做过渡：切换布局前记下各模块位置，切换后用 transform 从旧位置过渡到新位置，约 320ms，放大和缩小的模块同时动；放大后显示完整坐标轴、图例和最新值；放大状态写进地址 ?focus={模块 id}，刷新后直接打开；Esc 或“收起”沿原路缩回，焦点回到原模块的“放大”按钮；切换时用 role="status" 播报“已放大「模块名」”；减少动态效果时直接切换。
 
 ## 示例
 
@@ -96,7 +96,7 @@ export default function demo(root) {
     mods.forEach((m) => {
       const a = first.get(m), b = m.getBoundingClientRect();
       if (!b.width || !b.height) return;
-      m.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      m.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.width / b.width},${a.height / b.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
     });
   };
   const focus = (m, quiet) => {

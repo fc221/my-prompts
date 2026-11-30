@@ -29,7 +29,7 @@ Rails 8（以 8.1 为准）项目的约定：照 Rails 的目录和命名走（�
 - 参数和校验：控制器用 strong params，Rails 8 写成 params.expect(order: [:store_id, :remark])，结构不对直接返回 400；数据规则写在模型的 validates 里，唯一、非空、外键同时在迁移里加数据库约束；保存失败返回 422 和 errors。
 - 错误：ApplicationController 里用 rescue_from 把 ActiveRecord::RecordNotFound 映射成 404，业务异常映射成 422 或 409，统一输出 JSON；不 rescue_from StandardError 吞掉所有异常。
 - 数据库：bin/rails generate migration AddRemarkToOrders remark:string 生成迁移，bin/rails db:migrate 执行，db/schema.rb 一起提交；列表用 includes 预加载，开发和测试环境打开 strict_loading 抓 N+1；后台任务继承 ApplicationJob，Rails 8 默认用 Solid Queue（以数据库做队列，不必另装 Redis）。
-- 日志和测试：Rails.logger 输出，config.log_tags 带上 request_id，filter_parameters 过滤密码和令牌；默认 Minitest + fixtures，接口测试继承 ActionDispatch::IntegrationTest，模型测试继承 ActiveSupport::TestCase。
+- 日志和测试：Rails.logger 输出，config.log_tags 用一个接收 request 的 Proc 带上 trace_id（见「结构化日志」），filter_parameters 过滤密码和令牌；默认 Minitest + fixtures，接口测试继承 ActionDispatch::IntegrationTest，模型测试继承 ActiveSupport::TestCase。
 - 命令：bin/setup、bin/dev 或 bin/rails server、bin/rails console、bin/rails test、bin/rails db:prepare、bin/rails routes、bin/rubocop、bin/brakeman（安全扫描）；Rails 8 默认用 Kamal 部署（bin/kamal deploy）；8.1 起新项目带 bin/ci 和 config/ci.rb，本地和 CI 按同一份步骤跑测试、代码风格和安全检查。
 
 ## 提示词

@@ -23,7 +23,7 @@ order: 20
 ## 要点
 
 - 第 i 张（共 N 张）：y = 1 − 2(i + 0.5)/N，纬度 = asin(y)，经度 = i × 137.5°；每张 rotateY(经度) rotateX(纬度) translateZ(R)，整球 rotateX(俯仰) rotateY(方位)
-- 横向拖动转方位、纵向拖动转俯仰（俯仰限制在 ±60°），每 px 0.3–0.5°；拖动区设 touch-action: none，位移超过 5px 才算拖动，不吞掉点击
+- 横向拖动转方位、纵向拖动转俯仰（俯仰限制在 ±60°），每 px 0.3–0.5°；拖动区设 touch-action: none，位移超过 4px 才算拖动，不吞掉点击
 - 按每张的朝向调透明度：正对约 1、侧面 0.4、背面 0.15；朝向背面的卡 pointer-events: none，不抢前面的点击
 - 点朝前的卡：球停在当前角度，内容在球前方的平面层展开（名称、说明、操作），焦点移到“关闭”；Esc 或“关闭”收起，焦点回到球，角度不变
 - 变体「螺旋」：有先后的内容（时间、色相、阶段）按顺序排成上升的螺旋，第 i 张 rotateY(i × 30–40°)、升高卡高的 25–35%，螺旋比窗口高时上一张 / 下一张同时转角和上下平移，让当前那张停在正中，第一张和最后一张都能转到正前方，到头禁用按钮；两种排布都写成 rotateY() translateY() rotateX() translateZ(R) 这一组函数（球面 translateY 为 0，螺旋 rotateX 为 0），切换时 600ms 过渡
@@ -32,7 +32,7 @@ order: 20
 
 ## 提示词
 
-把{灵感卡片}做成「卡片排成球面」：{卡片数}张卡用黄金角分布铺在半径 R 的球面上（y = 1 − 2(i + 0.5)/卡片数，纬度 asin(y)，经度 i × 137.5°），每张 rotateY(经度) rotateX(纬度) translateZ(R)；整球可拖动旋转，横向转方位、纵向转俯仰（限制 ±60°），位移超过 5px 才算拖动，方向键每次转 25°；每张按朝向调透明度，背面的卡 pointer-events: none；点朝前的卡时球停在当前角度，内容在球前方的平面层展开，焦点移到“关闭”，Esc 或“关闭”收起并把焦点还给球；另给一个“球面 / 螺旋”切换（aria-pressed），螺旋按{排序依据}把卡排成上升螺旋（每张转 36°、升高卡高的 30%），上一张 / 下一张同时转角和上下平移、让当前那张停在正中，到头禁用；两种排布都写成 rotateY() translateY() rotateX() translateZ(R)，切换时 600ms 过渡；停下后用 role="status" 播报正对的卡；不自动旋转；减少动态效果时直接到位。
+把{灵感卡片}做成「卡片排成球面」：{卡片数}张卡用黄金角分布铺在半径 R 的球面上（y = 1 − 2(i + 0.5)/卡片数，纬度 asin(y)，经度 i × 137.5°），每张 rotateY(经度) rotateX(纬度) translateZ(R)；整球可拖动旋转，横向转方位、纵向转俯仰（限制 ±60°），位移超过 4px 才算拖动，方向键每次转 25°；每张按朝向调透明度，背面的卡 pointer-events: none；点朝前的卡时球停在当前角度，内容在球前方的平面层展开，焦点移到“关闭”，Esc 或“关闭”收起并把焦点还给球；另给一个“球面 / 螺旋”切换（aria-pressed），螺旋按{排序依据}把卡排成上升螺旋（每张转 36°、升高卡高的 30%），上一张 / 下一张同时转角和上下平移、让当前那张停在正中，到头禁用；两种排布都写成 rotateY() translateY() rotateX() translateZ(R)，切换时 600ms 过渡；停下后用 role="status" 播报正对的卡；不自动旋转；减少动态效果时直接到位。
 
 ## 示例
 
@@ -129,7 +129,7 @@ export default function demo(root) {
   scene.addEventListener('pointermove', (e) => {
     if (!d) return;
     const dx = e.clientX - d.x, dv = e.clientY - d.y;
-    if (!d.moved && Math.hypot(dx, dv) > 5) { d.moved = true; globe.classList.add('drag'); try { scene.setPointerCapture(e.pointerId); } catch {} }
+    if (!d.moved && Math.hypot(dx, dv) > 4) { d.moved = true; globe.classList.add('drag'); try { scene.setPointerCapture(e.pointerId); } catch {} }
     if (!d.moved) return;
     yaw = d.yaw + dx * 0.4;
     if (mode === 's') pitch = clamp(d.pitch - dv * 0.4, -60, 60);

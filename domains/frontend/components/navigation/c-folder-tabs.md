@@ -21,13 +21,13 @@ order: 35
 - 在组件库卡片式标签页的基础上做：Element Plus el-tabs type="card"、Naive UI n-tabs type="card"、Ant Design Vue a-tabs type="card"，切换、键盘和语义都用它的，只覆盖样式；三家都没有现成的叠放效果
 - 耳朵宽度固定、横向错开排开，彼此不遮挡，每一个都能直接点到
 - 最前面的夹子白底；往后每退一档上移 8px、底色加深一档，前后关系一眼看得出；最前面的耳朵和夹身同色相连，接缝处的边线用样式盖掉
-- 切换时选中的夹子立即放到最上层，从原来的位置下滑到最前，其他夹子各退一档；约 300ms，只动 transform 和底色；减少动态效果时直接换位
+- 切换时选中的夹子立即放到最上层，从原来的位置下滑到最前，其他夹子各退一档；320ms，只动 transform 和底色；减少动态效果时直接换位
 - 后面几夹的内容不渲染：el-tab-pane lazy、n-tab-pane 保持默认的 display-directive="if"、a-tab-pane 默认只渲染当前面板
 - 容器放不下全部耳朵时退回普通「标签页」的样子
 
 ## 提示词
 
-把{资料分类，如 合同 / 发票 / 图纸 / 往来}做成「档案夹标签页」：在项目组件库的卡片式标签页上改样式（Element Plus el-tabs type="card"；Naive UI n-tabs type="card"；Ant Design Vue a-tabs type="card"），切换、键盘和语义用组件自带的，不重写。3–5 个夹子前后叠放，每个夹子顶部有一枚固定宽度的耳朵，耳朵横向错开排开、互不遮挡；最前面的夹子白底，往后每退一档上移 8px、底色加深一档，最前面的耳朵与夹身同色相连、接缝处没有边线；点击耳朵后该夹子立即置顶并从原位置下滑到最前，其余各退一档，300ms，只动 transform 和底色；后面几夹的内容不渲染；容器放不下全部耳朵时改回普通标签页的样子；减少动态效果时直接换位。
+把{资料分类，如 合同 / 发票 / 图纸 / 往来}做成「档案夹标签页」：在项目组件库的卡片式标签页上改样式（Element Plus el-tabs type="card"；Naive UI n-tabs type="card"；Ant Design Vue a-tabs type="card"），切换、键盘和语义用组件自带的，不重写。3–5 个夹子前后叠放，每个夹子顶部有一枚固定宽度的耳朵，耳朵横向错开排开、互不遮挡；最前面的夹子白底，往后每退一档上移 8px、底色加深一档，最前面的耳朵与夹身同色相连、接缝处没有边线；点击耳朵后该夹子立即置顶并从原位置下滑到最前，其余各退一档，320ms，只动 transform 和底色；后面几夹的内容不渲染；容器放不下全部耳朵时改回普通标签页的样子；减少动态效果时直接换位。
 
 ## 示例
 
@@ -36,10 +36,10 @@ order: 35
 .fd{--ew:64px;position:relative;height:100%}
 /* 每退一档上移 8px：最深那夹的耳朵从顶上 24px 处开始 */
 .ears{position:absolute;inset:0 0 auto 0;height:50px;z-index:20;pointer-events:none}
-.ears button{--d:0;position:absolute;top:24px;left:calc(var(--i) * (var(--ew) + 4px));width:var(--ew);height:27px;padding:0;border:1px solid #cfd5de;border-bottom:0;border-radius:8px 8px 0 0;background:var(--c,#fff);color:#5b616e;font:inherit;font-size:12px;cursor:pointer;pointer-events:auto;transform:translateY(calc(var(--d) * -8px));transition:transform .3s cubic-bezier(.2,0,0,1),background-color .3s}
+.ears button{--d:0;position:absolute;top:24px;left:calc(var(--i) * (var(--ew) + 4px));width:var(--ew);height:27px;padding:0;border:1px solid #cfd5de;border-bottom:0;border-radius:8px 8px 0 0;background:var(--c,#fff);color:#5b616e;font:inherit;font-size:12px;cursor:pointer;pointer-events:auto;transform:translateY(calc(var(--d) * -8px));transition:transform .32s cubic-bezier(.2,0,0,1),background-color .32s}
 .ears button[aria-selected="true"]{color:#1f2329;font-weight:600}
 .ears button:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
-.body{--d:0;position:absolute;inset:50px 0 0 0;border:1px solid #cfd5de;border-radius:10px;background:var(--c,#fff);box-shadow:0 2px 6px rgba(31,35,41,.06);transform:translateY(calc(var(--d) * -8px));transition:transform .3s cubic-bezier(.2,0,0,1),background-color .3s}
+.body{--d:0;position:absolute;inset:50px 0 0 0;border:1px solid #cfd5de;border-radius:10px;background:var(--c,#fff);box-shadow:0 2px 6px rgba(31,35,41,.06);transform:translateY(calc(var(--d) * -8px));transition:transform .32s cubic-bezier(.2,0,0,1),background-color .32s}
 /* 第一枚耳朵贴着左边，它那夹的左上角不做圆角 */
 .body:nth-child(2){border-top-left-radius:0}
 .pn{height:100%;box-sizing:border-box;padding:10px 12px;overflow:hidden}

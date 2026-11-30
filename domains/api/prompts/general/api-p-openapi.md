@@ -20,6 +20,7 @@ preview: api-openapi
 
 ## 要点
 
+- 版本写 3.1 线最新的补丁 3.1.2；3.2 向后兼容 3.1，校验、mock、类型生成这些工具都支持 3.2 时可以直接升。
 - OpenAPI 3.1 的 schema 就是 JSON Schema 2020-12：可空字段写成 type 数组里加 null，nullable 已经去掉；schema 里的示例用 examples 数组。
 - FastAPI、NestJS 的 @nestjs/swagger、springdoc、ASP.NET 的 AddOpenApi 能导出的先导出，AI 只补 examples、错误响应和描述。
 - 生成后用 OpenAPI 校验工具跑一遍，把报错贴回去让它改。
@@ -28,7 +29,7 @@ preview: api-openapi
 ## 提示词
 
 为{项目}生成 OpenAPI 3.1 契约，依据：{接口清单 / 现有代码目录}。先读项目里已有的契约文件、路由和 DTO，已有约定就沿用；框架能导出契约的（FastAPI、@nestjs/swagger、springdoc、ASP.NET 的 AddOpenApi）先导出，在导出结果上只补 examples、错误响应和描述。
-1. openapi 写 3.1.1；servers 写 {环境地址}；按资源分 tags。
+1. openapi 写 3.1.2（项目的校验、mock、类型生成工具都支持 3.2 时可以写 3.2.1）；servers 写{环境地址}；按资源分 tags。
 2. 每个 API：operationId（如 listOrders、cancelOrder）、summary、参数（类型、范围、默认值）、请求体和全部可能的响应。
 3. Schema 放 components/schemas 复用；可空字段写成 type 数组加 null；时刻用 format: date-time；金额和 ID 在 description 里写单位和格式；枚举列全，只读字段标 readOnly。
 4. components 里定义 Problem（type、title、status、detail、instance、code、traceId、errors），错误响应用 application/problem+json 引用，按实际列出 400、401、403、404、409、422、429。

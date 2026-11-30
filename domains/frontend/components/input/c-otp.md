@@ -33,7 +33,7 @@ order: 15
 
 ## 提示词
 
-把{登录页}的短信验证做成验证码输入框：用项目组件库自带的验证码输入（Element Plus el-input-otp，2.14.0 起；Naive UI n-input-otp，2.41.1 起），不手写一排独立的输入框；Ant Design Vue 没有，用一个 input 接收输入，再画成 {6} 格。{6} 位纯数字，值按字符串存，只放行数字（validator / allow-input）；加 autocomplete="one-time-code" 和 inputmode="numeric"（Element Plus 自带前者；Naive UI 用 default 插槽给 n-input 传 input-props）。粘贴或自动填充整串时铺满所有格，退格回到上一格；填满自动提交（finish / on-finish），提交中只读并显示“正在验证…”；失败时清空、聚焦第一格（focus(0) / focusOnChar(0)），在格子下方写原因并用 role="alert" 播报：验证码不对时写还能试几次，过期时提示重新获取。上方写“验证码已发送至 {138 **** 6025}”，旁边放“换号码”；重发按钮倒计时 {60} 秒，按发送时间计算，刷新页面不重来。格子 48px 见方，手机上不小于 44px，间距 8px，窄屏先收间距，不换行。
+把{登录页}的短信验证做成验证码输入框：用项目组件库自带的验证码输入（Element Plus el-input-otp，2.14.0 起；Naive UI n-input-otp，2.41.1 起），不手写一排独立的输入框；Ant Design Vue 没有，用一个 input 接收输入，再画成和位数一样多的格子。{位数，如 6} 位纯数字，值按字符串存，只放行数字（validator / allow-input）；加 autocomplete="one-time-code" 和 inputmode="numeric"（Element Plus 自带前者；Naive UI 用 default 插槽给 n-input 传 input-props）。粘贴或自动填充整串时铺满所有格，退格回到上一格；填满自动提交（finish / on-finish），提交中只读并显示“正在验证…”；失败时清空、聚焦第一格（focus(0) / focusOnChar(0)），在格子下方写原因并用 role="alert" 播报：验证码不对时写还能试几次，过期时提示重新获取。上方写“验证码已发送至 138 **** 6025”（号码只露前三位和后四位），旁边放“换号码”；重发按钮倒计时{重发秒数，如 60} 秒，按发送时间计算，刷新页面不重来。格子 48px 见方，手机上不小于 44px，间距 8px，窄屏先收间距，不换行。
 
 ## 示例
 

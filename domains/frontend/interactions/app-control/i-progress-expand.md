@@ -24,7 +24,7 @@ order: 100
 
 - 收起态只放三样：预计时间（最大字号）、骑手或承运方、联系按钮。
 - “查看进度”带 aria-expanded 和 aria-controls，展开后文字改为“收起进度”，箭头转 180°。
-- 展开用 grid-template-rows 0fr → 1fr，约 260ms 减速曲线，内层 min-height: 0；收起后内容 visibility: hidden。
+- 展开用 grid-template-rows 0fr → 1fr，约 240ms 减速曲线，内层 min-height: 0；收起后内容 visibility: hidden。
 - 路线 3–4 个节点；展开后连线和节点按 150ms 间隔依次点亮到当前节点，当前节点加一圈光晕，未到的保持灰色。
 - 卡片贴在地图底部时向上长高，不推挤别的内容；节点文字写明状态（“配送中”），不只靠颜色。
 - 关键状态变化（骑手已到楼下）用 role="status" 播报一次，位置刷新不播。
@@ -32,7 +32,7 @@ order: 100
 
 ## 提示词
 
-给{配送进度卡}做「按需展开」：收起时只显示预计送达时间（最大字号）、{骑手信息}和联系按钮；点“查看进度”（带 aria-expanded / aria-controls，展开后变“收起进度”）后卡片用 grid-template-rows 0fr → 1fr 平滑展开（260ms 减速），露出 {节点数} 个节点的进度路线，连线和节点按 150ms 间隔依次点亮到当前节点，当前节点加光晕；收起后内容 visibility: hidden；卡片贴底时向上长高；关键状态变化用 role="status" 播报一次；减少动态效果时直接展开、节点同时点亮。
+给{配送进度卡}做「按需展开」：收起时只显示预计送达时间（最大字号）、{骑手信息}和联系按钮；点“查看进度”（带 aria-expanded / aria-controls，展开后变“收起进度”）后卡片用 grid-template-rows 0fr → 1fr 平滑展开（240ms 减速），露出{节点数}个节点的进度路线，连线和节点按 150ms 间隔依次点亮到当前节点，当前节点加光晕；收起后内容 visibility: hidden；卡片贴底时向上长高；关键状态变化用 role="status" 播报一次；减少动态效果时直接展开、节点同时点亮。
 
 ## 示例
 
@@ -60,10 +60,10 @@ order: 100
 .call:hover{background:#f5f6f8}
 .call svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 .tg{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:32px;margin-top:8px;border:0;border-top:1px solid #eef0f3;background:none;color:#3b5bdb;font-size:13px}
-.tg svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .26s cubic-bezier(.2,0,0,1)}
+.tg svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transition:transform .24s cubic-bezier(.2,0,0,1)}
 .open .tg svg{transform:rotate(180deg)}
-.rv{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.2,0,0,1)}
-.rv>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .26s}
+.rv{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.2,0,0,1)}
+.rv>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .24s}
 .open .rv{grid-template-rows:1fr}
 .open .rv>div{visibility:visible;transition:none}
 .route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:4px 0 10px;list-style:none}

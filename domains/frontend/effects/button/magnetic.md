@@ -1,7 +1,7 @@
 ---
 zh: 磁吸按钮
 en: Magnetic button
-aka: 磁吸 磁性按钮 magnetic
+aka: 磁性按钮 magnetic
 order: 20
 ---
 

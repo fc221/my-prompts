@@ -1,7 +1,7 @@
 ---
 zh: 时长与缓动曲线
 en: Duration & easing
-aka: 缓动 缓出 ease-out 贝塞尔 动画曲线 动画时长
+aka: 缓出 ease-out 贝塞尔 动画曲线 动画时长
 order: 10
 ---
 

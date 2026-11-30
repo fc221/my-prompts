@@ -21,8 +21,8 @@ order: 10
 ## 要点
 
 - 用组件库的选择器，不自己拼输入框加下拉：Element Plus el-select（filterable、clearable、remote + remote-method），Naive UI n-select（filterable、clearable、remote），Ant Design Vue a-select（showSearch、allowClear、filterOption）
-- 选型：2–5 个选项用平铺的「单选组与复选组」；6 个以上用下拉；超过约 10 项打开搜索；有层级用「级联选择」或「树形控件」；两边对照挑用「穿梭框」
-- 占位写“请选择 X”；可清空的打开 clearable；远程搜索防抖 300ms，面板里给加载中、没有匹配、加载失败三种提示（用组件的 loading 和 empty 插槽，不留一片空白）
+- 选型：2–5 个选项用平铺的「单选组与复选组」；6 个以上用下拉；超过 10 项打开搜索；有层级用「级联选择」或「树形控件」；两边对照挑用「穿梭框」
+- 占位写“请选择 X”；可清空的打开 clearable；远程搜索防抖 300ms，面板里给加载中、没有匹配、加载失败三种提示（Element Plus 用 loading、empty 插槽，Naive UI 用 loading 属性和 empty 插槽，Ant Design Vue 用 notFoundContent，不留一片空白）
 - 选项分组用组件的分组选项，组名吸顶
 - 改变它时不悄悄重置其他字段，联动清空要提示
 - 弹出方向、键盘、读屏由组件负责；窄屏考虑底部面板

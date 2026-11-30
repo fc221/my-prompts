@@ -27,7 +27,7 @@ order: 190
 - 映射：每个字母按与指针的距离 d 算目标字重：最细 + (最粗 − 最细) × max(0, 1 − d ÷ 影响半径)²，最细 200、最粗 900，影响半径约 3 个字宽
 - 平滑：每帧向目标插值 15–20%（requestAnimationFrame），所有字母误差 < 1 时停掉循环；指针离开后统一回到静止字重 300
 - 宽度轴：字体带 wdth 轴时可以同时把 font-stretch 从 75% 拉到 125%；只改字重和宽度时用 font-weight、font-stretch，要改其他轴才用 font-variation-settings，两种写法不混用
-- 滚动和悬停：跟随滚动时字重按区块进入视口的进度插值（scroll-timeline，或 IntersectionObserver 加 rAF）；悬停版只让当前词 200ms 变粗
+- 滚动和悬停：跟随滚动时字重按区块进入视口的进度插值（animation-timeline: view()，不支持时在 scroll 事件里用 rAF 算）；悬停版只让当前词 240ms 变粗
 - 无障碍：标题保留完整文字（视觉隐藏的整词或 aria-label），拆开的字母 aria-hidden；这是装饰效果，不用它表达状态
 - 触屏没有悬停：按住拖动时跟手，松手回到静止字重；减少动态效果时固定一个字重（如 700），不随动
 

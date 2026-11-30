@@ -25,7 +25,7 @@ React 19 起 ref 可以像普通 prop 一样传给函数组件，新代码不再
 
 - 目录照「目录结构」：src/app（main.tsx、providers.tsx、router.tsx）、src/pages（页面，只组装）、src/features/<领域>（components、hooks、api.ts、queries.ts、schemas）、src/components/ui、src/api、src/stores、src/hooks、src/lib、src/styles，另加 src/test（测试初始化和 MSW handlers）。
 - 组件：只写函数组件，一个文件一个导出组件，文件命名全项目统一；props 用 TypeScript 类型声明；怎么拆层见「组件分层」，接口怎么定见「组件接口设计」。
-- 路由：React Router（v7，用 createBrowserRouter 的数据模式）或 TanStack Router；页面用 lazy 懒加载，外壳放布局路由，可以在 loader 里提前取数。
+- 路由：React Router（v8，用 createBrowserRouter 的数据模式；只装 react-router 一个包，API 从 react-router 引入，RouterProvider 从 react-router/dom 引入，react-router-dom 包在 v8 已移除）或 TanStack Router；页面用 lazy 懒加载，外壳放布局路由，可以在 loader 里提前取数。
 - 数据和状态：服务端数据用 TanStack Query，查询键按 [资源, 参数] 组织，修改成功后 invalidateQueries；少量全局客户端状态（主题、当前门店）用 Zustand 或 Context，放 src/stores，见「全局状态库」；组件内状态用 useState / useReducer。
 - 副作用：派生值在渲染时直接计算，不用 useEffect 同步到另一个 state；useEffect 只用于和外部系统同步（订阅、DOM、定时器），并返回清理函数。
 - 性能：启用 React Compiler 后大部分 useMemo / useCallback 可以不写；没启用时只在测出性能问题的地方加。
@@ -38,7 +38,7 @@ React 19 起 ref 可以像普通 prop 一样传给函数组件，新代码不再
 约定：
 1. 目录分 src/app、src/pages、src/features/<领域>、src/components/ui、src/api、src/stores、src/lib。
 2. 只用函数组件；新代码不写 forwardRef，ref 作为普通 prop 传递。
-3. 路由集中在 src/app/router.tsx，页面懒加载，外壳放布局路由。
+3. 路由集中在 src/app/router.tsx，页面懒加载，外壳放布局路由；用 React Router v8 时只装 react-router，RouterProvider 从 react-router/dom 引入。
 4. 服务端数据改用 TanStack Query，删掉 useEffect 里拉数据的写法；全局 store 只留主题、当前用户这类少量客户端状态。
 5. 派生值在渲染时计算，useEffect 只做外部同步并写清理函数。
 6. 表单提交用 Actions 和 useActionState 处理提交中和错误状态。

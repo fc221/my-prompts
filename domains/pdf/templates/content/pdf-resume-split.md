@@ -26,7 +26,7 @@ A4 简历，每页左侧约 38% 是一条深色竖栏，右侧白底。第 1 页
 ## 要点
 
 - 页面：A4 竖版，左栏 80mm（约 38%）从页顶铺到页底、贴着纸边，内边距上 16mm、左 12mm、右 10mm；办公打印时纸边留白边、不加出血（见「打印颜色与出血」）；右栏内边距左 12mm、右 14mm，分节之间 9mm。
-- 左栏：职位名思源黑体 ExtraLight 60–68pt 两行、品牌蓝，下面英文职位 6pt 字距 0.2em；姓名 22pt Heavy 加拼音小字，联系方式 8.5pt；照片 56×48mm、圆角 3pt；三个数字亮点贴着栏底排，数字 36–42pt Light、单位 11pt、说明 8pt，之间用 0.5pt 半透明细线隔开。
+- 左栏：职位名思源黑体 ExtraLight 60–68pt 两行、品牌蓝，下面英文职位 8pt 粗体、字距 0.2em；姓名 22pt Heavy 加拼音小字，联系方式 8.5pt；照片 56×48mm、圆角 3pt；三个数字亮点贴着栏底排，数字 36–42pt ExtraLight、单位 11pt、说明 8pt，之间用 0.5pt 半透明细线隔开；全套思源黑体只用 ExtraLight、Regular、Bold、Heavy 四档字重。
 - 右栏分节：圆形线性图标直径 11mm、线宽 0.7pt、品牌蓝，后面是 13pt 粗体标题，再接一条 0.5pt 浅灰线拉到右边距；常用分节是关于我、工作经历、教育背景、项目经历、获奖。
 - 经历：单位和职位 10.5pt 粗体靠左，时间 8pt 灰色右对齐、和标题同一条基线；下面 2–3 条 9pt 成果，行距 1.65，每条一行写完。
 - 配色：深色版左栏 #131a24、栏内文字 #f2f5fa、次要 #8d99ab；浅色版左栏 #e8eef7、文字 #1b2230；品牌蓝 #3a78ff（浅色版用 #2d68f0），正文 #1b2230、次要文字 #4a5568、分隔线 #d5dbe5。
@@ -36,9 +36,9 @@ A4 简历，每页左侧约 38% 是一条深色竖栏，右侧白底。第 1 页
 
 ## 提示词
 
-为{个人姓名}做一套深浅分栏版式的两页简历 PDF，求职方向 {岗位}，实现方式按{实现方式，如 HTML + 打印 CSS}，数据来自{数据来源，如 我提供的经历清单}：
+为{个人姓名}做一套深浅分栏版式的两页简历 PDF，求职方向{岗位}，实现方式按{实现方式，如 HTML + 打印 CSS}，数据来自{数据来源，如 我提供的经历清单}：
 1. A4 竖版两页，每页左侧 80mm 深色栏 #131a24 从页顶铺到页底（办公打印留白边，不加出血），右侧白底；用网格分栏，HTML 里左栏在前。
-2. 第 1 页左栏：品牌蓝 {品牌色，如 #3a78ff} 思源黑体 ExtraLight 60–68pt 两行职位名，姓名 22pt Heavy、联系方式 8.5pt、56×48mm 照片，栏底三个数字亮点（数字 36–42pt Light，单位和说明小字），数字从经历里提炼并能找到出处。
+2. 第 1 页左栏：品牌蓝{品牌色，如 #3a78ff}思源黑体 ExtraLight 60–68pt 两行职位名，姓名 22pt Heavy、联系方式 8.5pt、56×48mm 照片，栏底三个数字亮点（数字 36–42pt ExtraLight，单位和说明小字），数字从经历里提炼并能找到出处。
 3. 第 1 页右栏：关于我、工作经历、教育背景；第 2 页右栏：项目经历、获奖、{其他分节，如 写作与分享}。每个分节标题前一个 11mm 圆形线性图标（0.7pt 品牌蓝），标题后接一条浅灰细线；经历的单位和职位靠左、时间右对齐同一基线，成果 9pt 每条一行。
 4. 第 2 页左栏只留姓名和联系方式，放技能进度条、证书、语言，栏底大号细体页码“02 / 02”；两页右下角页脚“姓名 · 岗位 · 页码”。
 5. 单段经历不跨页；另导出一份浅色版（左栏 #e8eef7、文字 #1b2230，其余不变）用于打印。
@@ -66,7 +66,7 @@ A4 简历，每页左侧约 38% 是一条深色竖栏，右侧白底。第 1 页
 .m-ph i{position:absolute;z-index:1;left:calc(50% - 11px);top:13%;width:22px;height:26px;border-radius:50%;background:radial-gradient(circle 10px at 50% 64%,#ddb08d 97%,transparent 100%),#191512}
 .m-num{margin-top:auto!important;display:grid;gap:5px}
 .m-num div,.m-blk{padding-top:4px;border-top:.5px solid color-mix(in srgb,var(--sideInk) 22%,transparent)}
-.m-num b{display:block;color:var(--blue);font:300 15px/1 system-ui,sans-serif}
+.m-num b{display:block;color:var(--blue);font:200 15px/1 system-ui,sans-serif}
 .m-num b small{margin-left:1px;font:600 5px/1 system-ui,"PingFang SC",sans-serif}
 .m-num span{display:block;margin-top:2px;color:var(--sideMut);font:500 4.4px/1.3 system-ui,"PingFang SC",sans-serif}
 .m-blk{margin-top:12px}

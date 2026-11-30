@@ -1,7 +1,7 @@
 ---
 zh: 先诊断后定点修改
 en: Review, fix, recheck
-aka: 越改越乱 改坏了 定点修改
+aka: 越改越乱 改坏了
 tab: 三轮修改
 order: 20
 ---

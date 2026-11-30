@@ -23,17 +23,17 @@ tab: 贴纸
 
 ## 要点
 
-- 按下后 120–180ms 内卷起一角 12–16px；位移超过 6px 才算拖动，卷角加大到贴纸短边的 25–30%，整张放大 1.04、转 2–4°
+- 按下后约 160ms 内卷起一角 12–16px；位移超过 4px 才算拖动，卷角加大到贴纸短边的 25–30%，整张放大 1.04、转 2–4°
 - 正面用 clip-path 切掉卷起的三角，背面是沿折线翻过来的同样大小的三角，靠折线一侧深、靠角尖一侧浅；投影贴平时 1–2px，拿起后模糊 8–12px、下移 6–8px
 - 拖动时保持按下点相对贴纸的偏移，贴纸跟手、不跳到指针中心；落点超出纸面只推回边内，不弹回起点
-- 松手 200ms 内卷角归零、投影收紧，带一下轻按（缩放 1.02 → 1）；pointercancel 时回到拿起前的位置
+- 松手 240ms 内卷角归零、投影收紧，带一下轻按（缩放 1.02 → 1）；pointercancel 时回到拿起前的位置
 - 位置只在松手后保存一次，不要每帧写存储；保存失败退回原位并提示；容器尺寸变化时按比例重新放置，不让贴纸跑出纸面
 - 贴纸是可聚焦的按钮：Enter / 空格拿起，方向键每次移动 8px（Shift 24px），再按 Enter 贴下、Esc 放回原处；拿起、贴下都用 role="status" 播报位置
 - 减少动态效果时不卷角、不转动，只用虚线描边和加深的投影表示“已拿起”
 
 ## 提示词
 
-给{产品}的{装饰页面}加「揭起贴纸」：{贴纸}平时平贴在纸面，投影 1–2px；按下时一角在 150ms 内卷起约 14px，正面用 clip-path 切掉这个三角，背面画成沿折线翻过来的三角（折线一侧深、角尖一侧浅）；位移超过 6px 进入拖动，卷角加大到短边的 28%，贴纸放大 1.04、转 3°，投影模糊 10px、下移 8px，按下点相对贴纸的偏移保持不变；松手 200ms 内卷角归零、投影收紧并轻按一下，超出纸面的推回边内，位置只在松手后保存一次，pointercancel 时回到拿起前的位置；贴纸可聚焦，Enter / 空格拿起，方向键移动 8px（Shift 24px），Enter 贴下，Esc 放回，用 role="status" 播报位置；减少动态效果时不卷角不转动，只用虚线描边表示已拿起。
+给{产品}的{装饰页面}加「揭起贴纸」：{贴纸}平时平贴在纸面，投影 1–2px；按下时一角在 160ms 内卷起约 14px，正面用 clip-path 切掉这个三角，背面画成沿折线翻过来的三角（折线一侧深、角尖一侧浅）；位移超过 4px 进入拖动，卷角加大到短边的 28%，贴纸放大 1.04、转 3°，投影模糊 10px、下移 8px，按下点相对贴纸的偏移保持不变；松手 240ms 内卷角归零、投影收紧并轻按一下，超出纸面的推回边内，位置只在松手后保存一次，pointercancel 时回到拿起前的位置；贴纸可聚焦，Enter / 空格拿起，方向键移动 8px（Shift 24px），Enter 贴下，Esc 放回，用 role="status" 播报位置；减少动态效果时不卷角不转动，只用虚线描边表示已拿起。
 
 ## 示例
 
@@ -47,11 +47,11 @@ tab: 贴纸
 .tape{position:absolute;left:50%;top:-5px;width:58px;height:18px;margin-left:-29px;background:repeating-linear-gradient(45deg,rgba(236,158,140,.72) 0 5px,rgba(248,206,192,.72) 5px 10px);transform:rotate(-4deg)}
 .msg{position:absolute;left:14px;right:84px;bottom:9px;margin:0;color:#8a7560;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .re{position:absolute;right:8px;bottom:6px;z-index:99;height:28px;padding:0 10px;font-size:12px}
-.sk{position:absolute;left:0;top:0;--p:0px;border-radius:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 1px 1px rgba(70,45,20,.3));transition:filter .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.sk{position:absolute;left:0;top:0;--p:0px;border-radius:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 1px 1px rgba(70,45,20,.3));transition:filter .24s,transform .24s cubic-bezier(.2,.8,.2,1)}
 .sk.up{cursor:grabbing;transform:scale(1.04) rotate(3deg);filter:drop-shadow(0 8px 9px rgba(70,45,20,.24))}
-.sk.auto{transition:filter .2s,transform .2s cubic-bezier(.2,.8,.2,1),left .8s cubic-bezier(.3,.7,.2,1),top .8s cubic-bezier(.3,.7,.2,1)}
-.face{position:absolute;inset:0;display:grid;place-items:center;border:3px solid #fff;border-radius:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--p)),calc(100% - var(--p)) 100%,0 100%);transition:clip-path .18s cubic-bezier(.2,.8,.2,1)}
-.fw{position:absolute;left:calc(100% - var(--p));top:calc(100% - var(--p));width:var(--p);height:var(--p);filter:drop-shadow(-1px -1px 1.5px rgba(70,45,20,.28));transition:left .18s cubic-bezier(.2,.8,.2,1),top .18s cubic-bezier(.2,.8,.2,1),width .18s cubic-bezier(.2,.8,.2,1),height .18s cubic-bezier(.2,.8,.2,1)}
+.sk.auto{transition:filter .24s,transform .24s cubic-bezier(.2,.8,.2,1),left .8s cubic-bezier(.3,.7,.2,1),top .8s cubic-bezier(.3,.7,.2,1)}
+.face{position:absolute;inset:0;display:grid;place-items:center;border:3px solid #fff;border-radius:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--p)),calc(100% - var(--p)) 100%,0 100%);transition:clip-path .16s cubic-bezier(.2,.8,.2,1)}
+.fw{position:absolute;left:calc(100% - var(--p));top:calc(100% - var(--p));width:var(--p);height:var(--p);filter:drop-shadow(-1px -1px 1.5px rgba(70,45,20,.28));transition:left .16s cubic-bezier(.2,.8,.2,1),top .16s cubic-bezier(.2,.8,.2,1),width .16s cubic-bezier(.2,.8,.2,1),height .16s cubic-bezier(.2,.8,.2,1)}
 .fw i{position:absolute;inset:0;border-top-left-radius:9px;background:linear-gradient(135deg,#fffdf9 0,#f1ebe1 36%,#d3c9ba 50%,transparent 50%)}
 .s1{width:58px;height:58px}
 .s1 .face{background:radial-gradient(circle at 64% 36%,#ffd75e 0 20%,#ffeaa6 21% 26%,transparent 27%),radial-gradient(ellipse 34% 18% at 34% 72%,#fff 0 97%,transparent 100%),radial-gradient(ellipse 26% 16% at 54% 66%,#fff 0 97%,transparent 100%),linear-gradient(#86c3ee,#cde8fb)}
@@ -105,7 +105,7 @@ export default function demo(root) {
     el.addEventListener('pointermove', (e) => {
       if (!d) return;
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
-      if (!d.drag && Math.hypot(dx, dy) > 6) { d.drag = true; lift(s); }
+      if (!d.drag && Math.hypot(dx, dy) > 4) { d.drag = true; lift(s); }
       if (d.drag) put(s, d.x0 + dx, d.y0 + dy);
     });
     el.addEventListener('pointerup', () => { if (!d) return; const was = d.drag; d = null; if (was) drop(s); else { peel(s, 0); msg.textContent = '按住拖动，就能把它挪个地方'; } });

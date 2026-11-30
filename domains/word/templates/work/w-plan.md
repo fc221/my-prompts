@@ -82,7 +82,7 @@ export default function demo(root) {
   draw(root, `<div class="m-wrap"><div class="m-pg m-cv">
     <p class="m-big">秋季会员日<br>门店活动方案</p>
     <p class="m-sub">42 家门店同步执行</p>
-    <p class="m-meta">编制：市场部<br>版本：<b>V1.2</b>　2026 年 10 月 20 日</p>
+    <p class="m-meta">编制：市场部<br>版本：<b>V1.2</b>　2026年10月20日</p>
   </div><div class="m-pg">
     <p class="m-hd"><span>秋季会员日门店活动方案</span><span>V1.2</span></p>
     <p class="m-h1">1 背景与目标</p>

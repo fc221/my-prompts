@@ -27,7 +27,7 @@ order: 40
 - 路径按“上沿 → 左肩贝塞尔 → 圆弧（A 命令）→ 右肩贝塞尔 → 上沿 → 圆角和底边”拼成，写成 shape(w, h, x) 一个函数，每帧只有凹槽中心 x 在变。
 - 凹槽和圆按钮共用一个 x，用 requestAnimationFrame 里的弹簧追目标（刚度约 300、阻尼约 30，约 350ms 到位）；连点时从当前位置和速度接着追，停稳就结束循环。
 - 目标 x 取按钮实际的 offsetLeft + offsetWidth / 2；画路径前把 x 夹到可用范围里，过冲也碰不到圆角；尺寸变化时直接对齐。
-- 当前图标用 transform 升进圆里并反白（约 260ms），文字留在条身里，用强调色加粗。
+- 当前图标用 transform 升进圆里并反白（约 240ms），文字留在条身里，用强调色加粗。
 - 阴影用 filter: drop-shadow，才会贴着凹槽轮廓走；模糊半径控制在 12px 左右，路径每帧都在变，半径越大越费。
 - 每项是按钮或链接，当前项 aria-current="page"，焦点框画在标签上；页面立即切换，切换后用 role="status" 播报页面名。
 - 减少动态效果时凹槽和按钮直接到位。
@@ -51,7 +51,7 @@ order: 40
 .ball{position:absolute;left:0;top:-15px;z-index:1;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:linear-gradient(160deg,#6366f1,#4338ca);box-shadow:0 6px 12px -4px rgba(67,56,202,.6)}
 .tab{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;padding:0 0 8px;border:0;border-radius:12px;background:none;color:#5c617a;font-size:11px;line-height:14px}
 .tab:focus-visible{outline-offset:-3px}
-.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .26s cubic-bezier(.2,0,0,1),color .2s}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s cubic-bezier(.2,0,0,1),color .2s}
 .tab[aria-current]{color:#4338ca;font-weight:600}
 .tab[aria-current] .ic{color:#fff;transform:translateY(-20px)}
 @container (min-height:260px){.ph{padding-top:18px}

@@ -28,7 +28,7 @@ order: 10
 
 ## 提示词
 
-为{产品}建立配色令牌：以品牌色 {品牌色} 为种子生成 12 级色阶（明暗各一套），中性色和四种状态色同样处理；映射成语义令牌（surface、text、border、accent、accent-text、accent-soft、focus-ring）；主按钮用 accent，链接用 accent-text；正文对比度 ≥ 4.5:1、边界与焦点 ≥ 3:1；输出亮色、系统暗色、data-theme="dark" 三块变量，组件只引用语义名。
+为{产品}建立配色令牌：以品牌色{品牌色}为种子生成 12 级色阶（明暗各一套），中性色和四种状态色同样处理；映射成语义令牌（surface、text、border、accent、accent-text、accent-soft、focus-ring）；主按钮用 accent，链接用 accent-text；正文对比度 ≥ 4.5:1、边界与焦点 ≥ 3:1；输出亮色、系统暗色、data-theme="dark" 三块变量，组件只引用语义名。
 
 ## 示例
 

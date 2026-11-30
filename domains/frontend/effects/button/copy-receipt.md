@@ -23,8 +23,8 @@ order: 90
 
 ## 要点
 
-- 按钮：图标和文案各自叠在同一格，宽度固定；约 180ms 变绿，临时状态和回执同时结束。
-- 回执绝对定位，不推挤下面的内容；外面包一层 overflow: hidden，纸条从字段下沿滑出（transform，约 260ms）。
+- 按钮：图标和文案各自叠在同一格，宽度固定；约 160ms 变绿，临时状态和回执同时结束。
+- 回执绝对定位，不推挤下面的内容；外面包一层 overflow: hidden，纸条从字段下沿滑出（transform，约 240ms）。
 - 内容三项：复制了哪个字段和时间、内容预览、字符数。长内容中间省略。
 - 密钥类内容回执只露首尾，写入剪贴板的是完整值，读屏同样只读掩码。
 - 3–4 秒后收回；指针停在回执上暂停计时，移开重新计；Esc 立刻收回；再点一次重新计时并更新时间。
@@ -34,7 +34,7 @@ order: 90
 
 ## 提示词
 
-给{页面}里的{可复制字段列表}做「复制回执」：每个字段右侧一个宽度固定的复制按钮，aria-label 写清字段名；点击后 await navigator.clipboard.writeText，失败时退回隐藏文本框加 execCommand，都失败才算失败；成功时按钮原地变成绿色的对勾和“已复制”，字段下方滑出一张绝对定位的小回执（260ms，外层 overflow: hidden，不推挤下面的内容），写复制的字段名和时间、内容预览、字符数，{密钥类字段}只露首尾，剪贴板里是完整值；3.2 秒后回执收回、按钮恢复，指针停在回执上暂停计时，Esc 立刻收回，再点重新计时；同时只有一张回执，点别的字段时上一个按钮立刻恢复；失败时按钮显示“失败”，回执提示手动选中复制；结果用 role="status" 播报，焦点留在按钮上；页面加载时不碰剪贴板；减少动态效果时直接切换。
+给{页面}里的{可复制字段列表}做「复制回执」：每个字段右侧一个宽度固定的复制按钮，aria-label 写清字段名；点击后 await navigator.clipboard.writeText，失败时退回隐藏文本框加 execCommand，都失败才算失败；成功时按钮原地变成绿色的对勾和“已复制”，字段下方滑出一张绝对定位的小回执（240ms，外层 overflow: hidden，不推挤下面的内容），写复制的字段名和时间、内容预览、字符数，{密钥类字段}只露首尾，剪贴板里是完整值；3.2 秒后回执收回、按钮恢复，指针停在回执上暂停计时，Esc 立刻收回，再点重新计时；同时只有一张回执，点别的字段时上一个按钮立刻恢复；失败时按钮显示“失败”，回执提示手动选中复制；结果用 role="status" 播报，焦点留在按钮上；页面加载时不碰剪贴板；减少动态效果时直接切换。
 
 ## 示例
 
@@ -46,7 +46,7 @@ order: 90
 .row.act{z-index:3}
 .lab{flex:none;color:#646a5a;font-size:12px}
 code{flex:1;min-width:0;overflow:hidden;color:#20241a;font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;text-overflow:ellipsis;white-space:nowrap;user-select:all}
-.copy{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px;border:1px solid #cfd3c6;border-radius:8px;background:#fff;color:#2c3024;font-size:12px;font-weight:600;transition:background-color .18s,border-color .18s,color .18s}
+.copy{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px;border:1px solid #cfd3c6;border-radius:8px;background:#fff;color:#2c3024;font-size:12px;font-weight:600;transition:background-color .16s,border-color .16s,color .16s}
 .copy:hover{background:#f4f5f0}
 .copy.ok{border-color:#1a7f4b;background:#1a7f4b;color:#fff}
 .copy.bad{border-color:#b42318;background:#b42318;color:#fff}
@@ -59,8 +59,8 @@ code{flex:1;min-width:0;overflow:hidden;color:#20241a;font:500 12px ui-monospace
 .tx span{grid-area:1/1;opacity:0}
 .tx .on{opacity:1}
 .sc{position:absolute;left:12px;right:12px;z-index:2;overflow:hidden;pointer-events:none}
-.slip{padding:7px 12px 15px;background:#fffdf4;color:#3a3c2e;font-size:11px;line-height:1.5;-webkit-mask:conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) 0 100%/10px 100%;mask:conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) 0 100%/10px 100%;transform:translateY(-102%);visibility:hidden;transition:transform .26s cubic-bezier(.2,0,0,1),visibility 0s .26s;pointer-events:auto}
-.slip.on{transform:none;visibility:visible;transition:transform .26s cubic-bezier(.2,0,0,1)}
+.slip{padding:7px 12px 15px;background:#fffdf4;color:#3a3c2e;font-size:11px;line-height:1.5;-webkit-mask:conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) 0 100%/10px 100%;mask:conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) 0 100%/10px 100%;transform:translateY(-102%);visibility:hidden;transition:transform .24s cubic-bezier(.2,0,0,1),visibility 0s .24s;pointer-events:auto}
+.slip.on{transform:none;visibility:visible;transition:transform .24s cubic-bezier(.2,0,0,1)}
 .slip div{display:flex;justify-content:space-between;gap:10px}
 .slip b{font-weight:600}
 .slip .v{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}

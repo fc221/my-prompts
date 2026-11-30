@@ -16,7 +16,7 @@ tab: 底部面板
 
 ## 不适合
 
-桌面端用对话框或侧边抽屉；复杂长表单用独立页面；只有几个动作时用动作面板（一列按钮 + 单独的取消）。
+桌面端用对话框或侧边抽屉；复杂长表单用独立页面；只有几个动作时用动作列表的做法（一列按钮 + 单独的取消），见「底部面板的六种用途」。
 
 ## 要点
 
@@ -31,7 +31,7 @@ tab: 底部面板
 
 ## 提示词
 
-在{移动端页面}用「底部面板」承载{筛选 / 评论 / 更多操作}：用项目组件库自带的抽屉改成底部（Element Plus el-drawer direction="btt" size；Naive UI n-drawer placement="bottom" height；Ant Design Vue a-drawer placement="bottom" height），不手写面板、遮罩和焦点锁定。高度 {按内容算的值 / 60% / 90%}，三家都不会随内容自适应，必须写；顶部圆角 16px；{可拖动时}在 header 插槽画 36×4px 把手并自己监听下拉，超过面板高度 1/3 或快速下滑关闭，否则弹回，同时保留关闭按钮；底部按钮放 footer 插槽并加 env(safe-area-inset-bottom)，软键盘弹出时不被遮挡；打开时 pushState，系统返回键先关闭面板；桌面端同一组件改成 direction="rtl" / placement="right"，或换「对话框」。
+在{移动端页面}用「底部面板」承载{筛选 / 评论 / 更多操作}：用项目组件库自带的抽屉改成底部（Element Plus el-drawer direction="btt" size；Naive UI n-drawer placement="bottom" height；Ant Design Vue a-drawer placement="bottom" height），不手写面板、遮罩和焦点锁定。高度{按内容算的值 / 60% / 90%}，三家都不会随内容自适应，必须写；顶部圆角 16px；{可拖动时}在 header 插槽画 36×4px 把手并自己监听下拉，超过面板高度 1/3 或快速下滑关闭，否则弹回，同时保留关闭按钮；底部按钮放 footer 插槽并加 env(safe-area-inset-bottom)，软键盘弹出时不被遮挡；打开时 pushState，系统返回键先关闭面板；桌面端同一组件改成 direction="rtl" / placement="right"，或换「对话框」。
 
 ## 示例
 

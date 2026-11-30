@@ -28,11 +28,11 @@ order: 50
 - 加载失败时退回原来那一层，提示“没拿到 历史 的明细”并给“重试”，不要露出上一次别的分类的数据
 - 每一层按自己的最大值重算横轴，单位写在标题里；这一层没有数据时写“这一类下暂无数据”
 - 键盘：柱子是按钮，Enter 下钻，Esc 回上一层；切换层级后用 role="status" 播报“已进入 文学，共 4 个子类”
-- 新柱子用 200–250ms 从零长到目标长度；减少动态效果时直接显示
+- 新柱子用 240ms 从零长到目标长度；减少动态效果时直接显示
 
 ## 提示词
 
-给{汇总柱状图}做「点柱子看下一层」：层级为{层级路径}；能下钻的柱子名称后加“›”、悬停显示手型，最末一层不可点；点击后图表换成下一层，上方面包屑显示完整路径，前面每一层都可点击跳回，Esc 回上一层；下钻时保留当前的{筛选条件}；加载中面包屑先出现新层级并显示加载状态，柱子区画占位，连续快速点击只采用最后一次的结果；加载失败退回原来那一层并给“重试”；每层按自己的最大值重算刻度，单位写在标题里，空层写“这一类下暂无数据”；返回时恢复上一层并把焦点放回刚才点的柱子；切换层级用 role="status" 播报；新柱子 220ms 长出，减少动态效果时直接显示。
+给{汇总柱状图}做「点柱子看下一层」：层级为{层级路径}；能下钻的柱子名称后加“›”、悬停显示手型，最末一层不可点；点击后图表换成下一层，上方面包屑显示完整路径，前面每一层都可点击跳回，Esc 回上一层；下钻时保留当前的{筛选条件}；加载中面包屑先出现新层级并显示加载状态，柱子区画占位，连续快速点击只采用最后一次的结果；加载失败退回原来那一层并给“重试”；每层按自己的最大值重算刻度，单位写在标题里，空层写“这一类下暂无数据”；返回时恢复上一层并把焦点放回刚才点的柱子；切换层级用 role="status" 播报；新柱子 240ms 长出，减少动态效果时直接显示。
 
 ## 示例
 
@@ -57,7 +57,7 @@ button.row:hover .tr i{background:#2f4ac0}
 .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button.row .nm::after{content:" ›";color:#3b5bdb;font-weight:600}
 .tr{height:62%;max-height:16px;min-height:6px}
-.tr i{display:block;width:var(--w,0);height:100%;border-radius:0 4px 4px 0;background:#3b5bdb;transition:width .22s cubic-bezier(.2,.8,.2,1)}
+.tr i{display:block;width:var(--w,0);height:100%;border-radius:0 4px 4px 0;background:#3b5bdb;transition:width .24s cubic-bezier(.2,.8,.2,1)}
 .leaf .tr i{background:#7b93e6}
 .ske .tr i{background:#eceef2;width:var(--w)}
 .vl{color:#1f2329;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}

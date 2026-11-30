@@ -36,7 +36,7 @@ order: 54
 
 ## 提示词
 
-给{商品列表}加分面筛选：用项目组件库的复选组、标签和抽屉拼（Element Plus el-checkbox-group + el-tag closable + el-drawer direction="btt"；Naive UI n-checkbox-group + n-tag closable + n-drawer placement="bottom"；Ant Design Vue a-checkbox-group + a-tag closable + a-drawer placement="bottom"），布局和行为按下面的要求：左侧 {分组，如 品类、价格、发货} 三组复选框，宽 160px，每项右侧写数量（等宽数字），区间选项写“100 至 300 元”；同组内“或”、组之间“且”；算某组的数量时不计该组自己的勾选，只计其他组；数量为 0 的项 disabled 且位置不动，已勾的项始终可取消；每组露出 6 项，其余“展开 N 项”；勾选即更新结果，不要确定按钮，查询慢于 1 秒再改成点查询；结果上方写“N 件商品”并用 role="status" 播报，下方是可单独关闭的已选标签，有已选时显示“清空”；移除标签后焦点到下一个标签，没有就回第一个筛选项；0 条结果时用空状态组件说明并建议去掉哪个条件；窄屏收进底部抽屉，主按钮写“看 N 件结果”；已选条件写进 URL。
+给{商品列表}加分面筛选：用项目组件库的复选组、标签和抽屉拼（Element Plus el-checkbox-group + el-tag closable + el-drawer direction="btt"；Naive UI n-checkbox-group + n-tag closable + n-drawer placement="bottom"；Ant Design Vue a-checkbox-group + a-tag closable + a-drawer placement="bottom"），布局和行为按下面的要求：左侧{分组，如 品类、价格、发货}三组复选框，宽 160px，每项右侧写数量（等宽数字），区间选项写“100 至 300 元”；同组内“或”、组之间“且”；算某组的数量时不计该组自己的勾选，只计其他组；数量为 0 的项 disabled 且位置不动，已勾的项始终可取消；每组露出 6 项，其余“展开 N 项”；勾选即更新结果，不要确定按钮，查询慢于 1 秒再改成点查询；结果上方写“N 件商品”并用 role="status" 播报，下方是可单独关闭的已选标签，有已选时显示“清空”；移除标签后焦点到下一个标签，没有就回第一个筛选项；0 条结果时用空状态组件说明并建议去掉哪个条件；窄屏收进底部抽屉，主按钮写“看 N 件结果”；已选条件写进 URL。
 
 ## 示例
 

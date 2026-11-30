@@ -25,13 +25,13 @@ order: 60
 - 4 张照片 transform-origin: 50% 100%，终态旋转 -15°、-5°、5°、15°，横向错开 ±6 / ±18px，右边的压在左边上面。
 - 每张从容器上方约 240px、随机 ±30° 的角度开始，前半程加速落到中间，后半程用带一点回弹的曲线收拢到扇形位置。
 - 相邻照片延迟 60ms，单张 480ms，整段不超过 700ms；用 Web Animations 或关键帧，只动 transform 和 opacity。
-- 标题和数量在照片落定时淡入上移（约 300ms），不和照片抢第一眼。
+- 标题和数量在照片落定时淡入上移（约 320ms），不和照片抢第一眼。
 - 只在首次挂载时播一次；设计稿和示例里给“重播”。
-- 减少动态效果时直接显示扇形终态，只做 200ms 淡入。
+- 减少动态效果时直接显示扇形终态，只做 240ms 淡入。
 
 ## 提示词
 
-给{相册首屏}加「照片落入成扇」入场：挂载时 4 张照片从上方约 240px 处带随机角度（±30°）依次落下，相邻间隔 60ms，落到中间后快速收拢成扇形（-15°、-5°、5°、15°，以底边中点为轴，横向错开 ±6 / ±18px），单张约 480ms，整段不超过 700ms，只动 transform 和 opacity；标题和数量在照片落定时淡入；只在首次进入时播一次；照片层对读屏隐藏，{合集名称}和数量用文字给出；减少动态效果时直接显示扇形终态，只做一次淡入。
+给{相册首屏}加「照片落入成扇」入场：挂载时 4 张照片从上方约 240px 处带随机角度（±30°）依次落下，相邻间隔 60ms，落到中间后快速收拢成扇形（-15°、-5°、5°、15°，以底边中点为轴，横向错开 ±6 / ±18px），单张约 480ms，整段不超过 700ms；标题和数量在照片落定时淡入；只在首次进入时播一次；照片层对读屏隐藏，{合集名称}和数量用文字给出；减少动态效果时直接显示扇形终态，只做一次淡入。
 
 ## 示例
 
@@ -66,7 +66,7 @@ export default function demo(root) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     [...pcs, tx].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
     pcs.forEach((p, i) => {
-      if (still) return p.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+      if (still) return p.animate([{ opacity: 0 }, { opacity: 1 }], 240);
       const r = (Math.random() - 0.5) * 60, x = (Math.random() - 0.5) * 40;
       p.animate([
         { transform: `translate(${x}px,-240px) rotate(${r}deg)`, opacity: 0, easing: 'cubic-bezier(.5,0,.9,.6)' },
@@ -74,7 +74,7 @@ export default function demo(root) {
         { transform: `translateX(${F[i][0]}px) rotate(${F[i][1]}deg)`, opacity: 1 },
       ], { duration: 480, delay: i * 60, fill: 'backwards' }); // 最后一张 180ms 起步，660ms 结束
     });
-    tx.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: still ? 200 : 300, delay: still ? 0 : 360, easing: 'cubic-bezier(.2,0,0,1)', fill: 'backwards' });
+    tx.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: still ? 240 : 320, delay: still ? 0 : 360, easing: 'cubic-bezier(.2,0,0,1)', fill: 'backwards' });
   };
   root.querySelector('.re').onclick = play;
   play();

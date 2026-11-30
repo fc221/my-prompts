@@ -24,15 +24,15 @@ order: 20
 
 - 卡片 transform-origin: 50% 100%，相对当前项每偏一位旋转 6°、横移约 14px、缩小 0.04，扇面在 -12° 到 12° 之间；偏出两位以上的隐藏。
 - 当前项在正中最前；切换时所有卡片用弹性曲线（约 450ms，cubic-bezier(.34,1.4,.64,1)）一起绕轴转到新位置，z-index 跟着过渡在中途交换。
-- 拖动时扇面跟手转动（约 70px 转一位，到头加 0.3 倍阻尼），松手按位移过半或速度大于 0.4px/ms 切到相邻一张，否则转回。
-- 上方的标题、数量和分页圆点同一帧切换，标题做约 200ms 的淡入上移；当前圆点拉长成胶囊。
+- 拖动时扇面跟手转动（约 70px 转一位，到头加 0.3 倍阻尼），松手按位移过半或速度大于 0.5px/ms 切到相邻一张，否则转回。
+- 上方的标题、数量和分页圆点同一帧切换，标题做约 240ms 的淡入上移；当前圆点拉长成胶囊。
 - 扇面可聚焦，左右方向键切换；两侧放上一个 / 下一个按钮，到头禁用；点露出的侧卡直接转到它。
-- 切换后用 role="status" 播报“名称，第 N / {相册数} 个”；不自动轮播。
+- 切换后用 role="status" 播报“名称，第 N / M 个”；不自动轮播。
 - 减少动态效果时去掉转动过渡，直接排成新的扇面，标题只换文字。
 
 ## 提示词
 
-把{3–6 个相册}做成「扇形卡片轮换」：卡片以底边中点为轴展开成扇形，相对当前项每偏一位旋转 6°、横移 14px、缩小 0.04，扇面限制在 -12° 到 12°，偏出两位以上的隐藏，当前项在正中最前；左右滑动时扇面跟手转动，松手按位移过半或快速甩动切到相邻一张，所有卡片用弹性曲线（450ms）绕轴转到新位置，z-index 在过渡中途交换；上方的{相册标题}、数量和分页圆点同步切换；扇面可聚焦并支持左右方向键，两侧有上一个 / 下一个按钮（到头禁用），点侧卡直接切到它；切换后用 role="status" 播报“名称，第 N / {相册数} 个”；不自动轮播；减少动态效果时直接排成新扇面，不做转动。
+把{3–6 个相册}做成「扇形卡片轮换」：卡片以底边中点为轴展开成扇形，相对当前项每偏一位旋转 6°、横移 14px、缩小 0.04，扇面限制在 -12° 到 12°，偏出两位以上的隐藏，当前项在正中最前；左右滑动时扇面跟手转动，松手按位移过半或快速甩动切到相邻一张，所有卡片用弹性曲线（450ms）绕轴转到新位置，z-index 在过渡中途交换；上方的{相册标题}、数量和分页圆点同步切换；扇面可聚焦并支持左右方向键，两侧有上一个 / 下一个按钮（到头禁用），点侧卡直接切到它；切换后用 role="status" 播报“名称，第 N / M 个”；不自动轮播；减少动态效果时直接排成新扇面，不做转动。
 
 ## 示例
 
@@ -44,7 +44,7 @@ order: 20
 .tl{display:flex;align-items:baseline;gap:6px;max-width:100%;white-space:nowrap}
 .tl b{min-width:0;overflow:hidden;font-size:14px;font-weight:600;text-overflow:ellipsis}
 .tl small{flex:none;color:#5b616e;font-size:12px;font-variant-numeric:tabular-nums}
-.tl.sw{animation:tsw .22s cubic-bezier(.2,0,0,1)}
+.tl.sw{animation:tsw .24s cubic-bezier(.2,0,0,1)}
 @keyframes tsw{from{opacity:0;transform:translateY(4px)}
 }
 .dots{display:flex}
@@ -100,7 +100,7 @@ export default function demo(root) {
     if (!dr) return; const d = dr; dr = null; fan.classList.remove('drag');
     if (!d.moved) { const i = cards.indexOf(d.el); if (i >= 0 && i !== cur) go(i); else if (i === cur) live.textContent = `打开「${A[cur][1]}」`; return; }
     const v = e.timeStamp - d.t > 100 ? 0 : d.v;
-    go(Math.abs(v) > 0.4 ? cur - Math.sign(v) : Math.round(d.p));
+    go(Math.abs(v) > 0.5 ? cur - Math.sign(v) : Math.round(d.p));
   };
   fan.addEventListener('pointerup', up); fan.addEventListener('pointercancel', up);
   go(1, true);

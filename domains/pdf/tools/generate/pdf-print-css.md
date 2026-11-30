@@ -9,7 +9,7 @@ order: 12
 
 ## 是什么
 
-用 CSS 分页媒体的写法（@page、边距盒、counter(page)、break-before、string-set 等）描述版式，再交给支持这些特性的引擎排版：WeasyPrint（Python，不跑 JavaScript）、Paged.js（在浏览器里补齐分页特性，再用无头浏览器打印）、Vivliostyle，或商业的 Prince。适合要像书一样排版、又想继续用 HTML 和 CSS 写模板的场景。
+用 CSS 分页媒体的写法（@page、边距区、counter(page)、break-before、string-set 等）描述版式，再交给支持这些特性的引擎排版：WeasyPrint（Python，不跑 JavaScript）、Paged.js（在浏览器里补齐分页特性，再用无头浏览器打印）、Vivliostyle，或商业的 Prince。适合要像书一样排版、又想继续用 HTML 和 CSS 写模板的场景。
 
 ## 适合
 
@@ -17,17 +17,17 @@ order: 12
 
 ## 不适合
 
-一两页的单据、只要固定的页脚页码，Chromium 自带的 @page 边距盒就够了，看「无头浏览器打印」；大量数学公式看「LaTeX 排版」；分页规则本身（孤行、表格跨页、强制分页）看「分页控制」「表格跨页」。
+一两页的单据、只要固定的页脚页码，Chromium 自带的 @page 边距区就够了，看「无头浏览器打印」；大量数学公式看「LaTeX 排版」；分页规则本身（孤行、表格跨页、强制分页）看「分页控制」「表格跨页」。
 
 ## 注意
 
-各引擎支持的特性不一样，先确认再写模板。Chromium 131 起支持 @page 边距盒和 counter(pages)，但 running 元素、string-set、target-counter 和脚注要靠 Paged.js 或 WeasyPrint。WeasyPrint 不执行 JavaScript，图表要先在服务端渲染成 SVG 或图片；它对 flex 和 grid 的支持不如浏览器完整，复杂布局以所用版本的文档为准。
+各引擎支持的特性不一样，先确认再写模板。Chromium 131 起支持 @page 边距区和 counter(pages)，但 running 元素、string-set、target-counter 和脚注要靠 Paged.js 或 WeasyPrint。WeasyPrint 不执行 JavaScript，图表要先在服务端渲染成 SVG 或图片；它对 flex 和 grid 的支持不如浏览器完整，复杂布局以所用版本的文档为准。
 
 ## 要点
 
 - 页面：@page 写 size: A4 和 margin；@page :first 去掉封面的页眉页脚；章首页用命名页（元素上写 page: chapter，再定义 @page chapter）；左右页不同边距用 @page :left / :right。
-- 动态页眉：章节标题用 string-set: chapter content() 记下，边距盒里写 content: string(chapter)；页眉要带样式时用 position: running(header) 加 content: element(header)。
-- 页码：边距盒里写 content: "第 " counter(page) " 页 / 共 " counter(pages) " 页"；目录页码用 target-counter(attr(href), page)，书签和链接见「目录、书签与链接」。
+- 动态页眉：章节标题用 string-set: chapter content() 记下，边距区里写 content: string(chapter)；页眉要带样式时用 position: running(header) 加 content: element(header)。
+- 页码：边距区里写 content: "第 " counter(page) " 页 / 共 " counter(pages) " 页"；目录页码用 target-counter(attr(href), page)，书签和链接见「目录、书签与链接」。
 - Paged.js：引入 paged.polyfill.js 后，页面在浏览器里先被切成一页页的 DOM，前端可以直接预览；导出时用 Puppeteer 等它的渲染完成回调（PagedConfig 的 after）再调 page.pdf，preferCSSPageSize: true、margin 设 0，页眉页脚全交给 CSS；也可以用 pagedjs-cli 命令行。
 - WeasyPrint：HTML(string=...).write_pdf(...)，用了 @font-face 要把同一个 FontConfiguration 同时传给 CSS 和 write_pdf；系统字体靠 fontconfig 查找，镜像里装好中文字体再 fc-cache；依赖系统的 Pango，选基础镜像时先确认能装上。
 - 安全：模板里有用户内容时，给 WeasyPrint 传自定义 url_fetcher，只允许 data: 和模板目录下的 file:，拒绝 http(s) 和其他路径，防止 SSRF 和读本机文件。
@@ -35,7 +35,7 @@ order: 12
 
 ## 提示词
 
-给{项目}的 {长文档名称}（如产品手册、年度报告）做打印排版，用 {WeasyPrint 或 Paged.js}，模板继续用 HTML + CSS。
+给{项目}的{长文档名称，如 产品手册、年度报告}做打印排版，用{WeasyPrint 或 Paged.js}，模板继续用 HTML + CSS。
 1. 先读现有模板和数据来源，列出要实现的版式：封面、目录、章首页、正文、附录。
 2. @page 设 A4 和页边距，封面不显示页眉页脚；页眉左侧显示文档名、右侧用 string-set 显示当前章名；页脚居中“第 X 页 / 共 Y 页”。
 3. 目录由标题自动生成，页码用 target-counter，条目可点击跳转；章标题前强制分页，标题不落在页底。
@@ -56,7 +56,7 @@ export default function demo(root) {
     pages: [
       { label: '封面：@page :first 不要页眉页脚', blocks: ['gap', 'gap', 'gap', 'title:门店运营手册', 'text:2026 版 · 华东区', 'gap', 'img'] },
       { head: '门店运营手册', foot: '第 2 页 / 共 86 页', label: '目录：target-counter 填页码', blocks: ['h:目录', 'toc:6'] },
-      { head: '门店运营手册 · 第 3 章 收银与对账', foot: '第 17 页，共 86 页', label: '正文：string-set 把章名带进页眉', blocks: ['title:第 3 章 收银与对账', 'p:4', 'table:4', 'p:3'] },
+      { head: '门店运营手册 · 第 3 章 收银与对账', foot: '第 17 页 / 共 86 页', label: '正文：string-set 把章名带进页眉', blocks: ['title:第 3 章 收银与对账', 'p:4', 'table:4', 'p:3'] },
     ],
   }), { center: true, min: 0.3 });
 }

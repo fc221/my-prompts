@@ -23,17 +23,17 @@ order: 60
 
 ## 要点
 
-- 列表项设 touch-action: pan-y；横向位移超过 8px 且大于纵向位移才算横滑，避免和滚动抢手势。
+- 列表项设 touch-action: pan-y；横向位移超过 10px 且大于纵向位移的 1.5 倍才算横滑，否则交给页面滚动。
 - 跟手移动不加过渡；越过按钮总宽后按 0.3 倍阻尼继续跟随。
 - 松手判定：位移超过按钮总宽一半，或速度超过 0.5px/ms，就吸附打开，否则弹回（约 240ms）。
 - 同一时间只打开一行；点其他地方或开始滚动时自动收回。
 - 删除用危险色、归档用中性色，每个按钮宽 64–80px，文字清楚。
-- 执行后该行高度收起，并给“撤销”。
+- 执行后该行高度收起，并给“撤销”，做法同「操作后撤销」。
 - 键盘与鼠标等效：行尾“更多”按钮展开同样的操作；收起时隐藏的按钮不可聚焦（inert）。
 
 ## 提示词
 
-给{移动端列表}加「滑动操作」：列表项左滑露出{归档、删除}按钮（各 72px），横向位移大于 8px 且大于纵向时才进入横滑；跟手无过渡，超过按钮宽度后加阻尼；松手时位移过半或速度大于 0.5px/ms 就吸附打开，否则弹回；同时只打开一行，点别处收回；删除后该行收起并给撤销；每行另有“更多”按钮提供同样操作，收起的按钮不可聚焦。
+给{移动端列表}加「滑动操作」：列表项左滑露出{归档、删除}按钮（各 72px），横向位移超过 10px 且大于纵向位移 1.5 倍时才进入横滑，否则交给页面滚动；跟手无过渡，超过按钮宽度后加阻尼；松手时位移过半或速度大于 0.5px/ms 就吸附打开，否则弹回；同时只打开一行，点别处收回；删除后该行收起并给撤销；每行另有“更多”按钮提供同样操作，收起的按钮不可聚焦。
 
 ## 示例
 
@@ -74,7 +74,8 @@ time{flex:none;color:#5b616e;font-size:12px}
 export default function demo(root) {
   const D = [['林知远', '周五的评审改到下午 3 点', '09:42'], ['财务部', '10 月报销已打款，请查收', '昨天'], ['苏墨', '新版结算页的灰度数据发你了', '周三']];
   const list = root.querySelector('.list'), toast = root.querySelector('.toast'), tt = root.querySelector('.tt'), empty = root.querySelector('.empty');
-  const W = 144; let open = null, last = null, hideT = 0;
+  const W = 144; let open = null, last = [], hideT = 0;
+  const live = () => [...list.children].filter((x) => !x.classList.contains('out'));
   const sync = () => { list.hidden = !list.children.length; empty.hidden = !list.hidden; };
   const setOpen = (li, on) => {
     if (on && open && open !== li) setOpen(open, false);
@@ -83,10 +84,11 @@ export default function demo(root) {
     if (on) open = li; else if (open === li) open = null;
   };
   const act = (li, verb) => {
-    const index = [...list.children].indexOf(li); setOpen(li, false); li.classList.add('out');
+    const index = live().indexOf(li); setOpen(li, false); li.classList.add('out');
     setTimeout(() => { if (li.classList.contains('out')) { li.remove(); li.classList.remove('out'); sync(); } }, 240);
-    last = { li, index }; tt.textContent = `已${verb}「${li.querySelector('b').textContent}」`; toast.hidden = false;
-    clearTimeout(hideT); hideT = setTimeout(() => { toast.hidden = true; last = null; }, 5000);
+    last.push({ li, index, verb }); // 撤销窗口内连着操作：并成一条，重新计时
+    tt.textContent = last.length < 2 ? `已${verb}「${li.querySelector('b').textContent}」` : `已${last.every((x) => x.verb === verb) ? verb : '处理'} ${last.length} 条`; toast.hidden = false;
+    clearTimeout(hideT); hideT = setTimeout(() => { toast.hidden = true; last = []; }, 10000);
   };
   const row = ([name, msg, time]) => {
     const li = document.createElement('li');
@@ -103,8 +105,8 @@ export default function demo(root) {
       if (ev.pointerId !== id) return;
       const dx = ev.clientX - x0, dy = ev.clientY - y0;
       if (!dragging) {
-        if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) return end(); // 纵向：交给滚动
-        if (Math.abs(dx) < 8) return;
+        if (Math.abs(dx) <= 10 && Math.abs(dy) <= 10) return;
+        if (Math.abs(dx) <= Math.abs(dy) * 1.5) return end(); // 不够横：交给滚动
         dragging = true; fg.setPointerCapture(id); fg.classList.add('drag'); if (open && open !== li) setOpen(open, false);
       }
       x = base + dx; if (x < -W) x = -W + (x + W) * 0.3; if (x > 0) x *= 0.3; // 越界阻尼
@@ -121,10 +123,11 @@ export default function demo(root) {
   });
   root.addEventListener('pointerdown', (e) => { if (open && !open.contains(e.target)) setOpen(open, false); });
   root.querySelector('.un').onclick = () => {
-    if (!last) return; const { li, index } = last; last = null; toast.hidden = true;
-    li.classList.add('out'); list.insertBefore(li, list.children[index] || null); sync(); void li.offsetWidth; li.classList.remove('out');
+    if (!last.length) return; const back = last.reverse(); last = []; toast.hidden = true; clearTimeout(hideT);
+    back.forEach(({ li, index }) => { li.remove(); li.classList.remove('out'); list.insertBefore(li, live()[index] || null); }); // 后操作的先放回
+    back.forEach(({ li }) => li.classList.add('out')); sync(); void list.offsetWidth; back.forEach(({ li }) => li.classList.remove('out'));
   };
-  root.querySelector('.reset').onclick = () => { list.replaceChildren(...D.map(row)); sync(); };
+  root.querySelector('.reset').onclick = () => { last = []; toast.hidden = true; clearTimeout(hideT); list.replaceChildren(...D.map(row)); sync(); };
   list.replaceChildren(...D.map(row)); sync();
   requestAnimationFrame(() => setOpen(list.children[1], true));
 }

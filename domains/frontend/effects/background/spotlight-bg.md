@@ -1,7 +1,7 @@
 ---
 zh: 鼠标聚光背景
 en: Cursor spotlight
-aka: 手电筒 探照灯 鼠标聚光
+aka: 手电筒 探照灯
 order: 40
 ---
 

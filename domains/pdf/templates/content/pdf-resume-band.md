@@ -21,7 +21,7 @@ A4 简历，第 1 页顶部是一条浅黄渐变色带，里面横排照片、�
 
 ## 注意
 
-色带要浅，渐变最深处也要让黑字清楚可读，打印前打样确认浅黄没有被印成灰白。二维码要放能长期访问的作品集地址，边长不小于 20mm、四周留 2mm 白边，导出后用两部手机实际扫一遍。
+色带要浅，渐变最深处也要让黑字清楚可读，打印前打样确认浅黄没有被印成灰白。二维码要放能长期访问的作品集地址，边长不小于 20mm、四周静区至少 4 个模块宽（约 3mm），导出后用两部手机实际扫一遍。
 
 ## 要点
 
@@ -36,8 +36,8 @@ A4 简历，第 1 页顶部是一条浅黄渐变色带，里面横排照片、�
 
 ## 提示词
 
-为{个人姓名}做一套色带页眉版式的两页简历 PDF，求职方向 {岗位}，实现方式按{实现方式，如 HTML + 打印 CSS}，数据来自{数据来源，如 我提供的经历清单}：
-1. A4 竖版，左右边距 16mm；第 1 页顶部 88mm 高、铺到左右纸边的浅黄渐变色带（100°，#fff4cf → #ffe594 → #fff1c2；办公打印留白边，不加出血），里面依次是 40×50mm 白边照片、思源宋体 Heavy 48–54pt 两行求职方向、姓名 20pt 和两行联系方式，右上角 22–26mm 二维码链接到 {作品集地址}，下面写“扫码看作品集”。
+为{个人姓名}做一套色带页眉版式的两页简历 PDF，求职方向{岗位}，实现方式按{实现方式，如 HTML + 打印 CSS}，数据来自{数据来源，如 我提供的经历清单}：
+1. A4 竖版，左右边距 16mm；第 1 页顶部 88mm 高、铺到左右纸边的浅黄渐变色带（100°，#fff4cf → #ffe594 → #fff1c2；办公打印留白边，不加出血），里面依次是 40×50mm 白边照片、思源宋体 Heavy 48–54pt 两行求职方向、姓名 20pt 和两行联系方式，右上角 22–26mm 二维码链接到{作品集地址}，四周静区至少 4 个模块宽，下面写“扫码看作品集”。
 2. 分节标题中英双语：中文思源宋体 Bold 14pt 靠左，英文 7pt 淡色靠右，下面 0.6pt 细线。
 3. 每段经历两列：左列 50mm 写时间和单位，右列写职位和一到两行内容，两列间距 8mm。
 4. 第 1 页：教育背景、实习经历、校园经历；第 2 页顶部换成 26mm 窄色带，重复姓名和“RESUME · 2 / 2”，下面是项目经历、获奖与证书、技能与语言、自我评价；两页页脚“姓名 · 求职方向 · 页码”。
@@ -69,7 +69,7 @@ A4 简历，第 1 页顶部是一条浅黄渐变色带，里面横排照片、�
 .m-id p small{margin-left:4px;color:#8a7d55;font:600 4.6px/1 system-ui,sans-serif;letter-spacing:.16em}
 .m-id span{display:block;margin-top:5px;color:#5c5338;font:500 4.5px/1.6 system-ui,"PingFang SC",sans-serif}
 .m-qr{flex:none;align-self:flex-start;width:32px;text-align:center;color:#8a7d55;font:600 3.8px/1.3 system-ui,"PingFang SC",sans-serif}
-.m-qr svg{display:block;width:32px;height:32px;margin-bottom:2px;padding:2px;background:#fff;border-radius:1.5px}
+.m-qr svg{display:block;width:32px;height:32px;margin-bottom:2px;padding:4.4px;background:#fff;border-radius:1.5px}
 .m-body{padding:11px 16px 0;display:grid;gap:9px}
 .m-sec h3{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3px;border-bottom:.6px solid #e2d4a6;font:800 7.5px/1 "Songti SC","Noto Serif CJK SC",serif}
 .m-sec h3 small{color:#bfae7a;font:600 4.8px/1 system-ui,sans-serif;letter-spacing:.2em}

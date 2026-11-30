@@ -25,7 +25,7 @@ tab: 勾选联动
 ## 要点
 
 - 点击后原位立即变化（打勾、划线、文字变灰），不等接口返回。
-- 相关汇总（进度环、完成数、标题状态）同一帧开始过渡，时长 300–400ms，缓出曲线。
+- 相关汇总（进度环、完成数、标题状态）同一帧开始过渡，时长 320ms，缓出曲线。
 - 进度环用 stroke-dashoffset 过渡；数字用等宽数字，变化时不挤动旁边的元素。
 - 全部完成时切到成功色，加一次不超过 400ms 的轻微回弹；不放满屏彩带。
 - 接口失败：勾选和所有汇总一起回滚，在该行旁说明“没保存上”并给重试。
@@ -34,7 +34,7 @@ tab: 勾选联动
 
 ## 提示词
 
-给{待办列表}做「完成反馈与勾选联动」：勾选一项后原位立即打勾并划线，{进度环}、{完成数}和{标题状态}在同一帧开始变化（300–400ms 缓出），数字用等宽字体；全部完成时进度环变成功色并轻微回弹一次；接口失败时勾选和所有汇总一起回滚，并在该行说明原因和重试；用 role="status" 播报进度；减少动态效果时直接显示终态。
+给{待办列表}做「完成反馈与勾选联动」：勾选一项后原位立即打勾并划线，{进度环}、{完成数}和{标题状态}在同一帧开始变化（320ms 缓出），数字用等宽字体；全部完成时进度环变成功色并轻微回弹一次；接口失败时勾选和所有汇总一起回滚，并在该行说明原因和重试；用 role="status" 播报进度；减少动态效果时直接显示终态。
 
 ## 示例
 
@@ -46,7 +46,7 @@ tab: 勾选联动
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:7}
 .bg{stroke:#edf1ff}
-.fg{stroke:#3b5bdb;stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .4s cubic-bezier(.2,0,0,1),stroke .24s}
+.fg{stroke:#3b5bdb;stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .32s cubic-bezier(.2,0,0,1),stroke .24s}
 .n{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .n small{font-size:12px;font-weight:400;color:#5b616e}
 .main{flex:1;min-width:0}

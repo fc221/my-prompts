@@ -1,6 +1,7 @@
 ---
 zh: 只动变了的那几个字
 en: Changed-part transition
+aka: 数字翻牌
 order: 90
 ---
 
@@ -23,7 +24,7 @@ order: 90
 ## 要点
 
 - 固定文案（如“共接待”“位客人”）和变量（月份、数值）分开渲染，更新时固定节点保持原样、不重新挂载
-- 数字按数位右对齐逐位比较，只有变了的位做翻动：旧数字移出、新数字移入，约 260ms；数值变大向上翻，变小向下翻
+- 数字按数位右对齐逐位比较，只有变了的位做翻动：旧数字移出、新数字移入，约 240ms；数值变大向上翻，变小向下翻
 - 数字用等宽数字（tabular-nums）；位数增减时，新增或删掉的那一位宽度在 0 和一位宽之间过渡，不用固定宽度裁字
 - 月份、单位这类词整体替换，新旧宽度不同就平滑过渡宽度
 - 动画用的新旧副本对读屏隐藏，另放一份完整句子；更新停下 500ms 后用 role="status" 播报一次，不逐帧播报
@@ -31,7 +32,7 @@ order: 90
 
 ## 提示词
 
-给{看板标题}做「只动变了的那几个字」：把句子拆成固定文案和变量（{变量字段}），更新时固定文案不重新渲染；月份这类词整体滑动替换，宽度不同时平滑过渡；数字用 tabular-nums，按数位右对齐逐位比较，只有变化的位上下翻动（约 260ms，变大向上、变小向下），位数增减时那一位的宽度平滑展开或收起；连续更新时取消进行中的动画，以最新值为准；动画副本对读屏隐藏，另放完整句子，停止更新 500ms 后用 role="status" 播报一次；减少动态效果时直接替换。
+给{看板标题}做「只动变了的那几个字」：把句子拆成固定文案和变量（{变量字段}），更新时固定文案不重新渲染；月份这类词整体滑动替换，宽度不同时平滑过渡；数字用 tabular-nums，按数位右对齐逐位比较，只有变化的位上下翻动（约 240ms，变大向上、变小向下），位数增减时那一位的宽度平滑展开或收起；连续更新时取消进行中的动画，以最新值为准；动画副本对读屏隐藏，另放完整句子，停止更新 500ms 后用 role="status" 播报一次；减少动态效果时直接替换。
 
 ## 示例
 
@@ -82,7 +83,7 @@ export default function demo(root) {
     sl.textContent = ch; const w1 = sl.getBoundingClientRect().width;
     const o = document.createElement('span'), n = document.createElement('span');
     o.className = 'o'; o.textContent = old; n.textContent = ch || '​'; sl.replaceChildren(o, n);
-    const opt = { duration: 260, easing: 'cubic-bezier(.2,0,0,1)' };
+    const opt = { duration: 240, easing: 'cubic-bezier(.2,0,0,1)' };
     o.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${-dir * 100}%)`, opacity: 0 }], { ...opt, fill: 'forwards' });
     if (w0 !== w1) sl.animate([{ width: w0 + 'px' }, { width: w1 + 'px' }], opt);
     n.animate([{ transform: `translateY(${dir * 100}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], opt).onfinish = () => { sl.textContent = ch; if (done) done(); };

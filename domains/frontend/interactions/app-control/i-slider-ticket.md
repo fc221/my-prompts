@@ -24,7 +24,7 @@ order: 40
 ## 要点
 
 - 滑杆用原生 input type="range"，step 设 0.01 让拖动连续；触屏拖动和点轨道跳转由浏览器提供，用 ::-webkit-slider-thumb 和 ::-moz-range-thumb 改样式
-- 吸附：拖动时滑块跟手，change 事件（松手）时用 180ms 缓出补到最近的整数
+- 吸附：拖动时滑块跟手，change 事件（松手）时用 160ms 缓出补到最近的整数
 - 票堆：最多 8 张，每多一张往上露出 6px、缩小 1.2%、颜色加深一点；新票用带回弹的曲线（如 cubic-bezier(.3,1.7,.5,1)）弹出 320ms
 - 金额和数量在跨过整数的那一刻更新，等宽数字，金额放大到 1.14 倍再回弹一次
 - 优惠门槛：过 4 小时盖上“9 折”小章，金额按折后算；回退时章要收回
@@ -35,7 +35,7 @@ order: 40
 
 ## 提示词
 
-给{预约页}做「滑杆弹出票券」：下方原生 input type="range"（范围 {最小值}–{最大值}，step 0.01），上方是一张票面（{产品}、金额、数量，右侧虚线撕口）；拖动时滑块连续跟手，松手后 180ms 吸附到最近的整数；票数和金额只按整数变：每多 1 档，后面弹出一张票，往上露出 6px、缩小 1.2%、颜色略深，用回弹曲线 320ms 弹出；金额（{单价}×数量）跨过整数时更新并回弹一下；数量达到{优惠门槛}时盖上{折扣}小章并按折后价算，回退时收回；滑杆填充色算到滑块中心，刻度数字和滑块位置对齐；方向键每次 1 档，PageUp / PageDown 2 档，Home / End 到两端；aria-valuetext 写“N {单位}，合计 M 元”，票堆对读屏隐藏，停下后用 role="status" 播报；减少动态效果时直接到位。
+给{预约页}做「滑杆弹出票券」：下方原生 input type="range"（范围{最小值}–{最大值}，step 0.01），上方是一张票面（{产品}、金额、数量，右侧虚线撕口）；拖动时滑块连续跟手，松手后 160ms 吸附到最近的整数；票数和金额只按整数变：每多 1 档，后面弹出一张票，往上露出 6px、缩小 1.2%、颜色略深，用回弹曲线 320ms 弹出；金额（{单价}×数量）跨过整数时更新并回弹一下；数量达到{优惠门槛}时盖上{折扣}小章并按折后价算，回退时收回；滑杆填充色算到滑块中心，刻度数字和滑块位置对齐；方向键每次 1 档，PageUp / PageDown 2 档，Home / End 到两端；aria-valuetext 写“N {单位}，合计 M 元”，票堆对读屏隐藏，停下后用 role="status" 播报；减少动态效果时直接到位。
 
 ## 示例
 
@@ -106,13 +106,13 @@ export default function demo(root) {
   const said = () => { sr.textContent = r.getAttribute('aria-valuetext'); };
   r.addEventListener('pointerdown', () => { stop = true; cancelAnimationFrame(raf); });
   r.addEventListener('input', () => { stop = true; cancelAnimationFrame(raf); set(+r.value); });
-  r.addEventListener('change', () => { tween(Math.round(+r.value), 180).then(said); });
+  r.addEventListener('change', () => { tween(Math.round(+r.value), 160).then(said); });
   r.addEventListener('keydown', (e) => {
     const to = { ArrowLeft: n - 1, ArrowDown: n - 1, ArrowRight: n + 1, ArrowUp: n + 1, PageDown: n - 2, PageUp: n + 2, Home: MIN, End: MAX }[e.key];
     if (to === undefined) return; e.preventDefault(); stop = true; cancelAnimationFrame(raf); set(Math.max(MIN, Math.min(MAX, to))); said();
   });
   set(1);
   // 自动演示：从 1 小时拖到 5 小时再吸附，途中过 4 小时盖上折扣章
-  setTimeout(() => { if (root.host.isConnected && !stop) tween(5.3, 900).then(() => { if (!stop) tween(5, 180); }); }, 300);
+  setTimeout(() => { if (root.host.isConnected && !stop) tween(5.3, 900).then(() => { if (!stop) tween(5, 160); }); }, 300);
 }
 </script>

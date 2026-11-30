@@ -23,7 +23,7 @@ order: 10
 ## 要点
 
 - 面板底色白色 60–70% 不透明 + backdrop-filter: blur(20px) saturate(1.4)，1px rgba(255,255,255,.7) 描边、圆角 20px，四周留 10–12px 不贴边。
-- 打开：从下方 24px、scale(.96)、透明度 0 浮到原位，320ms、cubic-bezier(.2,.8,.2,1)；关闭反向、200ms、缓入曲线。
+- 打开：从下方 24px、scale(.96)、透明度 0 浮到原位，320ms、cubic-bezier(.2,.8,.2,1)；关闭反向、240ms、缓入曲线。
 - 分段进度约 20 格，面板落定后按 30ms 间隔一格一格填到当前进度，总时长不超过 700ms；大数字用等宽数字。
 - 用 @supports not (backdrop-filter: blur(1px)) 退回 92% 白色实底；文字与玻璃最浅处的对比度 ≥ 4.5:1，换背景、停用模糊后仍读得清，验收口径见「玻璃拟态」。
 - 遮罩只压暗 15–20%，保留背后图像；点遮罩、按 Esc、点关闭按钮都能关，关闭后焦点回到触发按钮。
@@ -50,7 +50,7 @@ order: 10
 .open{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);height:36px;padding:0 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-weight:600;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .scrim{position:absolute;inset:0;background:rgba(20,14,44,.18);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .on .scrim{opacity:1;visibility:visible;transition:opacity .3s}
-.gl{position:absolute;left:10px;right:10px;bottom:10px;max-width:400px;margin:0 auto;padding:16px;border:1px solid rgba(255,255,255,.7);border-radius:20px;background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 12px 32px rgba(30,20,70,.25);opacity:0;visibility:hidden;transform:translateY(24px) scale(.96);transform-origin:50% 100%;transition:opacity .2s,transform .2s cubic-bezier(.4,0,1,1),visibility 0s .2s}
+.gl{position:absolute;left:10px;right:10px;bottom:10px;max-width:400px;margin:0 auto;padding:16px;border:1px solid rgba(255,255,255,.7);border-radius:20px;background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 12px 32px rgba(30,20,70,.25);opacity:0;visibility:hidden;transform:translateY(24px) scale(.96);transform-origin:50% 100%;transition:opacity .24s,transform .24s cubic-bezier(.4,0,1,1),visibility 0s .24s}
 .on .gl{opacity:1;visibility:visible;transform:none;transition:opacity .32s cubic-bezier(.2,.8,.2,1),transform .32s cubic-bezier(.2,.8,.2,1)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gl{background:rgba(255,255,255,.92)}
 }

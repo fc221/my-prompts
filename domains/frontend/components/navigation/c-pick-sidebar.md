@@ -17,7 +17,7 @@ order: 11
 
 ## 不适合
 
-入口少于 4 个且都是同级内容时，放顶部更省事，见「顶栏」；手机上用「底部标签栏」。
+入口不超过 5 个且都是同级内容时，放顶部更省事，见「顶栏」；手机上用「底部标签栏」。
 
 ## 注意
 
@@ -25,7 +25,7 @@ order: 11
 
 ## 要点
 
-- 悬浮卡片：内容铺满底图、导航不想把页面切成两半时用；把组件库的菜单（el-menu / n-menu / a-menu）放进一张圆角卡片，四周留 8–12px，带柔和阴影，底图从卡片后面透出来
+- 悬浮卡片：内容铺满底图、导航不想把页面切成两半时用；把组件库的菜单（el-menu / n-menu / a-menu）放进一张圆角卡片，四周留 16px，带柔和阴影，底图从卡片后面透出来
 - 弧形滚轮：品牌站、入口 3–5 个、要记忆点时用；组件库没有现成的，自己做，选项沿弧线排开，转到基准线才高亮，右侧内容同步切换，同时给上下按钮和方向键
 - 多级展开：后台功能多、有两到三层时用；就是组件库的竖向菜单：Element Plus el-menu + el-sub-menu（unique-opened、default-openeds）、Naive UI n-menu 的 options 带 children（accordion、default-expanded-keys）、Ant Design Vue a-menu mode="inline" + a-sub-menu（openKeys）；当前页所在分组默认展开，进页面时高亮到最深一级；细节见「侧栏导航」
 - 收起成图标：常用工具、熟手想把空间让给内容时用；就是菜单的收起态：el-menu collapse、n-menu collapsed（配 n-layout-sider collapse-mode="width"）、a-menu inlineCollapsed（配 a-layout-sider collapsible）；展开约 220px，收起 56–64px，收起状态记住；细节见「图标窄栏导航」

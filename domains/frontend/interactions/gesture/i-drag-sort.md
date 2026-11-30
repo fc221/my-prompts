@@ -24,9 +24,9 @@ tab: 排序
 
 ## 要点
 
-- 有把手时按下把手即可拖；整行可拖时长按约 250ms 才拿起，避免和滚动、点击冲突。
-- 被拖条目无过渡地跟手，阴影升一级并放大约 1.02 倍；其他条目用 200ms 过渡让位。
-- 拖动中只改 transform，松手后约 200ms 落位，再一次性更新 DOM 和数据。
+- 有把手时按下把手即可拖；整行可拖时长按约 300ms 才拿起，避免和滚动、点击冲突。
+- 被拖条目无过渡地跟手，阴影升一级并放大约 1.02 倍；其他条目用 240ms 过渡让位。
+- 拖动中只改 transform，松手后约 240ms 落位，再一次性更新 DOM 和数据。
 - 把手设 touch-action: none，列表其他区域保留纵向滚动。
 - 网格里大小不一的模块（看板小组件、首页卡片）也能拖：按格子吸附，其余模块按格子重新排开、不重叠；另给“恢复默认布局”。
 - 键盘等效：把手可聚焦，上下方向键移动一位；或提供“上移 / 下移”菜单。
@@ -35,7 +35,7 @@ tab: 排序
 
 ## 提示词
 
-给{列表}做「拖拽排序」：每项左侧放拖动把手，按下把手即可拖（整行拖动需长按 250ms）；被拖项跟手、阴影升一级，其他项 200ms 过渡让位；拖动中只改 transform，松手落位后再更新顺序并保存；把手可聚焦，上下方向键移动一位，用 aria-live 播报新位置；保存失败恢复原顺序并提示；{网格里大小不一的模块}拖动时按格子吸附、其余模块按格子让位，另给“恢复默认布局”。
+给{列表}做「拖拽排序」：每项左侧放拖动把手，按下把手即可拖（整行拖动需长按 300ms）；被拖项跟手、阴影升一级，其他项 240ms 过渡让位；拖动中只改 transform，松手落位后再更新顺序并保存；把手可聚焦，上下方向键移动一位，用 aria-live 播报新位置；保存失败恢复原顺序并提示；{网格里大小不一的模块}拖动时按格子吸附、其余模块按格子让位，另给“恢复默认布局”。
 
 ## 示例
 
@@ -43,7 +43,7 @@ tab: 排序
 <style>
 .st{display:grid;place-items:center;padding:12px 16px}
 .list{display:grid;gap:6px;width:100%;max-width:400px;margin:0;padding:0;list-style:none;counter-reset:i}
-.list li{position:relative;display:flex;align-items:center;gap:10px;height:34px;padding:0 12px 0 4px;background:#fff;border:1px solid #e3e6eb;border-radius:8px;counter-increment:i;transition:transform .2s cubic-bezier(.2,0,0,1),box-shadow .2s;user-select:none}
+.list li{position:relative;display:flex;align-items:center;gap:10px;height:34px;padding:0 12px 0 4px;background:#fff;border:1px solid #e3e6eb;border-radius:8px;counter-increment:i;transition:transform .24s cubic-bezier(.2,0,0,1),box-shadow .24s;user-select:none}
 .h{display:grid;place-items:center;flex:none;width:28px;height:28px;border:0;border-radius:6px;background:none;color:#8a909c;cursor:grab;touch-action:none}
 .h:hover{background:#f5f6f8;color:#1f2329}
 .h svg{width:14px;height:14px;fill:currentColor}
@@ -51,7 +51,7 @@ tab: 排序
 .no::before{content:counter(i)}
 .list b{flex:1;min-width:0;overflow:hidden;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
 .list small{color:#5b616e;font-size:12px}
-.list li.lift{z-index:2;border-color:#c5d0fa;box-shadow:0 8px 24px rgba(31,35,41,.16);transition:box-shadow .2s}
+.list li.lift{z-index:2;border-color:#c5d0fa;box-shadow:0 8px 24px rgba(31,35,41,.16);transition:box-shadow .24s}
 .list li.lift .h{cursor:grabbing}
 .list.snap li{transition:none}
 .list li.moved{animation:fl 1s}
@@ -105,7 +105,7 @@ export default function demo(root) {
       list.insertBefore(li, to > i ? items[to].nextSibling : items[to]);
       void list.offsetWidth; list.classList.remove('snap');
       if (to !== i) say(li);
-    }, 200);
+    }, 240);
   };
   list.addEventListener('pointerup', drop); list.addEventListener('pointercancel', drop);
   list.addEventListener('keydown', (e) => {

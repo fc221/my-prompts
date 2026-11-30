@@ -21,12 +21,12 @@ tab: 列表依次
 
 ## 要点
 
-- 切换筛选时分三段：被筛掉的项缩小淡出（150ms），留下的项从旧位置滑到新位置补位（FLIP，约 250ms），新出现的项最后依次进入；留下的项不重新播入场
+- 切换筛选时的重排见「筛选时卡片流动重排」
 - 列表和网格互相切换时的位置过渡同理，见「换视图不丢勾选」
 
 ## 提示词
 
-数据加载完成后让{列表或卡片网格}「依次进入」：先用骨架屏占位，数据到了替换成真实内容，每项从下方 8px 淡入上移，260ms，相邻错开 40ms，只错开前 8 项（后面的一起出现），整体不超过 600ms；只在首次加载和切换筛选时播；切换筛选时被筛掉的项先缩小淡出（150ms），留下的项用 FLIP 从旧位置滑到新位置（250ms），新出现的项再依次进入；“加载更多”追加的新项不播；减少动态效果时直接显示。
+数据加载完成后让{列表或卡片网格}「依次进入」：先用骨架屏占位，数据到了替换成真实内容，每项从下方 8px 淡入上移，240ms，相邻错开 40ms，只错开前 8 项（后面的一起出现），整体不超过 600ms；只在首次加载和切换筛选时播；切换筛选时的重排按「筛选时卡片流动重排」做；“加载更多”追加的新项不播；减少动态效果时直接显示。
 
 ## 示例
 
@@ -41,7 +41,7 @@ tab: 列表依次
 .sk{background:linear-gradient(90deg,#eef0f3 25%,#f7f8fa 50%,#eef0f3 75%)!important;background-size:200% 100%!important;animation:sh 1.2s linear infinite;box-shadow:none!important}
 @keyframes sh{to{background-position:-200% 0}
 }
-.in{animation:up .26s cubic-bezier(0,0,.2,1) both}
+.in{animation:up .24s cubic-bezier(0,0,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(8px)}
 }
 .av{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#dbe4ff;color:#3b4ea8;font-size:12px;font-weight:600}

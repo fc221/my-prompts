@@ -1,7 +1,7 @@
 ---
 zh: 荧光笔划重点
 en: Highlighter mark
-aka: 荧光笔 划线强调 手绘下划线 高亮动画 highlight underline
+aka: 划线强调 手绘下划线 高亮动画 highlight underline
 order: 220
 ---
 

@@ -27,14 +27,14 @@ order: 15
 - 宽 56–64px，图标 20px；当前项（或当前页所在的组）用实心强调底 + 白色图标，由路由驱动（default-active / value / selectedKeys）
 - 单个入口悬停或聚焦时在旁边显示名称；收起后组件给的提示和每项的无障碍名称核对一遍，缺的用 Tooltip 补
 - 子菜单移出后延迟约 200ms 再关（Element Plus hide-timeout、Ant Design Vue subMenuCloseDelay（单位是秒）、Naive UI 在 dropdown-props 里设 duration），指针从图标移到子菜单的途中不关；点击可开关，点外面关闭
-- 指针斜着移向子菜单会路过别的图标：先用上面的展开、关闭延迟顶住；延迟不够或菜单是自己画的，再加方向判断，见「防止子菜单误切换」
+- 指针斜着移向子菜单会路过别的图标：先用菜单的展开、关闭延迟顶住（Element Plus show-timeout / hide-timeout，Ant Design Vue subMenuOpenDelay / subMenuCloseDelay，Naive UI dropdown-props 里的 delay / duration）；延迟不够或菜单是自己画的，再加方向判断，见「防止子菜单误切换」
 - 子菜单浮层挂到顶层（Element Plus 一级 el-sub-menu 的 teleported 默认开），不被侧栏的 overflow 裁切，别为了样式改回内嵌；减少动态效果时只淡入
 - 编辑器、属性面板类工具可以把窄栏放在右侧，子菜单朝左弹出；同一产品只用一侧
 - 和展开的「侧栏导航」互相切换时宽度一次到位，组件默认的宽度过渡要关掉，收起状态记住，见「侧栏导航」
 
 ## 提示词
 
-给{产品}做「图标窄栏导航」：在项目组件库菜单的收起态上做（Element Plus el-menu collapse；Naive UI n-menu collapsed :collapsed-width="64" :collapsed-icon-size="20"；Ant Design Vue a-layout-sider :collapsedWidth="64" 里放 a-menu mode="inline" inlineCollapsed），不手写菜单。左侧固定 64px，图标 20px，当前项（或当前页所在的组）实心强调底 + 白色图标，当前项由路由驱动（default-active / value / selectedKeys）；{分组，如 内容、用户、系统} 每组只留一个图标，悬停在右侧弹出该组子菜单（组件自带），移出后延迟约 200ms 再关，点击可开关，点外面关闭；单个入口悬停或聚焦时显示名称提示；子菜单浮层挂到顶层不被侧栏裁切；减少动态效果时只淡入。
+给{产品}做「图标窄栏导航」：在项目组件库菜单的收起态上做（Element Plus el-menu collapse；Naive UI n-menu collapsed :collapsed-width="64" :collapsed-icon-size="20"；Ant Design Vue a-layout-sider :collapsedWidth="64" 里放 a-menu mode="inline" inlineCollapsed），不手写菜单。左侧固定 64px，图标 20px，当前项（或当前页所在的组）实心强调底 + 白色图标，当前项由路由驱动（default-active / value / selectedKeys）；{分组，如 内容、用户、系统}每组只留一个图标，悬停在右侧弹出该组子菜单（组件自带），移出后延迟约 200ms 再关，点击可开关，点外面关闭；单个入口悬停或聚焦时显示名称提示；子菜单浮层挂到顶层不被侧栏裁切；减少动态效果时只淡入。
 
 ## 示例
 

@@ -27,12 +27,12 @@ order: 30
 - 路径用直角折线，中段放在两卡之间的中线上，拐角圆角 6–8px；线宽 1.5–2px，终点带箭头，离卡片边留约 3px
 - 拖动卡片时连线和卡片同一帧更新，不加过渡；松手后只保存一次新位置
 - 拖动或聚焦某张卡时，和它相连的线换成强调色，其他线保持灰色
-- 卡片可聚焦，方向键每次移 8px，Shift+方向键移 40px；每张卡给读屏写明“连到：签约”这类关系
+- 卡片可聚焦，方向键每次移 1px，Shift+方向键移 10px；每张卡给读屏写明“连到：签约”这类关系
 - 删除卡片时一并删掉它的连线，并提示“同时删除了 2 条连线 · 撤销”
 
 ## 提示词
 
-给{画布}的连线做「卡片挪动连线跟着变」：每条连线只存起点和终点的{节点} id，端点在每次渲染时从节点当前位置和尺寸算出；水平间距大于垂直间距时连左右边中点，否则连上下边中点，两节点重叠时不画线；路径用直角折线，中段在两节点之间的中线上，拐角圆角 6px，终点带箭头，离节点边 3px；拖动节点时连线同帧重算、不加过渡，松手后保存一次位置；拖动或聚焦的节点相连的线高亮；节点可聚焦，方向键移 8px、Shift+方向键移 40px，移动后用 role="status" 播报；每个节点给读屏写明连到哪些节点；删除节点时一并删除它的连线并提示数量，可撤销。
+给{画布}的连线做「卡片挪动连线跟着变」：每条连线只存起点和终点的{节点} id，端点在每次渲染时从节点当前位置和尺寸算出；水平间距大于垂直间距时连左右边中点，否则连上下边中点，两节点重叠时不画线；路径用直角折线，中段在两节点之间的中线上，拐角圆角 6px，终点带箭头，离节点边 3px；拖动节点时连线同帧重算、不加过渡，松手后保存一次位置；拖动或聚焦的节点相连的线高亮；节点可聚焦，方向键移 1px、Shift+方向键移 10px，移动后用 role="status" 播报；每个节点给读屏写明连到哪些节点；删除节点时一并删除它的连线并提示数量，可撤销。
 
 ## 示例
 
@@ -118,7 +118,7 @@ export default function demo(root) {
     n.el.addEventListener('focus', () => { act = n.id; render(); });
     n.el.addEventListener('blur', () => { if (!drag) { act = -1; render(); } });
     n.el.addEventListener('keydown', (e) => {
-      const s = e.shiftKey ? 40 : 8, dx = { ArrowLeft: -s, ArrowRight: s }[e.key] || 0, dy = { ArrowUp: -s, ArrowDown: s }[e.key] || 0;
+      const s = e.shiftKey ? 10 : 1, dx = { ArrowLeft: -s, ArrowRight: s }[e.key] || 0, dy = { ArrowUp: -s, ArrowDown: s }[e.key] || 0;
       if (!dx && !dy) return; e.preventDefault(); stop = true; place(n, n.x + dx, n.y + dy);
       clearTimeout(said); said = setTimeout(() => { msg.textContent = `「${n.t}」已移动，${lines(n)} 条连线已重算`; }, 300);
     });

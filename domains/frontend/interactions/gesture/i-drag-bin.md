@@ -26,17 +26,17 @@ tab: 回收区
 ## 要点
 
 - 拿起：位移超过 4px 才算拖动，触屏滚动列表里先长按约 300ms；原位留 22% 透明度的占位，手里的缩略图跟手、不加过渡，倾斜约 2.5°
-- 出现：回收区贴底居中，拖起后约 180ms 升起，同时铺一层底部暗色渐变，把它和下面的内容分开；放下或取消后退回
+- 出现：回收区贴底居中，拖起后约 160ms 升起，同时铺一层底部暗色渐变，把它和下面的内容分开；放下或取消后退回
 - 靠近：按指针到回收区边缘的距离线性放大，90px 内开始变化，贴上时到 1.25 倍；以底边中点为基准往上长，贴边不被裁掉
 - 热区：回收区外扩 16px；进入后变危险色，文案换成“松手删除”，桶盖掀开，缩略图缩到 0.55 倍；手机上可加 navigator.vibrate(10)
-- 松手：热区内缩略图约 180ms 缩小飞进回收区，其余项 200ms 补位；热区外约 200ms 回到原位，Esc 取消同样回原位
-- 撤销：做法同「操作后撤销」，底部提示至少留 10 秒，带一条倒计时细线，悬停或聚焦时暂停；窗口内连删合并成“已删除 N 张”，撤销一次全部回到原位；窗口结束后才发删除请求，或者先做软删除
+- 松手：热区内缩略图约 160ms 缩小飞进回收区，其余项 240ms 补位；热区外约 240ms 回到原位，Esc 取消同样回原位
+- 撤销：做法同「操作后撤销」，底部提示至少留 10 秒，带一条倒计时细线，悬停或聚焦时暂停；窗口内连删合并成“已删除 N 张”并重新计时，撤销一次全部回到原位；窗口结束后才发删除请求，或者先做软删除
 - 键盘和替代：每项有 × 按钮（悬停、聚焦时显示，触屏常显）；聚焦时 Delete 删除，⌘Z / Ctrl+Z 撤销；删除后焦点移到相邻项，撤销后回到恢复的那一项
 - 删除和撤销用 role="status" 播报；减少动态效果时回收区只变色不放大，补位和飞入直接到位
 
 ## 提示词
 
-给{相册}做「拖到回收区」：拖起{照片}（位移超过 4px 才算拖动）后，底部居中升起回收区（180ms），同时铺一层底部暗色渐变；原位留 22% 透明度的占位，缩略图跟手并倾斜 2.5°；按指针到回收区边缘的距离放大回收区，90px 内开始，贴上时 1.25 倍；回收区外扩 16px 是热区，指针进入后变危险色、文案换成“松手删除”、缩略图缩到 0.55 倍；热区内松手，缩略图 180ms 缩小飞入，其余项 200ms 补位，并显示“已删除 N {单位}”和“撤销”；提示停留 10 秒，带倒计时细线，悬停或聚焦时暂停，窗口内连删合并成一条，撤销一次全部回到原位，窗口结束后才调用{删除接口}；热区外松手或按 Esc，缩略图 200ms 回到原位；每项另有 × 按钮（悬停、聚焦显示，触屏常显），聚焦时 Delete 删除、⌘Z / Ctrl+Z 撤销，删除后焦点移到相邻项，撤销后回到恢复的项；用 role="status" 播报；减少动态效果时回收区不放大，只变色，补位直接到位。
+给{相册}做「拖到回收区」：拖起{照片}（位移超过 4px 才算拖动）后，底部居中升起回收区（160ms），同时铺一层底部暗色渐变；原位留 22% 透明度的占位，缩略图跟手并倾斜 2.5°；按指针到回收区边缘的距离放大回收区，90px 内开始，贴上时 1.25 倍；回收区外扩 16px 是热区，指针进入后变危险色、文案换成“松手删除”、缩略图缩到 0.55 倍；热区内松手，缩略图 160ms 缩小飞入，其余项 240ms 补位，并显示“已删除 N {单位}”和“撤销”；提示停留 10 秒，带倒计时细线，悬停或聚焦时暂停，窗口内连删合并成一条并重新计时，撤销一次全部回到原位，窗口结束后才调用{删除接口}；热区外松手或按 Esc，缩略图 240ms 回到原位；每项另有 × 按钮（悬停、聚焦显示，触屏常显），聚焦时 Delete 删除、⌘Z / Ctrl+Z 撤销，删除后焦点移到相邻项，撤销后回到恢复的项；用 role="status" 播报；减少动态效果时回收区不放大，只变色，补位直接到位。
 
 ## 示例
 
@@ -61,13 +61,13 @@ tab: 回收区
 .bin svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .bin .lid{transform-origin:18px 5px;transition:transform .14s}
 .dr .scrim{opacity:1}
-.dr .bin{transform:translate(-50%,0) scale(var(--s));transition:transform .18s cubic-bezier(.2,.9,.3,1.2),background-color .12s}
+.dr .bin{transform:translate(-50%,0) scale(var(--s));transition:transform .16s cubic-bezier(.2,.9,.3,1.2),background-color .12s}
 .bin.near{background:#d92d20}
 .bin.near .lid{transform:rotate(16deg)}
 .gh{position:absolute;left:0;top:0;z-index:4;pointer-events:none;will-change:transform}
 .gh i{display:block;width:100%;height:100%;border-radius:10px;box-shadow:0 12px 26px -8px rgba(16,24,40,.5);transform:rotate(-2.5deg) scale(1.04);transition:transform .14s,opacity .14s}
 .gh.near i{transform:scale(var(--z,.55))}
-.gh.fly i{transform:scale(.18);opacity:0;transition:transform .18s,opacity .18s}
+.gh.fly i{transform:scale(.18);opacity:0;transition:transform .16s,opacity .16s}
 .toast{position:absolute;left:50%;bottom:10px;z-index:3;display:flex;align-items:center;gap:6px;height:36px;padding:0 4px 0 12px;overflow:hidden;border-radius:10px;background:#1f2329;color:#fff;font-size:12.5px;white-space:nowrap;box-shadow:0 8px 20px -6px rgba(16,24,40,.5);transform:translateX(-50%);transition:opacity .14s}
 .toast span{white-space:nowrap}
 .toast button{height:28px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#a9bcff;font-size:12.5px;font-weight:600}
@@ -105,7 +105,7 @@ export default function demo(root) {
       const a = at.get(e); if (!a) return;
       const b = e.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top; if (!dx && !dy) return;
       e.style.transition = 'none'; e.style.transform = `translate(${dx}px,${dy}px)`; void e.offsetWidth;
-      e.style.transition = 'transform .2s cubic-bezier(.2,0,0,1)'; e.style.transform = '';
+      e.style.transition = 'transform .24s cubic-bezier(.2,0,0,1)'; e.style.transform = '';
     });
   };
   // 撤销窗口：10 秒，悬停或聚焦提示时暂停；窗口内连删合并成一条
@@ -145,7 +145,7 @@ export default function demo(root) {
     const { li, g: el } = g, s = st.getBoundingClientRect();
     if (g.near && !cancel) {
       const { cx, cy } = center(), w = el.offsetWidth, h = el.offsetHeight;
-      el.classList.add('fly'); el.style.transition = 'transform .18s cubic-bezier(.4,0,1,1)'; el.style.transform = `translate(${cx - s.left - w / 2}px,${cy - s.top - h / 2}px)`;
+      el.classList.add('fly'); el.style.transition = 'transform .16s cubic-bezier(.4,0,1,1)'; el.style.transform = `translate(${cx - s.left - w / 2}px,${cy - s.top - h / 2}px)`;
       const next = remove(li, hold); if (!hold) next?.querySelector('.pic').focus({ preventScroll: true });
       tm.push(setTimeout(() => { el.remove(); reset(); }, still ? 0 : 230));
       return;
@@ -153,8 +153,8 @@ export default function demo(root) {
     const r = li.getBoundingClientRect(); reset(); if (cancel) sr.textContent = '已取消';
     const end = () => { el.remove(); li.classList.remove('hole'); };
     if (still) return end();
-    el.classList.remove('near'); el.style.transition = 'transform .2s cubic-bezier(.2,0,0,1)'; el.style.transform = `translate(${r.left - s.left}px,${r.top - s.top}px)`;
-    tm.push(setTimeout(end, 210));
+    el.classList.remove('near'); el.style.transition = 'transform .24s cubic-bezier(.2,0,0,1)'; el.style.transform = `translate(${r.left - s.left}px,${r.top - s.top}px)`;
+    tm.push(setTimeout(end, 250));
   };
   grid.addEventListener('pointerdown', (e) => {
     if (e.isTrusted && tm.length) { tm.forEach(clearTimeout); tm = []; if (d) drop(true); st.querySelector('.gh')?.remove(); list().forEach((l) => l.classList.remove('hole')); reset(); }

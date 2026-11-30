@@ -34,7 +34,7 @@ order: 30
 
 ## 提示词
 
-检查 {组件目录} 里输入、选择、开关、标签页、弹窗类组件的受控方式，调用处行为不变：
+检查{组件目录}里输入、选择、开关、标签页、弹窗类组件的受控方式，调用处行为不变：
 1. 列出每个组件现状：受控、非受控还是混用；找出用 prop 初始化本地状态后不再同步的写法（useState(props.value)、ref(props.modelValue)），以及组件自己直接关闭弹窗、擅自修正输入值的地方。
 2. 按规则改：受控用 value + onChange（Vue 用 v-model / defineModel），非受控用 defaultValue；两种都要支持的，React 统一用一个 useControllableState，Vue 统一用 defineModel。
 3. 弹窗、抽屉只通过 onOpenChange / update:open 通知关闭；运行中切换受控模式时开发环境警告；文本输入在组字期间不触发校验和请求。

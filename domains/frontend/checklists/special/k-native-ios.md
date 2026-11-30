@@ -1,7 +1,7 @@
 ---
 zh: iOS 原生感清单
 en: Native iOS feel
-aka: 原生感 系统组件 动态字号 安全区 标签栏 压栈导航
+aka: 系统组件 动态字号 安全区 标签栏 压栈导航
 order: 20
 ---
 

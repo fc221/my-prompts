@@ -86,13 +86,13 @@ export default function demo(root) {
   draw(root, `<div class="m-wrap"><div class="m-pg">
     <p class="m-title" data-n="1">产假申请</p>
     <p>尊敬的杜经理、人力资源部：</p>
-    <p class="m-p" data-n="2">我是财务部会计苏婉清，2020 年 9 月入职，预产期为 2027 年 1 月 8 日（附医院证明）。申请自 2026 年 12 月 24 日起休产假：</p>
+    <p class="m-p" data-n="2">我是财务部会计苏婉清，2020 年 9 月入职，预产期为 2027年1月8日（附医院证明）。申请自 2026年12月24日起休产假：</p>
     <table class="m-dt"><tr><td data-n="3">基础产假（含产前 15 天），12 月 24 日至次年 3 月 31 日</td><td>98 天</td></tr>
       <tr><td>当地生育奖励假</td><td><em>× 天</em></td></tr>
       <tr class="m-sum"><td>合计及返岗日期以人力资源部核定为准</td><td>98＋× 天</td></tr></table>
     <p class="m-p" data-n="4">实际分娩日期变化时按实际日期调整，产后补交出生医学证明。</p>
     <p class="m-p" data-n="5">月结和报税工作 12 月 18 日前交接给何敏，休假期间可电话联系。请人力资源部协助办理生育津贴申报。</p>
-    <p class="m-r" data-n="6">申请人：<span class="m-sig">苏婉清</span>　2026 年 11 月 20 日</p>
+    <p class="m-r" data-n="6">申请人：<span class="m-sig">苏婉清</span>　2026年11月20日</p>
     <table class="m-tb"><tr><td class="m-sg" data-n="7">部门负责人<small>签字：　　年　月　日</small></td><td class="m-sg">人力资源部：核定　　天，返岗日期<small>签字：　　年　月　日</small></td><td class="m-sg">分管领导<small>签字：　　年　月　日</small></td></tr>
       <tr class="m-x"><td colspan="3">返岗确认：实际返岗　　年　　月　　日　　人力资源部签字：</td></tr></table>
   </div><div class="m-ann">

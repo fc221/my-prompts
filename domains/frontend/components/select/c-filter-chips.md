@@ -32,7 +32,7 @@ order: 25
 
 ## 提示词
 
-给{订单列表}上方加「快捷筛选标签」：在项目组件库的可选标签上做（Element Plus el-check-tag；Naive UI n-tag checkable；Ant Design Vue a-checkable-tag），不手写标签样式。{条件，如 待付款、待发货、已完成、退款中} 每个一枚，间距 8px；可多选，每个标签补 role="button" 和 aria-pressed，同组多选按“或”合并（只能选一个时改用 el-radio-button / n-radio-button / a-radio-button）；选中态用组件的填色，再在标签里加 14px 对勾图标；点一下立即筛选，不要确定按钮，列表上方“共 N 条”同步更新并用 role="status" 播报；有选中项时末尾出现“清除”文字按钮；桌面放不下换行，手机单行横向滚动并在两端渐隐；选中条件写进 URL，刷新后保留。
+给{订单列表}上方加「快捷筛选标签」：在项目组件库的可选标签上做（Element Plus el-check-tag；Naive UI n-tag checkable；Ant Design Vue a-checkable-tag），不手写标签样式。{条件，如 待付款、待发货、已完成、退款中}每个一枚，间距 8px；可多选，每个标签补 role="button" 和 aria-pressed，同组多选按“或”合并（只能选一个时改用 el-radio-button / n-radio-button / a-radio-button）；选中态用组件的填色，再在标签里加 14px 对勾图标；点一下立即筛选，不要确定按钮，列表上方“共 N 条”同步更新并用 role="status" 播报；有选中项时末尾出现“清除”文字按钮；桌面放不下换行，手机单行横向滚动并在两端渐隐；选中条件写进 URL，刷新后保留。
 
 ## 示例
 

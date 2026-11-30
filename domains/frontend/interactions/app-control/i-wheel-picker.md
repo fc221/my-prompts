@@ -32,7 +32,7 @@ order: 10
 
 ## 提示词
 
-给{设置页}做「滚轮时间选择」，共 {列数} 列（如时、分）：每列 overflow-y: auto + scroll-snap-type: y mandatory，每项 34px 居中吸附，上下各留 2 项高度的内边距，一次露出 5 项；中间一条高亮带，单位固定在带里；按离中心的距离缩放（每远一项小 12%）和变淡（透明度每项降 30%），用 requestAnimationFrame 更新；每列 role="spinbutton"，带 aria-valuenow 和 aria-valuetext，上下键一格、PageUp / PageDown 一大步、Home / End 到两端；点露出的项直接滚过去；鼠标拖动时临时关掉吸附；旁边显示结果文字；减少动态效果时按键和点选直接跳到位。
+给{设置页}做「滚轮时间选择」，共{列数}列（如时、分）：每列 overflow-y: auto + scroll-snap-type: y mandatory，每项 34px 居中吸附，上下各留 2 项高度的内边距，一次露出 5 项；中间一条高亮带，单位固定在带里；按离中心的距离缩放（每远一项小 12%）和变淡（透明度每项降 30%），用 requestAnimationFrame 更新；每列 role="spinbutton"，带 aria-valuenow 和 aria-valuetext，上下键一格、PageUp / PageDown 一大步、Home / End 到两端；点露出的项直接滚过去；鼠标拖动时临时关掉吸附；旁边显示结果文字；减少动态效果时按键和点选直接跳到位。
 
 ## 示例
 

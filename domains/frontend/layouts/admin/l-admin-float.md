@@ -31,7 +31,7 @@ order: 36
 
 ## 提示词
 
-给{产品}的后台做浮动布局：左侧固定 64px 图标栏放 {模块清单} 的图标，当前模块实心强调底 + 白色图标，悬停或聚焦显示名称；悬停模块时在图标栏右侧弹出该模块的子菜单面板（挂到顶层，宽约 200px，页面多时两列），移出后延迟约 200ms 收起，点击可固定；顶栏和页签栏从图标栏右边开始；用项目组件库菜单的收起态实现（Element Plus el-menu collapse、Naive UI n-menu collapsed、Ant Design Vue a-menu inlineCollapsed），不手写菜单；1024px 以下图标栏收进左侧抽屉并展开成完整菜单树。
+给{产品}的后台做浮动布局：左侧固定 64px 图标栏放{模块清单}的图标，当前模块实心强调底 + 白色图标，悬停或聚焦显示名称；悬停模块时在图标栏右侧弹出该模块的子菜单面板（挂到顶层，宽约 200px，页面多时两列），移出后延迟约 200ms 收起，点击可固定；顶栏和页签栏从图标栏右边开始；用项目组件库菜单的收起态实现（Element Plus el-menu collapse、Naive UI n-menu collapsed、Ant Design Vue a-menu inlineCollapsed），不手写菜单；1024px 以下图标栏收进左侧抽屉并展开成完整菜单树。
 
 ## 示意图
 

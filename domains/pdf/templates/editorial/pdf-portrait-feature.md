@@ -26,7 +26,7 @@ order: 50
 - 页面：两张 A4 竖版组成 420×297mm 跨页，边距 18mm，内侧 20mm；左页底色 #ebe5db，右页底色 #2a2a2c，右页正文 2 栏、栏间距 9mm。
 - 人像：连白边宽约 134mm、高约 180mm，白边 6mm，加一层很淡的投影；中心比页面中心偏外侧和偏上 8–12mm；背景用单一颜色（如赤陶 #b9623f），人物眼睛在照片上 1/3，脸朝向中缝。
 - 标题：一行 3–4 个字，思源宋体 Heavy 130–150pt（4 个字时取 130pt），颜色 #161616，逆时针倾斜 6–10°，压过照片下沿约半个字高；离中缝和页边都不少于 10mm。
-- 标题下方：一行 9–10pt 粗体副标题写“对话谁”，再一行 7pt 写姓名、年龄或身份；页码 7pt 灰色 #8d867b。
+- 标题下方：一行 9–10pt 粗体副标题写“对话谁”，再一行 7pt 写姓名、年龄或身份；页码 7pt，左页用深灰 #2a2a2c，右页深底上换成 8pt 浅灰 #c9c5bd。
 - 右页顶部：3 张同高小图（约 40mm）、栏间距 5mm，拍工作现场、手部特写、门店或作品，和左页人像不重复。
 - 问答：导语 12pt 中等字重 #e8e4dc；问题 9pt 粗体 #ffffff，回答 8.5pt、行距 1.75、#c9c5bd；每组问答不拆到两栏，设 break-inside: avoid。
 - 引语：每组对页只放一句，24–28pt 粗体宋体，黄色 #f2c230，横跨两栏，上方一条 1pt 黄线；选受访者原话，20 字以内。
@@ -69,7 +69,7 @@ order: 50
 .m-who{position:absolute;left:18px;bottom:26px;margin:0}
 .m-who b{display:block;font:800 6.6px/1.4 system-ui,"PingFang SC",sans-serif}
 .m-who span{color:#6d675e;font-size:4.8px;letter-spacing:.06em}
-.m-folio{position:absolute;bottom:14px;color:#8d867b;font-size:4.4px;letter-spacing:.1em}
+.m-folio{position:absolute;bottom:14px;color:#2a2a2c;font-size:4.4px;letter-spacing:.1em}
 .m-r{padding:18px 18px 14px 22px;background:#2a2a2c;color:#e8e4dc}
 .m-r::before{content:"";position:absolute;inset:0 auto 0 0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}
 .m-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
@@ -84,7 +84,7 @@ order: 50
 .m-qa p{break-inside:avoid}
 .m-qa p:first-child b,.m-pull+p b{margin-top:0}
 .m-pull{column-span:all;margin:10px 0 8px;padding:7px 0 0;border-top:1px solid #f2c230;color:#f2c230;font:700 14px/1.3 "Songti SC","STSong",serif}
-.m-r .m-folio{right:18px}
+.m-r .m-folio{right:18px;color:#c9c5bd;font-size:4.8px}
 .m-cv{background:#2a2a2c;color:#e8e4dc;box-shadow:0 18px 40px -12px rgba(0,0,0,.75)}
 .m-cv::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:linear-gradient(90deg,rgba(255,255,255,.06),transparent)}
 .m-cv .m-mast{position:absolute;left:18px;top:16px;margin:0;color:#f2c230;font:900 44px/1 "Songti SC","STSong",serif;letter-spacing:.04em}

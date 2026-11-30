@@ -29,7 +29,7 @@ order: 20
 
 ## 提示词
 
-在{删除 / 停用对象}前加确认框：用项目组件库自带的确认框（Element Plus ElMessageBox.confirm(message, title, { type: 'warning', confirmButtonType: 'danger', autofocus: false })；Naive UI useDialog().warning({ positiveButtonProps: { type: 'error' } })；Ant Design Vue Modal.confirm({ okType: 'danger', autoFocusButton: 'cancel' })），不手写对话框。标题写成问句“删除 N 个{对象}？”，正文说明影响范围、数量和能否恢复；按钮“取消”和“删除 N 个{对象}”，只有确认键用危险色，列表里的删除入口用中性色；Esc 和点遮罩都只取消；执行中确认键加载并防重复（Ant Design Vue onOk 返回 Promise；Naive UI onPositiveClick 返回 Promise 并设 loading；Element Plus 在 beforeClose 里设 confirmButtonLoading），失败在框内说明、不关框；极高风险操作要求输入“{对象名称}”后才能确认（Element Plus 用 ElMessageBox.prompt + inputValidator，另两家在 content 里放输入框并控制确认键 disabled）；窄屏仍居中，两个按钮并排、取消在左。
+在{删除 / 停用对象}前加确认框：用项目组件库自带的确认框（Element Plus ElMessageBox.confirm(message, title, { type: 'warning', confirmButtonType: 'danger', autofocus: false })；Naive UI useDialog().warning({ positiveButtonProps: { type: 'error' } })；Ant Design Vue Modal.confirm({ okType: 'danger', autoFocusButton: 'cancel', maskClosable: true })），不手写对话框。标题写成问句“删除 N 个{对象}？”，正文说明影响范围、数量和能否恢复；按钮“取消”和“删除 N 个{对象}”，只有确认键用危险色，列表里的删除入口用中性色；Esc 和点遮罩都只取消；执行中确认键加载并防重复（Ant Design Vue onOk 返回 Promise；Naive UI onPositiveClick 返回 Promise 并设 loading；Element Plus 在 beforeClose 里设 confirmButtonLoading），失败在框内说明、不关框；极高风险操作要求输入“{对象名称}”后才能确认（Element Plus 用 ElMessageBox.prompt + inputValidator，另两家在 content 里放输入框并控制确认键 disabled）；窄屏仍居中，两个按钮并排、取消在左。
 
 ## 示例
 

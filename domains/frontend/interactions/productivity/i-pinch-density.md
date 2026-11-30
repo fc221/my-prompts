@@ -28,14 +28,14 @@ tab: 捏合换密度
 - 三档：单列大图 / 三列网格 / 列表行（40px 缩略图 + 两行文字）；捏合比例小于约 0.8 变密一档，大于约 1.25 变疏一档，一次手势最多跨一档
 - 捏合过程中网格跟着比例轻微缩放（限制在 0.92–1.08）作为跟手反馈，没过阈值就松手则弹回、不切换
 - 锚点：两指中点下面的那一项切换后仍在原来的屏幕位置（切换后按它的新位置补偿滚动距离）；用按钮或键盘切换时，以可视区第一项或当前聚焦项为锚点
-- 其余条目用 FLIP 从旧位置移到新位置，220–280ms，只动可视区内的条目
+- 其余条目用 FLIP 从旧位置移到新位置，240–320ms，只动可视区内的条目
 - 触控板捏合在浏览器里是带 ctrlKey 的 wheel 事件，在网格上累计 deltaY 过阈值再切换；网格聚焦时 + / − 键也能切换
 - 分段按钮用 aria-pressed，切换后用 role="status" 播报“三列网格”；记住用户上次选的档位
 - 减少动态效果时直接换档，不做缩放反馈和 FLIP
 
 ## 提示词
 
-给{相册 / 素材网格}加「捏合换密度」：三档密度——单列大图、三列网格、列表行（40px 缩略图 + 两行文字）；在网格区域内双指捏合（pointer 事件算两指距离比例），小于 0.8 变密一档、大于 1.25 变疏一档，一次手势最多跨一档，捏合中网格按比例轻微缩放（0.92–1.08）跟手，未过阈值松手弹回；切换时两指中点下的那一项保持在原屏幕位置（换档后补偿滚动距离），其余可视条目用 FLIP 在 250ms 内移到新位置；桌面支持触控板捏合（带 ctrlKey 的 wheel 事件累计过阈值），网格聚焦时 + / − 键切换；工具栏放“大图 / 网格 / 列表”分段按钮（aria-pressed），切换后用 role="status" 播报档位并记住选择；页面其他区域保留浏览器缩放；减少动态效果时直接换档。
+给{相册 / 素材网格}加「捏合换密度」：三档密度——单列大图、三列网格、列表行（40px 缩略图 + 两行文字）；在网格区域内双指捏合（pointer 事件算两指距离比例），小于 0.8 变密一档、大于 1.25 变疏一档，一次手势最多跨一档，捏合中网格按比例轻微缩放（0.92–1.08）跟手，未过阈值松手弹回；切换时两指中点下的那一项保持在原屏幕位置（换档后补偿滚动距离），其余可视条目用 FLIP 在 240ms 内移到新位置；桌面支持触控板捏合（带 ctrlKey 的 wheel 事件累计过阈值），网格聚焦时 + / − 键切换；工具栏放“大图 / 网格 / 列表”分段按钮（aria-pressed），切换后用 role="status" 播报档位并记住选择；页面其他区域保留浏览器缩放；减少动态效果时直接换档。
 
 ## 示例
 
@@ -103,7 +103,7 @@ export default function demo(root) {
       const o = before.get(li), n = snap(li);
       if (!o) { li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); continue; }
       const s = Math.max(0.25, Math.min(4, o.w / n.w));
-      li.animate([{ transformOrigin: '0 0', transform: `translate(${o.x - n.x}px,${o.y - n.y}px) scale(${s})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 250, easing: 'cubic-bezier(.2,0,0,1)' });
+      li.animate([{ transformOrigin: '0 0', transform: `translate(${o.x - n.x}px,${o.y - n.y}px) scale(${s})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,0,0,1)' });
     }
     return true;
   }

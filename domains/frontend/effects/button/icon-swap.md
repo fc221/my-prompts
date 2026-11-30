@@ -7,7 +7,7 @@ order: 80
 
 ## 是什么
 
-按钮里的图标换状态时（复制→已复制、播放→暂停、菜单→关闭、收藏），旧图标缩小、淡出、微微变糊，新图标从略小放大、淡入，约 200ms 完成，按钮本身纹丝不动。
+按钮里的图标换状态时（复制→已复制、播放→暂停、菜单→关闭、收藏），旧图标缩小、淡出、微微变糊，新图标从略小放大、淡入，约 240ms 完成，按钮本身纹丝不动。
 
 ## 适合
 
@@ -24,7 +24,7 @@ order: 80
 ## 要点
 
 - 图标框固定 20×20（按钮 36–44px），两个 svg 叠放，transform-origin 居中
-- 旧图标 scale(1→.6)、opacity(1→0)、blur(0→2px)；新图标反过来从 .6 放大、模糊归零；180–220ms，缓出或标准曲线，两者同时进行，不等旧的消失再出新的
+- 旧图标 scale(1→.6)、opacity(1→0)、blur(0→2px)；新图标反过来从 .6 放大、模糊归零；160–240ms，缓出或标准曲线，两者同时进行，不等旧的消失再出新的
 - 用 transition 而不是 @keyframes，连点时从当前值掉头不闪；临时状态（已复制）1.5–2s 后自动换回，期间再点重新计时
 - 两个状态其实是同一个形状时（加号 ↔ 叉、汉堡 ↔ 叉），直接旋转或变形同一个图标（加号转 45° 成叉）比交叉淡化更连贯
 - 按钮宽高、圆角不随状态变；需要变色（收藏变红、复制变绿）时和图标替换同时进行
@@ -34,7 +34,7 @@ order: 80
 
 ## 提示词
 
-给{产品}里的{图标按钮（复制、播放暂停、菜单、收藏）}做「图标柔和替换」：每个按钮把两个状态的图标叠在同一个 20×20 的框里（grid-area: 1 / 1），按钮尺寸固定；切换时旧图标缩到 scale(.6)、淡出、blur(2px)，新图标从 scale(.6) 放大到 1、淡入、模糊归零，两者同时进行，200ms 缓出，只用 transition 动 opacity、transform、filter；“已复制”2 秒后自动换回，期间再点重新计时；收藏和静音用 aria-pressed，播放 / 暂停切换名称，菜单用 aria-expanded，复制结果用 role="status" 播报；减少动态效果时直接切换。
+给{产品}里的{图标按钮（复制、播放暂停、菜单、收藏）}做「图标柔和替换」：每个按钮把两个状态的图标叠在同一个 20×20 的框里（grid-area: 1 / 1），按钮尺寸固定；切换时旧图标缩到 scale(.6)、淡出、blur(2px)，新图标从 scale(.6) 放大到 1、淡入、模糊归零，两者同时进行，240ms 缓出，只用 transition 动 opacity、transform、filter；“已复制”2 秒后自动换回，期间再点重新计时；收藏和静音用 aria-pressed，播放 / 暂停切换名称，菜单用 aria-expanded，复制结果用 role="status" 播报；减少动态效果时直接切换。
 
 ## 示例
 
@@ -61,7 +61,7 @@ p{margin:0}
 .ib:focus-visible .ic{outline:2px solid #3b5bdb;outline-offset:2px}
 .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#f1f3f6;color:#1f2329;transition:background-color .2s,color .2s}
 .ib:hover .ic{background:#e7eaef}
-.ic svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s var(--e),transform .2s var(--e),filter .2s var(--e)}
+.ic svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .24s var(--e),transform .24s var(--e),filter .24s var(--e)}
 .ic .fill{fill:currentColor;stroke:none}
 /* 两个图标叠在同一格：隐藏的那个缩到 0.6、淡出、微糊 */
 .ic .b,[data-on=true] .ic .a{opacity:0;transform:scale(.6);filter:blur(2px)}

@@ -26,9 +26,9 @@ App 内的会员开通页、付费弹层、手机窄屏的定价区，同一时�
 ## 要点
 
 - 选项用原生 radio，方向键可切；选中滑块用 transform 移动，320ms 带一点回弹，切换期间也能接着点
-- 颜色：卡片底色、滑块、按钮文字共用一个颜色变量，各自 360ms 过渡，同时到位；文字和底色的对比度在每一档都要达标
-- 价格：每一位是一条 0–9 的竖条，用 translateY 滚到目标数字，520ms 缓出；等宽数字，位数变化时用宽度过渡收起或展开最高位；竖条对读屏隐藏，另放一份完整文字
-- 权益：所有档位用同一组行；值上滑换新（旧值 200ms 出、新值 340ms 进），行与行错开 50ms；勾和横线用 stroke-dashoffset 画出，不含的行降低透明度并写“不含”
+- 颜色：卡片底色、滑块、按钮文字共用一个颜色变量，各自 320ms 过渡，同时到位；文字和底色的对比度在每一档都要达标
+- 价格：每一位是一条 0–9 的竖条，用 translateY 滚到目标数字，500ms 缓出；等宽数字，位数变化时用宽度过渡收起或展开最高位；竖条对读屏隐藏，另放一份完整文字
+- 权益：所有档位用同一组行；值上滑换新（旧值 240ms 出、新值 320ms 进），行与行错开 50ms；勾和横线用 stroke-dashoffset 画出，不含的行降低透明度并写“不含”
 - 中途再切：动画都靠 CSS 过渡，从当前位置接着走；旧文字节点及时清掉，不叠成一堆
 - 按钮文案跟着变（“当前套餐”“升级专业版”），当前档不可再次购买，用 aria-disabled 并写明原因
 - 切换后用 role="status" 播报一次完整摘要：“专业版，每月 68 元，项目 30 个……”
@@ -36,7 +36,7 @@ App 内的会员开通页、付费弹层、手机窄屏的定价区，同一时�
 
 ## 提示词
 
-给{会员开通页}做「套餐联动切换」：顶部是{套餐数}档分段选项（原生 radio，方向键可切），选中滑块用 transform 320ms 滑动；下方一张卡，左边价格和购买按钮，右边固定的权益行（{权益列表}）；切换时卡片底色、滑块和按钮文字共用一个颜色变量同时过渡 360ms；价格每一位是 0–9 的竖条，translateY 滚到新数字（520ms 缓出，等宽数字），位数变化时最高位用宽度过渡收起或展开；权益行不增不减，值上滑换新，行与行错开 50ms，不含的行画横线、写“不含”并降低透明度；按钮文案跟着变，当前档写“当前套餐”并设 aria-disabled；中途再切从当前状态接着过渡；竖条对读屏隐藏，用 role="status" 播报完整摘要（套餐名、价格、各项权益）；减少动态效果时直接换。价格、权益数据来自{数据来源}。
+给{会员开通页}做「套餐联动切换」：顶部是{套餐数}档分段选项（原生 radio，方向键可切），选中滑块用 transform 320ms 滑动；下方一张卡，左边价格和购买按钮，右边固定的权益行（{权益列表}）；切换时卡片底色、滑块和按钮文字共用一个颜色变量同时过渡 320ms；价格每一位是 0–9 的竖条，translateY 滚到新数字（500ms 缓出，等宽数字），位数变化时最高位用宽度过渡收起或展开；权益行不增不减，值上滑换新，行与行错开 50ms，不含的行画横线、写“不含”并降低透明度；按钮文案跟着变，当前档写“当前套餐”并设 aria-disabled；中途再切从当前状态接着过渡；竖条对读屏隐藏，用 role="status" 播报完整摘要（套餐名、价格、各项权益）；减少动态效果时直接换。价格、权益数据来自{数据来源}。
 
 ## 示例
 
@@ -45,22 +45,22 @@ App 内的会员开通页、付费弹层、手机窄屏的定价区，同一时�
 .st{padding:10px 12px}
 .box{--c:#344054;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;height:100%;max-width:520px;margin:0 auto}
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:32px;padding:3px;border-radius:10px;background:#e6e9ee}
-.th{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/3);border-radius:8px;background:var(--c);transform:translateX(calc(var(--i,0)*100%));transition:transform .32s cubic-bezier(.3,1.25,.5,1),background-color .36s}
+.th{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/3);border-radius:8px;background:var(--c);transform:translateX(calc(var(--i,0)*100%));transition:transform .32s cubic-bezier(.3,1.25,.5,1),background-color .32s}
 .seg label{position:relative;display:grid;place-items:center;border-radius:8px;color:#475467;font-size:12.5px;font-weight:600;cursor:pointer;transition:color .2s}
 .seg label:has(:checked){color:#fff}
 .seg label:has(:focus-visible){outline:2px solid #3b5bdb;outline-offset:2px}
 .seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
-.cd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center;min-height:0;padding:10px 12px;border-radius:14px;background:var(--c);color:#fff;transition:background-color .36s}
+.cd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center;min-height:0;padding:10px 12px;border-radius:14px;background:var(--c);color:#fff;transition:background-color .32s}
 .l{display:grid;gap:4px;min-width:0}
 .nm{display:grid;overflow:hidden;margin:0;font-size:12px;line-height:18px;opacity:.86}
 .pr{display:flex;align-items:flex-end;margin:0;font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .pr em{margin:0 2px 5px 0;font-size:15px;font-style:normal}
 .pr small{margin:0 0 4px 3px;font-size:12px;font-weight:500;opacity:.86}
-.dg{display:block;flex:none;width:.6em;height:1.1em;overflow:hidden;transition:width .36s,opacity .2s}
+.dg{display:block;flex:none;width:.6em;height:1.1em;overflow:hidden;transition:width .32s,opacity .2s}
 .dg.off{width:0;opacity:0}
-.sp{display:block;transform:translateY(calc(var(--n,0)*-1.1em));transition:transform .52s cubic-bezier(.2,.8,.2,1)}
+.sp{display:block;transform:translateY(calc(var(--n,0)*-1.1em));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .sp i{display:block;height:1.1em;font-style:normal;line-height:1.1em;text-align:center}
-.go{display:grid;width:100%;height:30px;place-items:center;overflow:hidden;padding:0 8px;border:0;border-radius:8px;background:#fff;color:var(--c);font-size:12.5px;font-weight:600;transition:color .36s}
+.go{display:grid;width:100%;height:30px;place-items:center;overflow:hidden;padding:0 8px;border:0;border-radius:8px;background:#fff;color:var(--c);font-size:12.5px;font-weight:600;transition:color .32s}
 .go.cur{background:rgba(255,255,255,.18);color:#fff;cursor:default}
 .go:focus-visible{outline-color:#fff}
 .rs{display:grid;gap:3px;min-width:0;margin:0;padding:0;list-style:none}
@@ -74,8 +74,8 @@ App 内的会员开通页、付费弹层、手机窄屏的定价区，同一时�
 .rs span{flex:none}
 .v{display:grid;height:20px;overflow:hidden;line-height:20px;font-weight:600;white-space:nowrap}
 .v b,.nm b,.go b{grid-area:1/1;font-weight:inherit}
-.in{animation:vin .34s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--r,0)*50ms)}
-.out{animation:vout .2s ease-in both;animation-delay:calc(var(--r,0)*50ms)}
+.in{animation:vin .32s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--r,0)*50ms)}
+.out{animation:vout .24s ease-in both;animation-delay:calc(var(--r,0)*50ms)}
 @keyframes vin{from{opacity:0;transform:translateY(100%)}
 }
 @keyframes vout{to{opacity:0;transform:translateY(-100%)}

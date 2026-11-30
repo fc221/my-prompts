@@ -28,12 +28,12 @@ order: 80
 - 雨：#4b5d78 到 #2c3a50 的冷灰蓝，20–30 条 1px × 14px 的雨丝倾斜 12° 下落（0.6–1s 一轮，随机延迟），文字 #ffffff
 - 夜：#141a3a 到 #26305e，20–40 个 1–2px 星点各自闪烁（2–5s，透明度 .3 到 1），加一枚月亮，文字 #ffffff
 - 切换：两层背景交叉淡入 600ms，图形层先淡出再换；只动 opacity 和 transform；同时在动的图形元素不超过 40 个，没显示的状态层暂停动画
-- 省电：卡片离开视口或页面隐藏时暂停动画（animation-play-state: paused），图形层 aria-hidden
+- 省电：卡片离开视口或页面隐藏时暂停动画（animation-play-state: paused），图形层 aria-hidden；图形一直在动，卡片上另给一个暂停按钮
 - 减少动态效果时图形静止：光斑不漂、雨丝画成静止的斜线、星点不闪，切换直接替换
 
 ## 提示词
 
-给{天气或状态小组件}做「情绪天气卡」：按{状态来源}（如天气代码加日出日落时间）映射成晴、雨、夜等状态，每种状态在一张表里定义背景渐变、图形和文字色；晴天 #ffd27a 到 #ff9f5a，3–4 个模糊光斑 8–14s 缓慢漂移，深棕字 #3a1c00；雨天 #4b5d78 到 #2c3a50，20–30 条倾斜 12° 的细雨丝 0.6–1s 下落，白字；夜晚 #141a3a 到 #26305e，20–40 个星点 2–5s 闪烁加一枚月亮，白字；状态文字（天气、温度、降水概率）始终写全，图形层 aria-hidden；切换时两层背景交叉淡入 600ms，文字色一起过渡，只动 opacity 和 transform；同时在动的图形元素不超过 40 个，没显示的状态层暂停动画；离开视口或页面隐藏时暂停动画；减少动态效果时图形静止、切换直接替换；文字对比度按背景最亮处核对。
+给{天气或状态小组件}做「情绪天气卡」：按{状态来源}（如天气代码加日出日落时间）映射成晴、雨、夜等状态，每种状态在一张表里定义背景渐变、图形和文字色；晴天 #ffd27a 到 #ff9f5a，3–4 个模糊光斑 8–14s 缓慢漂移，深棕字 #3a1c00；雨天 #4b5d78 到 #2c3a50，20–30 条倾斜 12° 的细雨丝 0.6–1s 下落，白字；夜晚 #141a3a 到 #26305e，20–40 个星点 2–5s 闪烁加一枚月亮，白字；状态文字（天气、温度、降水概率）始终写全，图形层 aria-hidden；切换时两层背景交叉淡入 600ms，文字色一起过渡，只动 opacity 和 transform；同时在动的图形元素不超过 40 个，没显示的状态层暂停动画；离开视口或页面隐藏时暂停动画，并提供暂停按钮；减少动态效果时图形静止、切换直接替换；文字对比度按背景最亮处核对。
 
 ## 示例
 
@@ -45,7 +45,7 @@ order: 80
 .bg{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .bg.on{opacity:1}
 .bg:not(.on) *{animation-play-state:paused!important}
-.wd.off .bg *{animation-play-state:paused!important}
+.wd.off .bg *,.wd.paused .bg *{animation-play-state:paused!important}
 .sun{background:linear-gradient(150deg,#ffd27a,#ff9f5a)}
 .sun .core{position:absolute;right:-8%;top:-30%;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff7dc 0 22%,rgba(255,240,190,.7) 40%,transparent 70%)}
 .sun .sp{position:absolute;border-radius:50%;background:rgba(255,248,214,.55);filter:blur(14px);animation:drift 11s ease-in-out infinite alternate}
@@ -73,6 +73,9 @@ to{opacity:1}
 .sw button:hover{background:rgba(255,255,255,.25)}
 .sw [aria-pressed=true]{background:rgba(255,255,255,.88);color:#1f2329}
 .sw button:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+.wd .pz.ctl{position:absolute;right:12px;bottom:13px;height:26px;padding:0 12px;border:0;border-radius:999px;background:var(--chip);color:inherit;font-size:12px;box-shadow:none;transition:background-color .6s}
+.wd .pz.ctl:hover{background:rgba(255,255,255,.3)}
+.wd .pz.ctl:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 @container (min-height:260px){.wd{border-radius:28px}
 .tx{padding:22px 26px;gap:4px}
 .loc{font-size:14px}
@@ -80,15 +83,17 @@ to{opacity:1}
 .ds{font-size:15px}
 .hl{display:block}
 .sw{left:22px;bottom:20px}
+.wd .pz.ctl{right:22px;bottom:23px;height:32px;padding:0 16px;font-size:13px}
 .sw button{height:32px;padding:0 16px;font-size:13px}
 .moon{width:40px;height:40px;box-shadow:inset -12px 4px 0 0 #f4efd8}
 }
 @media (prefers-reduced-motion:reduce){.bg *{animation:none!important}
+.pz{display:none}
 .rain i:not(.cl){top:var(--y)}
 }
 </style>
 
-<div class="st"><section class="wd" data-s="sun" aria-label="天气小组件"><div class="bg sun on" aria-hidden="true"><i class="core"></i></div><div class="bg rain" aria-hidden="true"><i class="cl" style="left:-10%;top:-20%;width:60%;height:50%"></i><i class="cl" style="left:40%;top:-26%;width:70%;height:48%"></i></div><div class="bg night" aria-hidden="true"><i class="moon"></i></div><div class="tx"><span class="loc">杭州 · 西湖区</span><span class="tmp">24°</span><span class="ds">晴 · 紫外线中等</span><span class="hl">最高 26° · 最低 15°</span></div><div class="sw" role="group" aria-label="切换天气"><button type="button" data-s="sun" aria-pressed="true">晴</button><button type="button" data-s="rain" aria-pressed="false">雨</button><button type="button" data-s="night" aria-pressed="false">夜</button></div></section><p class="sr" role="status"></p></div>
+<div class="st"><section class="wd" data-s="sun" aria-label="天气小组件"><div class="bg sun on" aria-hidden="true"><i class="core"></i></div><div class="bg rain" aria-hidden="true"><i class="cl" style="left:-10%;top:-20%;width:60%;height:50%"></i><i class="cl" style="left:40%;top:-26%;width:70%;height:48%"></i></div><div class="bg night" aria-hidden="true"><i class="moon"></i></div><div class="tx"><span class="loc">杭州 · 西湖区</span><span class="tmp">24°</span><span class="ds">晴 · 紫外线中等</span><span class="hl">最高 26° · 最低 15°</span></div><div class="sw" role="group" aria-label="切换天气"><button type="button" data-s="sun" aria-pressed="true">晴</button><button type="button" data-s="rain" aria-pressed="false">雨</button><button type="button" data-s="night" aria-pressed="false">夜</button></div><button type="button" class="ctl pz" aria-pressed="false">暂停</button></section><p class="sr" role="status"></p></div>
 
 <script type="module">
 export default function demo(root) {
@@ -107,6 +112,8 @@ export default function demo(root) {
     live.textContent = '当前天气：' + S[k][1] + '，' + S[k][0];
   };
   btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.s)));
+  const pz = root.querySelector('.pz');
+  pz.addEventListener('click', () => { const on = wd.classList.toggle('paused'); pz.textContent = on ? '继续' : '暂停'; pz.setAttribute('aria-pressed', String(on)); live.textContent = on ? '天气动画已暂停' : '天气动画已继续'; });
   // 离开视口时暂停图形动画
   const io = new IntersectionObserver(([e]) => { if (!root.host.isConnected) return io.disconnect(); wd.classList.toggle('off', !e.isIntersecting); });
   io.observe(wd);

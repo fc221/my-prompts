@@ -35,7 +35,7 @@ order: 30
 
 ## 提示词
 
-在{项目}里完成这次表结构变更：{变更内容，如 把 orders.pay_amount 从 DOUBLE 改成 DECIMAL(18,2)}。数据库是{MySQL 8 / PostgreSQL 16}，服务多实例滚动发布。
+在{项目}里完成这次表结构变更：{变更内容，如 把 orders.pay_amount 从 DOUBLE 改成 DECIMAL(18,2)}。数据库是{MySQL / PostgreSQL}，服务多实例滚动发布。
 1. 盘点：确认项目的迁移工具和命名规则；找出读写这张表这些列的全部代码；估算表行数和峰值写入量，判断是否需要在线变更工具。
 2. 按先加后删拆成两次发布：第一次加新列（可空）、代码双写新旧列、分批回填（每批约 1000 行、可重复执行），核对一致后读切到新列；第二次删除旧列的读写代码和旧列本身。
 3. 每个迁移会话先设锁超时（lock_timeout / lock_wait_timeout）；PostgreSQL 建索引用 CONCURRENTLY 并放进不带事务的迁移；MySQL 一个文件一条 DDL，大表用在线变更工具。

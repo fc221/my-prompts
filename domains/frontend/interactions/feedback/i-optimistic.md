@@ -26,14 +26,14 @@ tab: 点下去就变
 - 只用于成功率很高且能撤回的操作；涉及钱、对外发送、不可逆的不用。
 - 点击后同一帧更新状态、计数和样式，不显示转圈，不锁按钮。
 - 请求进行中最多显示一行很轻的“同步中…”文字。
-- 连点时给请求编号，只处理最后一次的响应，旧响应丢弃。
+- 高频连点（点赞、加减数量）先合并再发，只提交最后的状态；发出去的请求带编号，只处理最后一次的响应，旧响应丢弃。
 - 失败时恢复到操作前的值（不是反向再切一次），原位提示“没保存上，已恢复”和“重试”。
-- 回滚可配一次不超过 300ms 的轻微抖动，让人看到是哪里变了。
+- 回滚可配一次不超过 320ms 的轻微抖动，让人看到是哪里变了。
 - 列表、计数、角标等依赖同一条数据的地方一起更新、一起回滚。
 
 ## 提示词
 
-把{收藏 / 点赞 / 关注}改成「乐观更新」：点击后同一帧切换状态并更新计数，不显示转圈、不锁按钮；请求在后台发送，连点时只认最后一次请求的结果；失败时把状态和计数恢复到点击前的值，原位提示“没保存上，已恢复”并给“重试”；所有显示这条数据的地方同步更新和回滚。支付、下单、对外发送等操作不要用乐观更新。
+把{收藏 / 点赞 / 关注}改成「乐观更新」：点击后同一帧切换状态并更新计数，不显示转圈、不锁按钮；请求在后台发送，高频连点先合并再发、只提交最后的状态，响应只认最后一次请求的；失败时把状态和计数恢复到点击前的值，原位提示“没保存上，已恢复”并给“重试”；所有显示这条数据的地方同步更新和回滚。支付、下单、对外发送等操作不要用乐观更新。
 
 ## 示例
 
@@ -51,7 +51,7 @@ tab: 点下去就变
 .fav[aria-pressed=true]{color:#3b5bdb;border-color:#c5d0fa;background:#edf1ff}
 .fav[aria-pressed=true] svg{fill:currentColor}
 .fav.pop svg{animation:pop .36s cubic-bezier(.34,1.4,.64,1)}
-.fav.back{animation:shake .3s}
+.fav.back{animation:shake .32s}
 @keyframes pop{50%{transform:scale(1.3)}
 }
 @keyframes shake{25%{transform:translateX(-3px)}
@@ -74,22 +74,25 @@ export default function demo(root) {
   const fail = root.querySelector('.fail'), msg = root.querySelector('.msg'); let hide = 0;
   const say = (t, cls) => { clearTimeout(hide); msg.className = 'msg ' + (cls || ''); msg.textContent = t; if (cls === 'ok') hide = setTimeout(() => { msg.textContent = ''; }, 1500); };
   root.querySelectorAll('.fav').forEach((b) => {
-    const c = b.querySelector('.c'); let base = null, seq = 0;
+    const c = b.querySelector('.c'); let base = null, seq = 0, wait = 0;
     const set = (on, n) => { b.setAttribute('aria-pressed', String(on)); c.textContent = n; };
     const send = () => {
       const cur = { on: b.getAttribute('aria-pressed') === 'true', n: +c.textContent };
       if (!base) base = cur; // 一轮连点只记一次“点之前”的值，失败时回到它
       set(!cur.on, cur.n + (cur.on ? -1 : 1));
       b.classList.remove('pop', 'back'); void b.offsetWidth; if (!cur.on) b.classList.add('pop');
-      const my = ++seq; say('同步中…');
-      setTimeout(() => {
-        if (my !== seq || !root.host.isConnected) return; // 只认最后一次请求
-        if (fail.checked) {
-          set(base.on, base.n); b.classList.add('back'); say('没保存上，已恢复原状', 'err');
-          const r = document.createElement('button'); r.type = 'button'; r.textContent = '重试'; r.onclick = send; msg.append(r);
-        } else say('已同步', 'ok');
-        base = null;
-      }, 800);
+      say('同步中…'); ++seq; clearTimeout(wait);
+      wait = setTimeout(() => { // 连点先合并：停手 300ms 才发一次，提交的是最后的状态
+        const my = seq;
+        setTimeout(() => {
+          if (my !== seq || !root.host.isConnected) return; // 只认最后一次请求
+          if (fail.checked) {
+            set(base.on, base.n); b.classList.add('back'); say('没保存上，已恢复原状', 'err');
+            const r = document.createElement('button'); r.type = 'button'; r.textContent = '重试'; r.onclick = send; msg.append(r);
+          } else say('已同步', 'ok');
+          base = null;
+        }, 800);
+      }, 300);
     };
     b.onclick = send;
   });

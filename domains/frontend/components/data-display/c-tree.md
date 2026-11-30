@@ -25,7 +25,7 @@ order: 100
 
 - 用组件库的树：展示用 Element Plus el-tree、Naive UI n-tree、Ant Design Vue a-tree；放进下拉选值用 el-tree-select、n-tree-select、a-tree-select
 - 三种用法只差节点前面的标记：展示不加；单选点行选中，输入框写完整路径；多选加复选框（Element Plus show-checkbox，Naive UI checkable，Ant Design Vue a-tree 用 checkable、a-tree-select 用 treeCheckable）
-- 多选的标签按部门收：Naive UI check-strategy="parent"，Ant Design Vue showCheckedStrategy=SHOW_PARENT；Element Plus 没有现成策略，提交时用 getCheckedNodes 自己按部门收。全选一个标签，部分选中一个标签加计数“客服中心 19/20”，子项不展开成标签
+- 多选的标签按部门收：Naive UI check-strategy="parent"，Ant Design Vue showCheckedStrategy=SHOW_PARENT；Element Plus 没有现成策略，提交时用 treeRef.getCheckedNodes()（2.11.3 起，直接在 el-tree-select 上调的写法已弃用）自己按部门收。全选一个标签，部分选中一个标签加计数“客服中心 19/20”，子项不展开成标签；带计数的标签组件没有，这两个策略在部分选中时会把子项逐个列出来，要自己渲染标签（Element Plus tag 插槽、Naive UI render-tag、Ant Design Vue tagRender）
 - 框固定一行，放不下收成 +N：Element Plus collapse-tags，Naive UI max-tag-count="responsive"，Ant Design Vue maxTagCount
 - 节点多时打开搜索（Element Plus、Naive UI filterable，Ant Design Vue showSearch），命中时组件会展开路径；按需加载用 lazy + load、on-load、loadData，勾选未加载的父节点直接记成整部门
 - 提交的值和后端对齐：整部门传部门编号，之后新建的小组自动包含；大部分选中传“部门 + 排除项”；少量选中传小组编号
@@ -37,7 +37,7 @@ order: 100
 
 单选：点行选中，输入框写完整路径“客服中心 / 在线组 / 在线 2 组”。
 
-多选：节点前放复选框（show-checkbox / checkable / treeCheckable），已选结果按{部门}收成标签（Naive UI check-strategy="parent"，Ant Design Vue showCheckedStrategy=SHOW_PARENT，Element Plus 提交时用 getCheckedNodes 自己收）：全选一个标签，部分选中写“部门名 19/20”，子项不展开成标签；框固定一行，放不下收成 +N（collapse-tags / max-tag-count="responsive" / maxTagCount）；提交时全选传部门编号（之后新建的小组自动包含），大部分选中传“部门 + 排除的小组”，少量选中传小组编号；勾选未加载的父节点直接记成整部门。
+多选：节点前放复选框（show-checkbox / checkable / treeCheckable），已选结果按{部门}收成标签（Naive UI check-strategy="parent"，Ant Design Vue showCheckedStrategy=SHOW_PARENT，Element Plus 提交时用 treeRef.getCheckedNodes() 自己收）：全选一个标签，部分选中写“部门名 19/20”（组件没有这种标签，用 tag 插槽 / render-tag / tagRender 自己渲染），子项不展开成标签；框固定一行，放不下收成 +N（collapse-tags / max-tag-count="responsive" / maxTagCount）；提交时全选传部门编号（之后新建的小组自动包含），大部分选中传“部门 + 排除的小组”，少量选中传小组编号；勾选未加载的父节点直接记成整部门。
 
 ## 示例
 

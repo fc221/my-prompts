@@ -35,7 +35,7 @@ order: 20
 ## 提示词
 
 把{操作}改成异步任务。先读现有同步实现、项目里的任务队列或定时任务设施，以及前端调用处。
-1. 提交：POST {提交路径} 返回 202，Location 指向 /jobs/:id，响应体带 id 和 status。
+1. 提交：POST {提交路径}返回 202，Location 指向 /jobs/:id，响应体带 id 和 status。
 2. 任务持久化到数据库，字段：id、type、status（queued、running、succeeded、failed、canceled）、progress、创建人、参数、result、error、各阶段时间。
 3. GET /jobs/:id 返回当前状态，未结束时带 Retry-After: 2；成功后 result 给结果地址和过期时间。
 4. POST /jobs/:id/cancel 取消，已结束返回 409；只有创建人和{可查看的角色}能查看和取消。

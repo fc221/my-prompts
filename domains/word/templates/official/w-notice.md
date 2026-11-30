@@ -89,7 +89,7 @@ export default function demo(root) {
     <p class="m-h1">四、有关要求</p>
     <p class="m-p">请于 11 月 3 日 17:00 前报送参会回执。联系人：周敏，电话：××××××××。</p>
     <p class="m-att">附件：参会回执</p>
-    <p class="m-sign">××市教育局<br>2026 年 10 月 28 日</p>
+    <p class="m-sign">××市教育局<br>2026年10月28日</p>
   </div><div class="m-pg m-pg2">
     <p class="m-ak">附件</p>
     <p class="m-t2">参会回执</p>

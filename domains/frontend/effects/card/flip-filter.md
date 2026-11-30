@@ -23,7 +23,7 @@ FLIP 的顺序是固定的：先量旧位置（First），把布局直接改成�
 
 ## 要点
 
-- 时长：留下的卡约 340ms 标准缓出；离开的 170ms 淡出并缩到 .92；新出现的延迟 120ms，240ms 淡入。
+- 时长：留下的卡约 320ms 标准缓出；离开的 160ms 淡出并缩到 .92；新出现的延迟 120ms，240ms 淡入。
 - 离开的卡真身直接隐藏，让网格立刻算出新布局；用克隆的副本（aria-hidden）绝对定位在旧位置淡出，结束后删除。
 - 新一轮筛选开始时，先清掉残留副本和进行中的动画，再按当前画面重新算。
 - 只动 transform 和 opacity；列数变化导致卡片尺寸变时，只做位移，宽度直接到位，文字不被拉伸。
@@ -35,7 +35,7 @@ FLIP 的顺序是固定的：先量旧位置（First），把布局直接改成�
 
 ## 提示词
 
-给{卡片网格}的{分类筛选}加「筛选时卡片流动重排」，用 FLIP 实现：切换分类时先记录所有可见卡片的位置和不透明度（包括正在动画的），删掉残留副本、取消进行中的动画，再把被筛掉的卡隐藏、让网格算出最终布局；留下的卡用 Web Animations 从旧位置 transform 回 none（340ms 标准缓出），被筛掉的用克隆副本绝对定位在旧位置淡出并缩到 .92（170ms，结束后删除，副本 aria-hidden），新出现的延迟 120ms 淡入（240ms）；只动 transform 和 opacity；网格保持最小高度，卡片超过 60 张时只动可视区；减少动态效果或不支持时直接切换；筛选按钮用 aria-pressed，切换后用 role="status" 播报分类和数量，焦点所在的卡被筛掉时焦点移回筛选按钮。
+给{卡片网格}的{分类筛选}加「筛选时卡片流动重排」，用 FLIP 实现：切换分类时先记录所有可见卡片的位置和不透明度（包括正在动画的），删掉残留副本、取消进行中的动画，再把被筛掉的卡隐藏、让网格算出最终布局；留下的卡用 Web Animations 从旧位置 transform 回 none（320ms 标准缓出），被筛掉的用克隆副本绝对定位在旧位置淡出并缩到 .92（160ms，结束后删除，副本 aria-hidden），新出现的延迟 120ms 淡入（240ms）；网格保持最小高度，卡片超过 60 张时只动可视区；减少动态效果或不支持时直接切换；筛选按钮用 aria-pressed，切换后用 role="status" 播报分类和数量，焦点所在的卡被筛掉时焦点移回筛选按钮。
 
 ## 示例
 
@@ -89,11 +89,11 @@ export default function demo(root) {
         g.hidden = false; g.classList.add('ghost'); g.setAttribute('aria-hidden', 'true');
         g.style.cssText += `left:${r.left - box.left}px;top:${r.top - box.top}px;width:${r.width}px;height:${r.height}px`;
         gr.append(g);
-        g.animate([{ opacity: o, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }], { duration: 170, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
+        g.animate([{ opacity: o, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }], { duration: 160, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
         continue;
       }
       const n = c.getBoundingClientRect(), dx = r.left - n.left, dy = r.top - n.top;
-      if (dx || dy || o < 1) c.animate([{ transform: `translate(${dx}px,${dy}px)`, opacity: o }, { transform: 'none', opacity: 1 }], { duration: 340, easing: EASE });
+      if (dx || dy || o < 1) c.animate([{ transform: `translate(${dx}px,${dy}px)`, opacity: o }, { transform: 'none', opacity: 1 }], { duration: 320, easing: EASE });
     }
     for (const c of cards) if (!c.hidden && !was.has(c)) c.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: 120, easing: EASE, fill: 'backwards' });
   };

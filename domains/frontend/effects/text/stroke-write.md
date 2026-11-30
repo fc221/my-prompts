@@ -1,7 +1,7 @@
 ---
 zh: 一笔笔写出来的字
 en: Stroke drawing
-aka: 描边书写 手写签名动画 描边动画 文字描边
+aka: 描边书写 手写签名动画 描边动画
 order: 50
 ---
 
@@ -26,7 +26,7 @@ order: 50
 - 每一笔是一条单独的 SVG path，线帽和转角用 round，路径的先后就是笔顺（如“山”：中竖、竖折、右竖）
 - 用 getTotalLength() 量每笔长度，stroke-dasharray / stroke-dashoffset 从全长画到 0；圆线帽会在起点露出一个小圆点，起始偏移再多加半个线宽
 - 每笔时长按长度算（约 2.5ms / 单位，最短 140ms），笔与笔之间停 60ms 左右，字与字之间停 150ms，整体 2 秒以内
-- 写完后印章或副标题 200–300ms 淡入；只播一次，重播前先取消上一轮
+- 写完后印章或副标题 240–320ms 淡入；只播一次，重播前先取消上一轮
 - SVG 加 role="img" 和 aria-label 写出字的内容；书写过程不播报
 - 减少动态效果时直接显示写完的样子
 
@@ -70,8 +70,8 @@ export default function demo(root) {
       p.animate([{ strokeDashoffset: len + 6 }, { strokeDashoffset: 0 }], { duration: dur, delay: t, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
       t += dur + (i === 2 ? 150 : 60); // 第 3 笔写完是“山”字结束，字间多停一下
     });
-    seal.animate([{ opacity: 0, transform: 'rotate(-4deg) scale(1.4)' }, { opacity: 1, transform: 'rotate(-4deg) scale(1)' }], { duration: 220, delay: t, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
-    cap.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: t + 100, fill: 'backwards' });
+    seal.animate([{ opacity: 0, transform: 'rotate(-4deg) scale(1.4)' }, { opacity: 1, transform: 'rotate(-4deg) scale(1)' }], { duration: 240, delay: t, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'backwards' });
+    cap.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: t + 100, fill: 'backwards' });
   };
   root.querySelector('.re').addEventListener('click', play);
   play();

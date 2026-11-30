@@ -25,7 +25,7 @@ order: 70
 - 碟片直径 48–56px，向上凸出标签栏约 16px，外圈一圈与底栏同色的白边和向上的阴影；标签栏 56px，再加底部安全区。
 - 播放时碟片匀速旋转，一圈 12–20s（linear）；暂停用 animation-play-state: paused 停在当前角度，继续播放时从这个角度接着转。
 - 外圈进度环用 SVG stroke-dashoffset，从 12 点方向顺时针走，每 250ms 更新一次并配 linear 过渡。
-- 点碟片展开“正在播放”面板：大封面从碟片的位置和尺寸 FLIP 放大到位（320ms，cubic-bezier(.2,0,0,1)，只动 transform），背景 200ms 淡入；收起时反向缩回碟片。
+- 点碟片展开“正在播放”面板：大封面从碟片的位置和尺寸 FLIP 放大到位（320ms，cubic-bezier(.2,0,0,1)，只动 transform），背景 240ms 淡入；收起时反向缩回碟片。
 - 面板 role="dialog"，打开后焦点移到“收起”，Esc 也能收起，焦点回到碟片；碟片按钮 aria-expanded 同步，名称写上曲名和播放状态。
 - 切换标签只替换内容区，碟片的旋转角度和进度不重置；没有在播内容时显示占位封面且不旋转。
 - 减少动态效果时碟片不旋转（进度环照常走），面板直接出现和消失，不做放大。
@@ -73,7 +73,7 @@ order: 70
 .np{position:absolute;inset:0;z-index:5;color:#fff;visibility:hidden;transition:visibility 0s .32s}
 .np *{transition-property:opacity,transform}
 .np.open{visibility:visible;transition:none}
-.bg{position:absolute;inset:0;background:linear-gradient(160deg,#3b2f5c,#151222);opacity:0;transition:opacity .2s}
+.bg{position:absolute;inset:0;background:linear-gradient(160deg,#3b2f5c,#151222);opacity:0;transition:opacity .24s}
 .open .bg{opacity:1}
 .fd{opacity:0;transition:opacity .16s}
 .open .fd{opacity:1;transition:opacity .2s .12s}

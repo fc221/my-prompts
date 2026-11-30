@@ -1,7 +1,7 @@
 ---
 zh: 朝指针转向的线段阵
 en: Needle field
-aka: 线段阵 跟手纹理 磁针阵列 指针磁场
+aka: 跟手纹理 磁针阵列 指针磁场
 order: 64
 of: dot-ripple
 tab: 线段转向

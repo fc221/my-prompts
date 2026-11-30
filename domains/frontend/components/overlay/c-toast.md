@@ -29,7 +29,7 @@ order: 80
 
 ## 提示词
 
-给{保存 / 复制 / 删除}的结果加轻提示：用项目组件库自带的消息（Element Plus ElMessage({ type, message })；Naive UI 用 n-message-provider 包住应用后 useMessage()；Ant Design Vue message.success()），不手写提示条。位置用默认的顶部居中，距顶栏 16px（Element Plus offset / Ant Design Vue message.config 的 top；Naive UI n-message-provider 的 container-style）；普通提示用默认 3 秒，结果在界面上已经看得见时（就地显示了“已保存”）不弹；错误 duration 设 0 不自动消失并带关闭按钮（showClose / closable）；悬停时暂停计时（Naive UI 开 keepAliveOnHover）；同时最多 3 条（Naive UI max / Ant Design Vue maxCount；Element Plus 在 el-config-provider :message="{ max: 3 }" 里设，相同内容用 grouping 合并）。可恢复的删除用底部居中的撤销条“已删除{对象} 撤销”，至少保留 10 秒并显示倒计时，连续删除合并成“已删除 N 个{对象}”并重新计时：消息内容传 VNode 放“撤销”按钮（Element Plus h() / Naive UI render / Ant Design Vue content），或自己写一条撤销条；撤销要真实恢复到原位置，可以用 Tab 走到撤销按钮，也支持 ⌘/Ctrl+Z；窄屏避开底部导航和软键盘。
+给{保存 / 复制 / 删除}的结果加轻提示：用项目组件库自带的消息（Element Plus ElMessage({ type, message })；Naive UI 用 n-message-provider 包住应用后 useMessage()；Ant Design Vue message.success()），不手写提示条。位置用默认的顶部居中，距顶栏 16px（Element Plus offset / Ant Design Vue message.config 的 top；Naive UI n-message-provider 的 container-style）；普通提示用默认 3 秒，结果在界面上已经看得见时（就地显示了“已保存”）不弹；错误 duration 设 0 不自动消失并带关闭按钮（showClose / closable）；悬停时暂停计时（Naive UI 开 keepAliveOnHover）；同时最多 3 条（Naive UI max / Ant Design Vue maxCount；Element Plus 在 el-config-provider :message="{ max: 3 }" 里设，相同内容用 grouping 合并）。可恢复的删除用底部居中的撤销条“已删除{对象}撤销”，至少保留 10 秒并显示倒计时，连续删除合并成“已删除 N 个{对象}”并重新计时：消息内容传 VNode 放“撤销”按钮（Element Plus h() / Naive UI render / Ant Design Vue content），或自己写一条撤销条；撤销要真实恢复到原位置，可以用 Tab 走到撤销按钮；窄屏避开底部导航和软键盘。
 
 ## 示例
 

@@ -27,13 +27,13 @@ of: l-app-home
 - 标题两行以内，30–34px、800 字重、行高 1.1–1.2，不居中
 - 搜索框高 44px、圆角 22px；右侧筛选按钮 44px 深色实心圆，和搜索框同高对齐
 - 卡片满宽，图片固定 16:10、object-fit: cover、圆角 20–24px；卡片间距 18–24px
-- 图片下方一行：名称 16px 粗体单行省略、参数 12–13px 次要色、40px 圆形描边箭头按钮
+- 图片下方一行：名称 16px 粗体单行省略、参数 12–13px 次要色、40px 圆形描边箭头按钮（热区扩到 44px）
 - 首屏露出第二张卡片的顶边；首张图优先加载、其余懒加载，加载前用浅色占位并保留比例
 - 平板宽度改两列网格，标题仍左对齐
 
 ## 提示词
 
-{产品}首页用「粗标题 + 满宽图卡流」：页边距 20px；顶部两行粗体大标题“{标题文案}”（32px、800 字重、行高 1.15、左对齐）；下面是 44px 高的圆角搜索框，右侧放一个同样 44px 的深色实心圆形筛选按钮；再下面一排可横滑的分类标签（选中项黑底白字）；列表每项是满宽大图卡片：图片 16:10、圆角 24px，图片下方一行放名称（单行省略）、{卡片参数}和 40px 圆形箭头按钮；卡片间距 20px，首屏露出第二张卡片的顶边；首张图优先加载、其余懒加载并保留比例占位；底部标签栏 56px 加安全区；平板改两列网格。
+{产品}首页用「粗标题 + 满宽图卡流」：页边距 20px；顶部两行粗体大标题“{标题文案}”（32px、800 字重、行高 1.15、左对齐）；下面是 44px 高的圆角搜索框，右侧放一个同样 44px 的深色实心圆形筛选按钮；再下面一排可横滑的分类标签（选中项黑底白字）；列表每项是满宽大图卡片：图片 16:10、圆角 24px，图片下方一行放名称（单行省略）、{卡片参数}和 40px 圆形箭头按钮（热区扩到 44px）；卡片间距 20px，首屏露出第二张卡片的顶边；首张图优先加载、其余懒加载并保留比例占位；底部标签栏 56px 加安全区；平板改两列网格。
 
 ## 示例
 
@@ -52,7 +52,8 @@ of: l-app-home
 .t{flex:1;min-width:0;display:grid}
 .t b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t span{color:#6b7080;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.go{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid #e3e5ea;border-radius:50%}
+.go{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid #e3e5ea;border-radius:50%}
+.go::after{content:"";position:absolute;inset:-3px}
 .g1{background:radial-gradient(circle at 72% 30%,#fff1c1 0 7%,transparent 7.5%),linear-gradient(162deg,transparent 58%,#3b4659 58.5%),linear-gradient(198deg,transparent 52%,#5a6680 52.5%),linear-gradient(180deg,#f9c98b,#f29e74 45%,#b9727c 72%,#6f5a7a)}
 .g2{background:linear-gradient(180deg,transparent 64%,#3d7d86 64%,#2b5f67),linear-gradient(170deg,transparent 52%,#2f5a45 52.5%),linear-gradient(192deg,transparent 46%,#4b7d5f 46.5%),linear-gradient(180deg,#c4e4f3,#eef6ef)}
 .g3{background:radial-gradient(ellipse at 28% 100%,#c27a45 0 42%,transparent 42.5%),radial-gradient(ellipse at 82% 100%,#dd9c62 0 48%,transparent 48.5%),linear-gradient(180deg,#8cc3e8,#f5dbb0 72%)}

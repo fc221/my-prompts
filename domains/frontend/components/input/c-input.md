@@ -29,7 +29,7 @@ order: 10
 
 ## 提示词
 
-把{创建项目表单的“访问地址”}做成输入框：用项目组件库自带的输入框（Element Plus el-input clearable；Naive UI n-input clearable；Ant Design Vue a-input allowClear），不手写。标签在上方（label-position="top" / label-placement="top" / layout="vertical"）；前缀“https://”、后缀“{.com}”放贴边附加块（prepend / append、n-input-group-label、addonBefore / addonAfter）；placeholder 只写示例；字数上限 {40}：{用 maxlength + show-word-limit / show-count / showCount 直接截断 / 不设 maxlength，超出标红并在校验里报错}；错误文字走表单项的校验提示，不只改边框颜色；宽度取{中档 260–360px}，窄屏撑满，触屏字号 16px。
+把{创建项目表单的“访问地址”}做成输入框：用项目组件库自带的输入框（Element Plus el-input clearable；Naive UI n-input clearable；Ant Design Vue a-input allowClear），不手写。标签在上方（label-position="top" / label-placement="top" / layout="vertical"）；前缀“https://”、后缀“.com”放贴边附加块（prepend / append、n-input-group-label、addonBefore / addonAfter）；placeholder 只写示例；最多{字数上限，如 40} 字：{用 maxlength + show-word-limit / show-count / showCount 直接截断 / 不设 maxlength，超出标红并在校验里报错}；错误文字走表单项的校验提示，不只改边框颜色；宽度取{中档 260–360px}，窄屏撑满，触屏字号 16px。
 
 ## 示例
 

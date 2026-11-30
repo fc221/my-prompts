@@ -30,11 +30,11 @@ order: 30
 - 文字与语音：学龄前以图标加语音为主，按钮被点到时先播读名称；文字 ≥ 20px，识字内容用 ruby 标拼音；标题用圆体，开源可选 Nunito 配中文圆体，后备 "Yuanti SC"、YouYuan、sans-serif
 - 反馈：完成或答对给星星加音效，配 600ms 弹性缩放；答错只做 300ms 轻摇和温和的语音提示，不出现红叉和扣分；进度用星星和路线地图表示
 - 护眼与时长：连续使用 20 分钟弹出休息提醒，时长上限由家长在家长区设置；不做无尽滑动的信息流
-- 动效：弹性缓动 cubic-bezier(.34,1.56,.64,1)，300–500ms；循环的角色待机动画一屏最多 1 个；减少动态效果时改为淡入，角色静止
+- 动效：弹性缓动 cubic-bezier(.34,1.4,.64,1)，300–500ms；循环的角色待机动画一屏最多 1 个；减少动态效果时改为淡入，角色静止
 
 ## 提示词
 
-把{产品}的{页面}做成儿童教育基调：浅天蓝底 #e6f5ff，深海军蓝文字 #1f2a44，每个科目一种功能色（橙黄 #ffc93c、珊瑚 #ff8a7a、天蓝 #5cc8ff、草绿 #7ed957），色块上只放深海军蓝字；按钮至少 72px（学龄段 56px）、间距 16px 以上，圆角 24px，底部 6px 深一号实色边，按下时下沉 4px；只用单击操作，每个按钮配图标，点击时先播读名称，文字 ≥ 20px，识字内容用 ruby 标拼音，标题用圆体（后备 Yuanti SC、YouYuan）；购买、设置、外链、分享全部收进角落的小号家长入口，进入前要长按 3 秒并答一道两位数加法，儿童端不出现支付和外链；答对给星星和 600ms 弹性缩放，答错只轻摇 300ms、不出现红叉；连续使用 20 分钟提醒休息，时长上限由家长设置；动效用 cubic-bezier(.34,1.56,.64,1)，减少动态效果时改为淡入。
+把{产品}的{页面}做成儿童教育基调：浅天蓝底 #e6f5ff，深海军蓝文字 #1f2a44，每个科目一种功能色（橙黄 #ffc93c、珊瑚 #ff8a7a、天蓝 #5cc8ff、草绿 #7ed957），色块上只放深海军蓝字；按钮至少 72px（学龄段 56px）、间距 16px 以上，圆角 24px，底部 6px 深一号实色边，按下时下沉 4px；只用单击操作，每个按钮配图标，点击时先播读名称，文字 ≥ 20px，识字内容用 ruby 标拼音，标题用圆体（后备 Yuanti SC、YouYuan）；购买、设置、外链、分享全部收进角落的小号家长入口，进入前要长按 3 秒并答一道两位数加法，儿童端不出现支付和外链；答对给星星和 600ms 弹性缩放，答错只轻摇 300ms、不出现红叉；连续使用 20 分钟提醒休息，时长上限由家长设置；动效用 cubic-bezier(.34,1.4,.64,1)，减少动态效果时改为淡入。
 
 ## 示例
 
@@ -63,7 +63,7 @@ order: 30
 .sub svg{width:clamp(28px,20cqh,56px);height:auto}
 .sub:hover{filter:brightness(1.04)}
 .sub:active{transform:translateY(4px);border-bottom-width:2px}
-.sub.hop svg{animation:hop .5s cubic-bezier(.34,1.56,.64,1)}
+.sub.hop svg{animation:hop .5s cubic-bezier(.34,1.4,.64,1)}
 .wk{display:none}
 .msg{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 @keyframes bob{to{transform:translateY(-4px)}}

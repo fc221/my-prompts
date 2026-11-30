@@ -29,7 +29,7 @@ order: 30
 
 ## 提示词
 
-把{API Key 设置里的“IP 白名单”}做成子项列表：用项目组件库的表单项、输入框和按钮拼（Naive UI 直接用 n-dynamic-input，min / max 控制条数，默认插槽里放两个 n-input；Element Plus 用 v-for + el-form-item :prop="'items.' + index + '.ip'"；Ant Design Vue 用 v-for + a-form-item :name="['items', index, 'ip']"），布局和行为按下面的要求：每条一行（IP 或 CIDR、备注两个输入 + 行尾与输入同高的删除图标按钮），行间 8px，第一行上方有列标签；标签行右端放小号文字按钮“＋ 添加 IP”并显示“N / 20”，整个列表只有这一个添加按钮；新增后焦点进入新行第一个输入；删除后原位显示“已删除 {IP} · 撤销”，焦点落在撤销；空列表只显示说明和一个添加按钮；到上限禁用并说明；错误标在对应那一条；窄屏两个输入上下堆叠。
+把{API Key 设置里的“IP 白名单”}做成子项列表：用项目组件库的表单项、输入框和按钮拼（Naive UI 直接用 n-dynamic-input，min / max 控制条数，默认插槽里放两个 n-input；Element Plus 用 v-for + el-form-item :prop="'items.' + index + '.ip'"；Ant Design Vue 用 v-for + a-form-item :name="['items', index, 'ip']"），布局和行为按下面的要求：每条一行（IP 或 CIDR、备注两个输入 + 行尾与输入同高的删除图标按钮），行间 8px，第一行上方有列标签；标签行右端放小号文字按钮“＋ 添加 IP”并显示“N / 20”，整个列表只有这一个添加按钮；新增后焦点进入新行第一个输入；删除后原位显示“已删除 10.0.0.1 · 撤销”（写被删那一行的内容），焦点落在撤销；空列表只显示说明和一个添加按钮；到上限禁用并说明；错误标在对应那一条；窄屏两个输入上下堆叠。
 
 ## 示例
 

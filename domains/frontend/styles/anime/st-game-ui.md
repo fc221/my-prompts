@@ -48,7 +48,7 @@ order: 40
 .rs b{min-width:40px;font-weight:800;font-variant-numeric:tabular-nums}
 .rs button{width:16px;height:16px;padding:0;border:0;border-radius:50%;background:linear-gradient(#8fe38f,#3fb950);color:#0c3a14;font:900 13px/16px sans-serif;cursor:pointer}
 .main{position:relative;flex:1;min-height:0;display:flex;align-items:center;gap:16px;padding-left:6px}
-.cd{position:relative;flex:none;width:min(86px,30cqw);aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 50% 40%,#5a3fb0,#24185e 70%);box-shadow:0 0 0 3px #ffc93c,0 0 0 4px #7a4a00,0 0 24px 4px rgba(255,201,60,.45);animation:pop .4s cubic-bezier(.34,1.56,.64,1) both}
+.cd{position:relative;flex:none;width:min(86px,30cqw);aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 50% 40%,#5a3fb0,#24185e 70%);box-shadow:0 0 0 3px #ffc93c,0 0 0 4px #7a4a00,0 0 24px 4px rgba(255,201,60,.45);animation:pop .4s cubic-bezier(.34,1.4,.64,1) both}
 .cd::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-60%);animation:sh 3s 1s ease-in-out infinite}
 .cd svg{width:72%}
 .rr{position:absolute;left:4px;top:4px;padding:0 5px;border-radius:4px;background:#ffc93c;color:#4a2300;font-size:10px;font-weight:900;line-height:15px}
@@ -57,7 +57,7 @@ order: 40
 small{color:#c9c2ff;font-weight:700}
 h1{margin:0;font-size:clamp(18px,11cqh,34px);line-height:1.2;font-weight:900;text-shadow:2px 0 #120e33,-2px 0 #120e33,0 2px #120e33,0 -2px #120e33,0 3px 0 #120e33}
 .stars{display:flex;gap:1px;margin:2px 0;color:#ffd76a;font-size:14px;text-shadow:0 1px 0 #7a4a00}
-.stars i{font-style:normal;animation:pop .3s cubic-bezier(.34,1.56,.64,1) both}
+.stars i{font-style:normal;animation:pop .3s cubic-bezier(.34,1.4,.64,1) both}
 .stars i:nth-child(2){animation-delay:.08s}
 .stars i:nth-child(3){animation-delay:.16s}
 .stars i:nth-child(4){animation-delay:.24s}

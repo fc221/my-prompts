@@ -21,18 +21,18 @@ order: 30
 - 角标两种：要计数时用数字，只提示有新内容时用圆点；超过 99 显示 99+。
 - 分三档用：要用户处理的事给数字，有新内容但不用处理的给圆点，营销内容不配红点，放回正常的内容位置。
 - 贴在图标上的徽标锚定图标右上角，右缘固定，位数变多时向左长，到 99+ 为止。
-- 数字放在固定宽度、等宽数字的框里：变大往上翻、变小往下翻（约 220ms），框宽按两位预留，换数不挤动旁边的文字。
-- 读掉一条：这一行的角标原地缩小到 0 并淡出（约 180ms）；分组角标和总角标在同一帧一起减，不先后跳。
+- 数字放在固定宽度、等宽数字的框里：变大往上翻、变小往下翻（约 240ms），框宽按两位预留，换数不挤动旁边的文字。
+- 读掉一条：这一行的角标原地缩小到 0 并淡出（约 160ms）；分组角标和总角标在同一帧一起减，不先后跳。
 - 点圆点展开详情时，面板以圆点为变换原点长出来，看得出是从那里来的。
 - 表示“有动态”的圆点可以轻微呼吸（透明度 0.6–1，约 2 秒一次）；用户进过那个页面后圆点就消失，不必等逐条读完。
 - “以下是新消息”分割线：用户滚过它之后才收起，位置不变，不因新消息到达而移动。
-- 新消息的横幅从顶部把内容往下推，不盖在列表上（见「页内横幅提示」）；用 + 新建的内容落进列表的位置可以参考「小圆点长成卡片」；“全部已读”这类批量清除配「操作后撤销」。
+- 新消息的横幅从顶部把内容往下推，不盖在列表上（见「页内横幅提示」）；“全部已读”这类批量清除配「操作后撤销」。
 - 读屏：每一行的名称里带上未读数（“林夕，2 条未读”）；总数变化用 role="status" 播报“还有 N 条未读”，不逐条播每次翻动。
 - 减少动态效果时数字直接换、角标直接消失，计数照常同步。
 
 ## 提示词
 
-给{消息列表}的未读角标做「来去有交代」：要用户处理的事用数字角标（超过 99 显示 99+），有新内容但不用处理的用 8px 圆点，营销内容不配红点；贴在图标上的徽标锚定图标右上角，位数变多时向左长；数字放在固定宽度（按两位预留）、等宽数字的框里，变大时旧数字向上移出、新数字从下方进来，变小时反过来，约 220ms，框宽不变、不挤动旁边文字；点开一行或标为已读时，这一行的角标原地缩到 0 并淡出（180ms），{分组角标}和总角标在同一帧一起减；点红点展开的面板以红点为变换原点；“有动态”的圆点可轻微呼吸（透明度 0.6–1，约 2 秒一次），用户进过对应页面后消失；“以下是新消息”分割线在用户滚过之后才收起；新消息横幅从顶部把内容往下推；每一行的名称里写明未读数，总数变化用 role="status" 播报“还有 N 条未读”；减少动态效果时直接更新数字、直接移除角标。
+给{消息列表}的未读角标做「来去有交代」：要用户处理的事用数字角标（超过 99 显示 99+），有新内容但不用处理的用 8px 圆点，营销内容不配红点；贴在图标上的徽标锚定图标右上角，位数变多时向左长；数字放在固定宽度（按两位预留）、等宽数字的框里，变大时旧数字向上移出、新数字从下方进来，变小时反过来，约 240ms，框宽不变、不挤动旁边文字；点开一行或标为已读时，这一行的角标原地缩到 0 并淡出（160ms），{分组角标}和总角标在同一帧一起减；点红点展开的面板以红点为变换原点；“有动态”的圆点可轻微呼吸（透明度 0.6–1，约 2 秒一次），用户进过对应页面后消失；“以下是新消息”分割线在用户滚过之后才收起；新消息横幅从顶部把内容往下推；每一行的名称里写明未读数，总数变化用 role="status" 播报“还有 N 条未读”；减少动态效果时直接更新数字、直接移除角标。
 
 ## 示例
 
@@ -82,9 +82,9 @@ export default function demo(root) {
     if (still || from === to) { win.innerHTML = `<span>${label(to)}</span>`; return; }
     const dir = to > from ? 1 : -1, next = document.createElement('span');
     next.textContent = label(to);
-    win.querySelectorAll('span').forEach((s) => s.animate([{ transform: 'none' }, { transform: `translateY(${-100 * dir}%)` }], { duration: 220, easing: ease }).finished.then(() => s.remove(), () => s.remove()));
+    win.querySelectorAll('span').forEach((s) => s.animate([{ transform: 'none' }, { transform: `translateY(${-100 * dir}%)` }], { duration: 240, easing: ease }).finished.then(() => s.remove(), () => s.remove()));
     win.append(next);
-    next.animate([{ transform: `translateY(${100 * dir}%)` }, { transform: 'none' }], { duration: 220, easing: ease });
+    next.animate([{ transform: `translateY(${100 * dir}%)` }, { transform: 'none' }], { duration: 240, easing: ease });
   };
   const total = () => rows.reduce((s, r) => s + +r.querySelector('.bg').dataset.v, 0);
   const name = (r) => { const n = +r.querySelector('.bg').dataset.v; r.querySelector('.sr').textContent = n ? `，${n} 条未读` : '，已读'; r.classList.toggle('un', n > 0); };
@@ -95,7 +95,7 @@ export default function demo(root) {
     if (!+bg.dataset.v) return;
     bg.dataset.v = 0;
     const done = () => bg.classList.add('gone');
-    if (still) done(); else bg.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0)', opacity: 0 }], { duration: 180, easing: 'cubic-bezier(.4,0,1,1)' }).finished.then(done);
+    if (still) done(); else bg.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0)', opacity: 0 }], { duration: 160, easing: 'cubic-bezier(.4,0,1,1)' }).finished.then(done);
     roll(tot, total());
     tot.classList.toggle('gone', total() === 0);
     name(r);

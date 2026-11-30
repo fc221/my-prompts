@@ -35,7 +35,7 @@ order: 10
 
 ## 提示词
 
-给{项目}选一个 PDF 生成方案。要生成的文档是 {文档类型}（如订单发票、月度经营报告、员工手册），每天约 {每日份数} 份、单份 {页数范围} 页，后端是 {后端语言与框架}，部署在 {部署环境}（如 Docker、Kubernetes、云函数）。
+给{项目}选一个 PDF 生成方案。要生成的文档是{文档类型，如 订单发票、月度经营报告、员工手册}，每天约{每日份数}份、单份{页数范围}页，后端是{后端语言与框架}，部署在{部署环境，如 Docker、Kubernetes、云函数}。
 1. 先读现有代码：有没有在用的 PDF 库、前端有没有可复用的页面、服务器能不能装 Chromium 和中文字体。
 2. 从这几条路线里选主方案：无头浏览器打印（Puppeteer / Playwright）、分页排版引擎（WeasyPrint / Paged.js）、Typst、LaTeX、代码绘制（pdf-lib / PDFKit / ReportLab）、组件式（@react-pdf/renderer）。写清选它和放弃其他路线的理由，以及中文字体、页眉页脚页码、表格跨页各怎么实现。
 3. 列出依赖的许可证；用到 iText、PyMuPDF、Ghostscript 这类 AGPL 组件时单独标出，并给出 Apache / MIT / BSD 许可的替代。

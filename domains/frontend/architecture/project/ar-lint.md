@@ -24,6 +24,7 @@ order: 70
 ## 要点
 
 - ESLint 用扁平配置 eslint.config.js（ESLint 9 起的默认格式），基础规则加 typescript-eslint 的类型感知规则，再加框架插件（eslint-plugin-react-hooks、eslint-plugin-vue、eslint-plugin-svelte、angular-eslint）。
+- typescript 的大版本跟着工具走：typescript-eslint 和 svelte-check 在 peerDependencies 里声明支持的 TypeScript 范围，vue-tsc 包的是 TypeScript 自带的编译器入口；升 typescript 大版本（如 6 升 7）前先确认用到的这几个工具已经支持，没支持就留在上一个大版本。
 - 格式化只用一个工具：Prettier（.prettierrc 只写和默认不同的几项，如 printWidth 100、singleQuote）或 Biome 二选一。
 - 重点规则：@typescript-eslint/no-floating-promises、react-hooks/exhaustive-deps（React 项目）、未使用变量报错（下划线开头的例外）、no-explicit-any 设为 warn、console.log 报错（console.warn 和 console.error 放行）。
 - 提交前钩子：husky 或 lefthook 加 lint-staged，只对暂存文件运行 eslint --fix 和格式化，10 秒内跑完；类型检查和测试放到 CI。
@@ -36,7 +37,7 @@ order: 70
 
 请为{产品}搭建或整理代码规范和提交检查。先读现有的 ESLint、Prettier、tsconfig、git 钩子和 CI 配置，跑一次全量 lint 和类型检查，把错误数和警告数记为基线。
 按规则改：
-1. ESLint 改为扁平配置 eslint.config.js，接入 typescript-eslint 类型感知规则和{框架}插件，用 eslint-config-prettier 关掉格式类规则。
+1. ESLint 改为扁平配置 eslint.config.js，接入 typescript-eslint 类型感知规则和{框架}插件，用 eslint-config-prettier 关掉格式类规则；安装前核对 typescript-eslint 支持的 TypeScript 版本范围，项目的 typescript 版本不在范围内时先告诉我。
 2. 格式化只保留 Prettier 或 Biome 其中一个，配置只写和默认值不同的几项。
 3. 用 husky 或 lefthook 加 lint-staged，只检查暂存文件，10 秒内完成。
 4. 用 commitlint 校验约定式提交信息。

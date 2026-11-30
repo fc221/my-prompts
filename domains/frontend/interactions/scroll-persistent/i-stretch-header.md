@@ -23,16 +23,16 @@ order: 20
 ## 要点
 
 - 放大比例 = 1 + 下拉距离 ÷ 头图高度，上限约 1.4；transform-origin 设在顶边中点，只动 transform，放大后的左右溢出由头图外框裁掉
-- 自己计算下拉时加阻尼：实际位移 ≈ 手指位移 × 0.45，越往下越拉不动
+- 自己计算下拉时加阻尼：实际位移 = 手指位移 × 0.45，拉到放大上限就停住
 - 叠在图上的标题和简介透明度 = 1 − 下拉距离 ÷ 120px；返回、分享这类常驻按钮留在原位，不跟着淡出
-- 跟手时不加过渡；松手 300ms 弹回（cubic-bezier(.2,.8,.2,1)），弹回途中再按住可以接着拉
+- 跟手时不加过渡；松手 320ms 弹回（cubic-bezier(.2,.8,.2,1)），弹回途中再按住可以接着拉
 - 往上滚时头图跟着内容走，想要层次感可以让头图慢半拍，见「视差滚动」；头图滚走后接「大标题收成导航栏」那样的紧凑导航栏
 - 头图是装饰，读屏和键盘操作不受影响；图片照常写 alt
 - 减少动态效果时不放大，只让内容正常回弹
 
 ## 提示词
 
-给{详情页}的头图加「下拉放大头图」：滚动容器 overscroll-behavior-y: none；页面滚到顶后继续下拉时，头图以顶边中点为原点放大，比例 = 1 + 下拉距离 ÷ 头图高度（上限 1.4），正好填满拉出的空隙，左右溢出由头图外框裁掉；iOS 直接读负的 scrollTop，其他浏览器在 scrollTop 为 0 时用 touchmove 计算下拉距离并加 0.45 的阻尼；叠在图上的标题透明度 = 1 − 下拉距离 ÷ 120px，返回等常驻按钮不动；跟手时无过渡，松手 300ms 弹回；往上滚时头图正常滚走；只动 transform 和 opacity，减少动态效果时不放大。
+给{详情页}的头图加「下拉放大头图」：滚动容器 overscroll-behavior-y: none；页面滚到顶后继续下拉时，头图以顶边中点为原点放大，比例 = 1 + 下拉距离 ÷ 头图高度（上限 1.4），正好填满拉出的空隙，左右溢出由头图外框裁掉；iOS 直接读负的 scrollTop，其他浏览器在 scrollTop 为 0 时用 touchmove 计算下拉距离并加 0.45 的阻尼；叠在图上的标题透明度 = 1 − 下拉距离 ÷ 120px，返回等常驻按钮不动；跟手时无过渡，松手 320ms 弹回；往上滚时头图正常滚走；只动 transform 和 opacity，减少动态效果时不放大。
 
 ## 示例
 
@@ -56,8 +56,8 @@ order: 20
 .rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f1f3f6;font-size:13px}
 .rows span{color:#5b616e}
 .back{position:absolute;left:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(15,23,42,.38);color:#fff}
-.rel .img,.rel .body{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.rel .cap{transition:opacity .3s}
+.rel .img,.rel .body{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.rel .cap{transition:opacity .32s}
 </style>
 
 <div class="st"><div class="scr" data-clip>

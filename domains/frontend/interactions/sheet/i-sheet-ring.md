@@ -22,7 +22,7 @@ order: 20
 
 ## 要点
 
-- 面板 translateY(100%) → 0，360ms、cubic-bezier(.2,.8,.2,1)；落定后再开始计数，不要边升边转。
+- 面板 translateY(100%) → 0，320ms、cubic-bezier(.2,.8,.2,1)；落定后再开始计数，不要边升边转。
 - 圆环 stroke-dashoffset 和中心数字同为 800ms、同一条缓出曲线（如 easeOutCubic），由同一个进度值算出；百分比等附属数字也一起走。
 - 数字用 font-variant-numeric: tabular-nums 并给最小宽度，计数中不挤动单位和旁边的文字。
 - 深色面板：底色约 #17191f，圆环底轨 10% 白，进度只用一种亮色；正文对比度 ≥ 4.5:1，焦点环换成亮色。
@@ -32,7 +32,7 @@ order: 20
 
 ## 提示词
 
-给{产品}的{统计面板}做「进度环面板」：底部面板升起（translateY 100%→0，360ms 缓出），落定后圆环的 stroke-dashoffset 从空走到当前进度，中心的{主指标}数字同时从 0 数到 N，两者由同一个 requestAnimationFrame 驱动、同为 800ms、同一条缓出曲线，附属的百分比一起走；数字用等宽数字并留最小宽度，不挤动单位；面板用深色底（约 #17191f，底轨 10% 白，进度一种亮色）；加载失败显示空轨和重试，不显示 0；落定后用 role="status" 播报一次结果；减少动态效果时直接显示终值。
+给{产品}的{统计面板}做「进度环面板」：底部面板升起（translateY 100%→0，320ms 缓出），落定后圆环的 stroke-dashoffset 从空走到当前进度，中心的{主指标}数字同时从 0 数到 N，两者由同一个 requestAnimationFrame 驱动、同为 800ms、同一条缓出曲线，附属的百分比一起走；数字用等宽数字并留最小宽度，不挤动单位；面板用深色底（约 #17191f，底轨 10% 白，进度一种亮色）；加载失败显示空轨和重试，不显示 0；落定后用 role="status" 播报一次结果；减少动态效果时直接显示终值。
 
 ## 示例
 
@@ -55,7 +55,7 @@ order: 20
 .scrim{position:absolute;inset:0;background:rgba(10,12,18,.42);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .on .scrim{opacity:1;visibility:visible;transition:opacity .3s}
 .sh{position:absolute;left:0;right:0;bottom:0;max-width:440px;margin:0 auto;padding:0 18px 16px;border-radius:20px 20px 0 0;background:#17191f;color:#f2f3f5;transform:translateY(100%);visibility:hidden;transition:transform .24s cubic-bezier(.4,0,1,1),visibility 0s .24s}
-.on .sh{transform:none;visibility:visible;transition:transform .36s cubic-bezier(.2,.8,.2,1)}
+.on .sh{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .sh :focus-visible{outline-color:#9be26a}
 .grab{display:block;width:36px;height:4px;margin:8px auto 10px;border-radius:2px;background:rgba(255,255,255,.22)}
 .bd{display:flex;align-items:center;gap:20px}
@@ -97,7 +97,7 @@ export default function demo(root) {
     const step = (t) => { if (!root.host.isConnected) return; t0 ??= t; const p = Math.min(1, (t - t0) / 800); set(1 - (1 - p) ** 3); if (p < 1) raf = requestAnimationFrame(step); else report(); };
     raf = requestAnimationFrame(step);
   };
-  const show = (focus) => { clearTimeout(tm); cancelAnimationFrame(raf); set(0); st.classList.add('on'); app.inert = true; if (focus) done.focus({ preventScroll: true }); if (still) { set(1); report(); } else tm = setTimeout(count, 360); };
+  const show = (focus) => { clearTimeout(tm); cancelAnimationFrame(raf); set(0); st.classList.add('on'); app.inert = true; if (focus) done.focus({ preventScroll: true }); if (still) { set(1); report(); } else tm = setTimeout(count, 320); };
   const hide = () => { clearTimeout(tm); cancelAnimationFrame(raf); st.classList.remove('on'); app.inert = false; open.focus({ preventScroll: true }); };
   open.onclick = () => show(true); done.onclick = hide; root.querySelector('.scrim').onclick = hide;
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.classList.contains('on')) hide(); });

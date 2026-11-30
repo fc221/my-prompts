@@ -33,8 +33,8 @@ order: 30
 ## 提示词
 
 给{业务}加附件上传和下载。先读项目现有的存储封装、文件表和权限逻辑，有现成的就复用；文件头校验、未引用文件的清理和签名链接按「文件上传与存储」做，这里只定接口形态。
-1. 小文件（{大小上限} 以内）：POST /files，multipart/form-data，返回 201 和 id、name、size、contentType；大文件：POST /uploads 返回预签名地址和过期时间，直传后调 POST /uploads/:id/complete 确认；超过约 100 MB 的按「大文件分片上传」。
-2. 允许 {允许类型}；超出大小返回 413，类型不符返回 422。
+1. 小文件（{大小上限}以内）：POST /files，multipart/form-data，返回 201 和 id、name、size、contentType；大文件：POST /uploads 返回预签名地址和过期时间，直传后调 POST /uploads/:id/complete 确认；超过约 100 MB 的按「大文件分片上传」。
+2. 允许{允许类型}；超出大小返回 413，类型不符返回 422。
 3. 业务接口只收 fileIds，校验文件属于当前用户且未被占用。
 4. 下载：GET /files/:id/content，带 Content-Disposition（filename* 用 UTF-8 编码中文名，另给 ASCII 兜底名），支持 Range；私有文件返回短期签名链接。
 5. 测试：超大文件、伪造扩展名、中文文件名下载、越权下载。

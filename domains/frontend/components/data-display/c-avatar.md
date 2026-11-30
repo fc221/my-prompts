@@ -28,7 +28,7 @@ order: 80
 
 ## 提示词
 
-给{项目卡片的协作者}做头像组：用项目组件库自带的头像和头像组（Element Plus el-avatar :size="32" + el-avatar-group collapse-avatars :max-collapse-avatars="4" collapse-avatars-tooltip；Naive UI n-avatar-group :options :max="4" :size="32"，rest 插槽写“+N”；Ant Design Vue a-avatar-group :maxCount="4" :size="32"），不手写圆形 img 和负边距。图片加载失败回退为姓名首字（默认插槽 / render-fallback），底色从固定 6 色中按名字取，首字白色且对比度达标；最多显示 4 个，其余显示“+N”，点开或悬停看完整名单；整组可访问名称写“协作者：{姓名} 等 N 人”；在线成员用徽标组件的 dot 包住头像放右下角绿点并有文字说明；组织头像改方形（shape="square"）。
+给{项目卡片的协作者}做头像组：用项目组件库自带的头像和头像组（Element Plus el-avatar :size="32" + el-avatar-group collapse-avatars :max-collapse-avatars="4" collapse-avatars-tooltip；Naive UI n-avatar-group :options :max="4" :size="32"，avatar 插槽里渲染 n-avatar round，rest 插槽写“+N”；Ant Design Vue a-avatar-group :maxCount="4" :size="32"），不手写圆形 img 和负边距。图片加载失败回退为姓名首字（默认插槽 / render-fallback），底色从固定 6 色中按名字取，首字白色且对比度达标；最多显示 4 个，其余显示“+N”，点开或悬停看完整名单；整组可访问名称写“协作者：{姓名}等 N 人”；在线成员用徽标组件的 dot 包住头像放右下角绿点并有文字说明；组织头像改方形（Element Plus / Ant Design Vue shape="square"，Naive UI 不写 round）。
 
 ## 示例
 

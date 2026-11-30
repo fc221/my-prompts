@@ -25,11 +25,11 @@ QPS、耗时分布这类统计数字用指标，看「指标与链路追踪」�
 
 - 格式：生产环境一行一条 JSON，写到 stdout 由采集器收走；本地开发可以用彩色文本；时间用 ISO 8601 UTC 带毫秒，如 2026-10-29T02:15:30.123Z。
 - 固定字段：ts、level、service、env、version、trace_id、span_id、msg；有就带 tenant_id、user_id 和 order_no 这类业务 ID；字段名全项目 snake_case，同一个含义只用一个名字。
-- trace_id：接了 OpenTelemetry 或 Micrometer Tracing 的直接用它生成和传播的 trace_id；没有的由入口中间件从 traceparent 头读取或新生成，放进上下文后自动附到每条日志（Java MDC、Go 的 context 配 slog、Python contextvars、Node AsyncLocalStorage）；切换线程池、投递消息、执行定时任务时显式传过去；老客户端传的 X-Request-Id 只在入口兼容、记成一个字段，不另起一套 ID；响应头带回 trace_id，错误响应体里的字段叫 traceId（见「错误响应格式」）。
+- trace_id：接了 OpenTelemetry 或 Micrometer Tracing 的直接用它生成和传播的 trace_id；没有的由入口中间件从 traceparent 头读取或新生成，放进上下文后自动附到每条日志（Java MDC、Go 的 context 配 slog、Python contextvars、Node AsyncLocalStorage）；切换线程池、投递消息、执行定时任务时显式传过去；老客户端传的 X-Request-Id 只在入口兼容、记成一个字段，不另起一套 ID；响应头 X-Trace-Id 带回 trace_id，错误响应体里的字段叫 traceId（见「错误响应格式」）。
 - 级别：ERROR 需要人处理，会触发告警；WARN 出现异常但已自动恢复（重试成功、走了降级）；INFO 记关键业务节点（订单创建、支付回调、审批通过），单个请求一般 3–5 条以内；DEBUG 只在排查时按服务临时打开。库存不足这类业务失败记 INFO 或 WARN。
 - 写法：msg 是固定短句，变量放进字段，如 msg 为“订单已创建”，order_no、amount_cent 作为字段，便于按 msg 聚合统计。
 - 脱敏：密码、令牌、Cookie、验证码、银行卡号不进日志；手机号、身份证号、地址掩码后输出（138****5678）；在日志框架层按字段名统一过滤，不靠每个人手写。
-- 控量：请求体和响应体默认不记，需要时截断到 2KB；高频循环里不打 INFO；同一个错误的完整堆栈按分钟限频；日志按天滚动，保留期写明（如 30 天）。
+- 控量：请求体和响应体默认不记，需要时截断到 2KB；高频循环里不打 INFO；同一个错误的完整堆栈按分钟限频；日志按天滚动，保留期写明（应用日志如 30 天，访问日志按「调用日志与审计」至少 180 天）。
 - 访问日志单独一类：method、route（路由模板 /orders/:id，不是带具体 ID 的原始路径）、status、duration_ms、client_ip、user_agent。
 
 ## 提示词

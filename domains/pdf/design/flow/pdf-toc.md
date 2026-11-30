@@ -19,7 +19,7 @@ order: 30
 
 ## 注意
 
-目录里的页码最难。WeasyPrint、Prince、Paged.js 用 target-counter 自动取页码；Chromium 不支持 target-counter，要么两遍生成（先出一版读出各标题所在页，填回目录再生成，并确认页数没变），要么目录只放可点击的标题、不放页码。
+目录里的页码最难。WeasyPrint、Prince、Paged.js 用 target-counter 自动取页码；Chromium 不支持 target-counter，引入 Paged.js 补齐，或者目录只放可点击的标题、不放页码。
 
 ## 要点
 
@@ -35,9 +35,9 @@ order: 30
 
 给{项目}的{文档类型} PDF 加目录、书签和链接，按项目现有的生成方式实现：
 1. 梳理标题：h1 章、h2 节、h3 小节，不跳级，每个标题生成稳定 id。
-2. 目录页放在封面后，列到 {目录层级，默认 h2}，目录项可点击跳转；页码用工具的目录计数功能：WeasyPrint / Prince / Paged.js 的 target-counter 显示右对齐页码和点线，Typst 用 outline()，LaTeX 用 tableofcontents；纯 Chromium 没有这项功能，引入 Paged.js 补齐，不自己算页码回填。
+2. 目录页放在封面后，列到{目录层级，默认 h2}，目录项可点击跳转；页码用工具的目录计数功能：WeasyPrint / Prince / Paged.js 的 target-counter 显示右对齐页码和点线，Typst 用 outline()，LaTeX 用 tableofcontents；纯 Chromium 没有这项功能，引入 Paged.js 补齐，不自己算页码回填。
 3. 书签到 h3，按工具开启：Puppeteer / Playwright 的 outline、WeasyPrint 的 bookmark-level、Typst 默认生成、LaTeX 的 hyperref。
-4. 元数据：标题 {文档标题}，语言 zh-CN，作者 {编制部门}。
+4. 元数据：标题{文档标题}，语言 zh-CN，作者{编制部门}。
 5. 检查：在阅读器里点每个目录项都能跳到对应标题，书签层级和标题一致，外链能打开。
 最后说明目录页码是怎么得到的、改了哪些文件。
 

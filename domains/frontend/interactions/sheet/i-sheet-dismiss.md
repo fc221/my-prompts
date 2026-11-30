@@ -24,7 +24,7 @@ order: 60
 
 - 收起时面板只露 64px（把手 + 标题 + 一行副标题）；展开高度按内容，约占 55%–60% 屏高。
 - 拖动中：面板 translateY(range × p)，主角 translateY(range × p / 2) scale(1 + 0.2p)，range = 面板高度 − 64px，只动 transform。
-- 松手：速度 > 0.5px/ms 按方向吸附，否则 p > 0.5 收起、反之展开；300ms、cubic-bezier(.2,.8,.2,1)。
+- 松手：速度 > 0.5px/ms 按方向吸附，否则 p > 0.5 收起、反之展开；320ms、cubic-bezier(.2,.8,.2,1)。
 - 把手区是真按钮（aria-expanded），点按切换展开 / 收起，是拖动的键盘替代；touch-action: none 只设在把手区。
 - 拖动结束后紧跟着的那次 click 要忽略，否则拖完又被切换回去。
 - 收起后详情区设 inert，不能被 Tab 到；状态变化用 role="status" 播报一次。
@@ -32,7 +32,7 @@ order: 60
 
 ## 提示词
 
-给{产品}的{详情页}做「收起面板、主图放大」：上方是{主角}，下方面板放{详情}；向下拖面板（或点把手按钮，aria-expanded）时面板随手下滑到只露 64px 的把手和标题，同时主角按同一进度 p 放大（1→1.2）并下移 range×p/2 占满空出的空间（range = 面板高度 − 64px），只动 transform；松手按速度（>0.5px/ms）和位置（过半）吸附到展开或收起，300ms 缓出；向上拖恢复；拖动后忽略随之而来的 click；收起后详情设 inert；用 role="status" 播报状态；减少动态效果时直接切到终态。
+给{产品}的{详情页}做「收起面板、主图放大」：上方是{主角}，下方面板放{详情}；向下拖面板（或点把手按钮，aria-expanded）时面板随手下滑到只露 64px 的把手和标题，同时主角按同一进度 p 放大（1→1.2）并下移 range×p/2 占满空出的空间（range = 面板高度 − 64px），只动 transform；松手按速度（>0.5px/ms）和位置（过半）吸附到展开或收起，320ms 缓出；向上拖恢复；拖动后忽略随之而来的 click；收起后详情设 inert；用 role="status" 播报状态；减少动态效果时直接切到终态。
 
 ## 示例
 
@@ -60,7 +60,7 @@ order: 60
 .acts button{height:34px;padding:0 16px;border-radius:999px;font-weight:600;white-space:nowrap}
 .pri{border:0;background:#1f2329;color:#fff}
 .sec{border:1px solid #d0d5dd;background:#fff}
-.min .bd{visibility:hidden;transition:visibility 0s .3s}
+.min .bd{visibility:hidden;transition:visibility 0s .32s}
 @container (max-height:260px){.hero{bottom:112px}
 .sh{height:112px}
 .stk{width:96px;height:62px}
@@ -86,7 +86,7 @@ export default function demo(root) {
     sh.style.transition = hero.style.transition = tr;
     sh.style.transform = `translateY(${r * q}px)`; hero.style.transform = `translateY(${r * q / 2}px) scale(${1 + 0.2 * q})`;
   };
-  const snap = (q, quiet, ms = 300) => {
+  const snap = (q, quiet, ms = 320) => {
     p = q; apply(q, ms); const min = q === 1;
     sh.classList.toggle('min', min); hd.setAttribute('aria-expanded', String(!min)); hint.textContent = min ? '展开' : '收起'; bd.inert = min;
     if (!quiet) say.textContent = min ? '已收起详情，封面放大' : '已展开详情';

@@ -34,7 +34,7 @@ order: 20
 
 ## 提示词
 
-统一 {组件目录，如 src/components/ui} 里组件的接口，调用处行为不变：
+统一{组件目录，如 src/components/ui}里组件的接口，调用处行为不变：
 1. 列出每个组件的 props、事件、插槽 / children 和暴露的方法，标出：同义不同名（visible / show / open）、布尔 prop 超过 3 个、props 超过 8 个、互斥参数没有类型约束、未透传原生属性、覆盖了外部 class。
 2. 出一份命名表（open、disabled、loading、variant、size、value + onChange 或 v-model、事件名）和每个组件的改法，等我确认。
 3. 按表修改组件和全部调用处；props 过多的组件把可选区域改成插槽 / children；互斥参数改为可辨识联合类型。

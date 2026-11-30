@@ -18,7 +18,7 @@ order: 20
 
 ## 要点
 
-- 推荐做法：每个区块标 data-tone="dark" 或 "light"，用 IntersectionObserver 只观察浮动元素中线那 1px 高的一条（rootMargin 把上下都收到这条线），哪个区块压在线上就用哪个区块的 tone；颜色过渡约 200ms。
+- 推荐做法：每个区块标 data-tone="dark" 或 "light"，用 IntersectionObserver 只观察浮动元素中线那 1px 高的一条（rootMargin 把上下都收到这条线），哪个区块压在线上就用哪个区块的 tone；颜色过渡约 240ms。
 - tone 由写页面的人按“这个区块上哪种字更清楚”标注：照片区块按导航所在那一条的明暗来标，明暗不稳定的照片在顶部加一层渐变压暗。
 - 两套颜色（深字、白字）分别在对应区块最不利的位置核对对比度 ≥ 4.5:1；图标、标志都用 currentColor，跟文字一起换。
 - 另一种做法是给白色元素加 mix-blend-mode: difference，背景纯黑纯白时能自动反色；压在彩色、中灰或照片上会算出意料之外的颜色，中灰上几乎看不见，品牌色也会被反掉，所以只适合纯黑白的版面。
@@ -28,7 +28,7 @@ order: 20
 
 ## 提示词
 
-给{透明吸顶导航 / 悬浮按钮}加「跟着背景换黑白」：页面每个区块标 data-tone="dark" 或 "light"（照片区块按导航所在高度的明暗来标，明暗不稳的加顶部渐变压暗）；用 IntersectionObserver 观察各区块，rootMargin 把观察范围收成浮动元素中线那 1px 高的一条，压在线上的区块决定浮动元素的 data-tone；dark 时文字和图标用白色、light 时用深色，图标和标志都用 currentColor，颜色过渡 200ms；两套颜色分别在对应区块最不利的位置核对对比度 ≥ 4.5:1；版面只有纯黑纯白时也可以用 mix-blend-mode: difference，有彩色或照片区块时用 data-tone 做法；不在运行时读取背景像素；减少动态效果时直接切换。
+给{透明吸顶导航 / 悬浮按钮}加「跟着背景换黑白」：页面每个区块标 data-tone="dark" 或 "light"（照片区块按导航所在高度的明暗来标，明暗不稳的加顶部渐变压暗）；用 IntersectionObserver 观察各区块，rootMargin 把观察范围收成浮动元素中线那 1px 高的一条，压在线上的区块决定浮动元素的 data-tone；dark 时文字和图标用白色、light 时用深色，图标和标志都用 currentColor，颜色过渡 240ms；两套颜色分别在对应区块最不利的位置核对对比度 ≥ 4.5:1；版面只有纯黑纯白时也可以用 mix-blend-mode: difference，有彩色或照片区块时用 data-tone 做法；不在运行时读取背景像素；减少动态效果时直接切换。
 
 ## 示例
 
@@ -37,7 +37,7 @@ order: 20
 .pg{position:relative;overflow-y:auto;border-radius:10px;scrollbar-width:none;background:#f3efe7}
 .pg::-webkit-scrollbar{display:none}
 .pg:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
-.nav{--ink:#1f2329;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:32px;margin-bottom:-32px;padding:0 12px;color:var(--ink);transition:color .2s}
+.nav{--ink:#1f2329;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:32px;margin-bottom:-32px;padding:0 12px;color:var(--ink);transition:color .24s}
 .nav[data-tone="dark"]{--ink:#fff}
 .nav b{font-size:14px;letter-spacing:.04em}
 .nav span{display:flex;gap:12px}

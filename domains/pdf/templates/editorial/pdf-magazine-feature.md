@@ -26,10 +26,10 @@ order: 40
 - 页面：两张 A4 竖版组成 420×297mm 跨页；上边距 18mm、外侧 18mm、内侧 20mm、下边距 14mm；左页正文 3 栏，栏间距 5mm，每栏约 16–18 个字。
 - 左页上方：栏目名 7pt 粗体、字距 0.16em、钴蓝 #2440c9，期号灰色放右侧；标题思源黑体 Heavy 64–72pt，最多 3 行，行距 1.1；导语 12–13pt，2 行以内；署名 7pt 灰色 #8b8a85。
 - 正文：和标题区之间一条 0.75pt 黑线；思源宋体 Regular 9pt，行距 1.7，两端对齐；第一段首字下沉 3 行，用钴蓝；之后段首缩进 2 字；小标题 9.5pt 粗体无衬线、不缩进、不落在栏底。
-- 右页：大图从顶边、外侧和中缝三边出血，高度约 198mm（页面的 2/3）；图注 7pt 白字压在图片底部较暗的地方。
+- 右页：大图从顶边、外侧和中缝三边出血，高度约 198mm（页面的 2/3）；图注 8pt 白色粗体压在图片底部较暗的地方。
 - 右页下方：左边一张 4:5 小图，宽约 2 栏；右边依次是 7pt 灰色小标签、16–18pt 钴蓝粗体强调标题、9pt 宋体短文，80 字以内。
 - 配色：纸色 #fbfaf6，文字 #111111，钴蓝只给栏目名、首字和强调标题；大图和小图选同一时段、色温相近的照片。
-- 正文设 orphans 和 widows 为 2，三栏底边对齐；一组对页放不下时在栏末写“转第 N 页”，后续对页沿用三栏和页眉，首字下沉只出现在开篇。
+- 正文设 orphans 和 widows 为 2（三栏行短，按「分页控制」的 3 行会把三四行的短段整段挤到下一栏），三栏底边对齐；一组对页放不下时在栏末写“转第 N 页”，后续对页沿用三栏和页眉，首字下沉只出现在开篇。
 - 整套页面：封面、目录、专题开篇跨页（本条）、专题续页（三栏正文加中图）、短讯栏目页、封底。封面用满版照片，刊名用思源黑体 Heavy 白字，钴蓝只给“专题”标签；目录和续页沿用页眉栏目名、页码样式和 3 栏网格，全刊照片保持同一季节的色调。
 
 ## 提示词
@@ -37,8 +37,8 @@ order: 40
 为{刊物名}的{专题名}做一整套杂志 PDF，重点是专题开篇跨页，实现方式按{实现方式，如 HTML + 打印 CSS}：
 1. 页面是两张 A4 竖版组成的 420×297mm 跨页，上 18mm、外侧 18mm、内侧 20mm、下 14mm；文档设成双页视图、封面单独。
 2. 左页上方：栏目名（7pt，钴蓝 #2440c9）和期号；2–3 行标题（思源黑体 Heavy 64–72pt，行距 1.1）；一行 12–13pt 导语和 7pt 署名。
-3. 左页下方：一条 0.75pt 黑线后是三栏正文（思源宋体 9pt，行距 1.7，栏间距 5mm），第一段首字下沉 3 行、钴蓝，小标题 9.5pt 粗体；正文用 {正文稿件}。
-4. 右页：上 2/3 是三边出血的大图，图注 7pt 白字；下方左边一张 4:5 小图，右边一个强调标题（16–18pt 钴蓝粗体）和 80 字以内的短文。
+3. 左页下方：一条 0.75pt 黑线后是三栏正文（思源宋体 9pt，行距 1.7，栏间距 5mm），第一段首字下沉 3 行、钴蓝，小标题 9.5pt 粗体；正文用{正文稿件}。
+4. 右页：上 2/3 是三边出血的大图，图注 8pt 白色粗体；下方左边一张 4:5 小图，右边一个强调标题（16–18pt 钴蓝粗体）和 80 字以内的短文。
 5. 钴蓝只用在栏目名、首字和强调标题；正文 orphans、widows 设为 2，放不下就续到下一组对页并注明转页。
 6. 整套页面包括封面、目录、专题开篇跨页、专题续页、短讯栏目页和封底，每种页各给一个示例页；封面满版照片配白色刊名和钴蓝专题标签，内页沿用页眉和 3 栏网格。
 交付时列出整套页面清单，用双页视图截图，并逐栏检查：没有段末孤字，三栏底边对齐，首字下沉正好占 3 行。
@@ -76,7 +76,7 @@ order: 40
 .m-lamp::before{content:"";position:absolute;left:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:radial-gradient(#fff1c9 18%,rgba(255,210,140,.5) 40%,transparent 70%)}
 .m-bike{position:absolute;left:96px;bottom:14px;width:26px;height:12px;background:radial-gradient(circle at 5px 7px,transparent 3.2px,#0f1120 3.4px 4.6px,transparent 4.8px),radial-gradient(circle at 21px 7px,transparent 3.2px,#0f1120 3.4px 4.6px,transparent 4.8px)}
 .m-bike::before{content:"";position:absolute;left:10px;top:-11px;width:6px;height:14px;border-radius:3px 3px 1px 1px;background:#0f1120}
-.m-cap{position:absolute;left:22px;top:186px;z-index:3;color:rgba(255,255,255,.85);font-size:4.4px;letter-spacing:.06em}
+.m-cap{position:absolute;left:22px;top:185px;z-index:3;color:#fff;font-size:5px;font-weight:700;letter-spacing:.06em}
 .m-low{position:absolute;left:22px;right:18px;top:212px;display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:10px}
 .m-shop{height:68px;background:radial-gradient(circle at 50% 46%,#f4efe4 12px,#b98a52 12.5px 14.5px,transparent 15px),radial-gradient(70% 60% at 50% 40%,#8a5d36,#3a2516)}
 .m-shop::before{content:"";display:block;width:1.2px;height:9px;margin:23px 0 0 30.4px;background:#2b1d12;transform-origin:50% 100%;transform:rotate(-40deg)}

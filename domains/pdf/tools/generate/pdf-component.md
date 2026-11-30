@@ -36,12 +36,12 @@ React 项目里的简历、证书、小票、几页的报价单；数据已在�
 
 ## 提示词
 
-给{项目}加一个 {文档类型}（如会员权益卡、报价单）的 PDF 下载功能，用 @react-pdf/renderer，在 {浏览器端或 Node 服务端} 生成。
+给{项目}加一个{文档类型，如 会员权益卡、报价单}的 PDF 下载功能，用 @react-pdf/renderer，在{浏览器端或 Node 服务端}生成。
 1. 先读现有组件和数据结构，PDF 组件单独放在 src/pdf/。
 2. 中文字体：Font.register 注册项目里的 TTF（常规和粗体各一个文件，不用可变字体）；用 Font.registerHyphenationCallback 把中文按单字拆开、英文单词保持整体，拿 300 字无空格的中文测换行。
 3. 页面 A4，页眉页脚用 fixed，页脚 Text 用 render 回调显示“第 X 页 / 共 Y 页”；明细行加 wrap=false，标题加 minPresenceAhead。
 4. 浏览器端：库和字体动态 import，生成中按钮禁用并显示“正在生成”；服务端：renderToBuffer 放在 worker_threads 里跑，单份超时 20 秒。
-5. 文件名按 {文件名规则}（如 报价单-客户名-日期.pdf），响应头带 Content-Disposition 和 UTF-8 编码的文件名。
+5. 文件名按{文件名规则，如 报价单-客户名-日期.pdf}，响应头带 Content-Disposition 和 UTF-8 编码的文件名。
 6. 边界情况：明细 0 条、200 条、单条备注 500 字、图片加载失败时显示占位。
 最后说明改了哪些文件，以及在 Chrome 和 iOS Safari 各下载一份的检查结果。
 

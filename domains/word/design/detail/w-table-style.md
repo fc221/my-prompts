@@ -86,7 +86,7 @@ export default function demo(root) {
   const a = [['1', '杭州湖滨店', '华东', '268.30', '+12.4%'], ['2', '苏州园区店', '华东', '228.30', '+8.1%'], ['3', '南京新街口店', '华东', '241.06', '+5.7%']];
   const b = [['4', '合肥天鹅湖店', '华东', '156.92', '−2.3%'], ['5', '宁波天一店', '华东', '183.45', '+9.6%']];
   const p1 = '<div class="m-pg a"><p class="m-p">5 家门店三季度合计销售 1,078.03 万元，明细见表 3-2。</p><p class="m-cap"><b>表 3-2</b>　2026 年三季度门店销售汇总</p><table class="m-tb">' + head() + a.map(row).join('') + '</table><p class="m-pn">— 5 —</p></div>';
-  const p2 = '<div class="m-pg b"><p class="m-hd"><span class="m-flag">↓ 表头自动重复</span>门店运营分析报告</p><table class="m-tb" style="border-top-width:1.5px">' + head('rep') + b.map(row).join('') + '<tr class="sum"><td></td><td>合计</td><td></td><td class="n">1,078.03</td><td class="n">+7.2%</td></tr></table><p class="m-note">注：销售额为含税金额，数据截至 2026 年 9 月 30 日。</p></div>';
+  const p2 = '<div class="m-pg b"><p class="m-hd"><span class="m-flag">↓ 表头自动重复</span>门店运营分析报告</p><table class="m-tb" style="border-top-width:1.5px">' + head('rep') + b.map(row).join('') + '<tr class="sum"><td></td><td>合计</td><td></td><td class="n">1,078.03</td><td class="n">+7.2%</td></tr></table><p class="m-note">注：销售额为含税金额，数据截至 2026年9月30日。</p></div>';
   const ann = [['三线表', '顶线底线 1.5 磅，栏目线 0.75 磅'], ['跨页', '标题行重复，行不允许跨页断行'], ['宽度与对齐', '根据窗口调整；数字右对齐'], ['表题在上，表注在下', '表注小五号，左对齐']];
   draw(root, '<div class="m-wrap"><div class="m-st">' + p1 + '<p class="m-gap">第 5 页 ↓ 第 6 页</p>' + p2 + '</div><div class="m-ann">' + ann.map(([x, y]) => '<p><b>' + x + '</b><span>' + y + '</span></p>').join('') + '</div></div>', { center: true, min: 0.35 });
 }

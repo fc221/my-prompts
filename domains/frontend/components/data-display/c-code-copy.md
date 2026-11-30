@@ -27,7 +27,7 @@ order: 120
 
 ## 提示词
 
-在{接入指南页}放代码块和密钥字段：用项目组件库能用的部分（Naive UI n-code language、word-wrap，hljs 走 n-config-provider；Ant Design Vue a-typography-paragraph code + copyable 的 text / onCopy；Element Plus 没有现成的，用 pre + code 排，复制按钮 el-button 调 navigator.clipboard），布局和行为按下面的要求：代码块浅灰底、等宽 14px、行高 22px、内边距 16px，长行横向滚动；右上角“复制”按钮，成功后 2 秒内显示“已复制”并播报，失败时自动选中文字并提示手动复制；上方用标签页切换{cURL / Python / Node}并记住选择；API Key 字段为只读输入框，默认打码只露前后 4 位，右侧“显示”“复制”按钮与输入框同一个 size，复制的是完整值；窄屏代码块在自身容器内横向滚动。
+在{接入指南页}放代码块和密钥字段：用项目组件库能用的部分（Naive UI n-code language、word-wrap，hljs 走 n-config-provider；Ant Design Vue a-typography-paragraph code + copyable 的 text / onCopy；Element Plus 没有现成的，用 pre + code 排，复制按钮 el-button 调 navigator.clipboard），布局和行为按下面的要求：代码块浅灰底、等宽 14px、行高 22px、内边距 16px，长行横向滚动；右上角“复制”按钮，成功后显示“已复制”并播报，约 2 秒后恢复，失败时自动选中文字并提示手动复制；上方用标签页切换{cURL / Python / Node}并记住选择；API Key 字段为只读输入框，默认打码只露前后 4 位，右侧“显示”“复制”按钮与输入框同一个 size，复制的是完整值；窄屏代码块在自身容器内横向滚动。
 
 ## 示例
 

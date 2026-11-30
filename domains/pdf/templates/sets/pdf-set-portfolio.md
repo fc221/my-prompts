@@ -24,9 +24,9 @@ order: 40
 ## 要点
 
 - 页面清单（16:9 横版 297×167mm）：封面 → 目录（5 个章节横排）→ 关于我（照片、简介、3 个数字、技能标签）→ 每章：项目页（左文右样机），项目多时加一张章节过渡页（大号编号和章名）→ 结尾页（联系方式、二维码）。
-- 配色：黑 #111111、深灰 #3a3a3a、中灰 #8a8a8a、浅灰 #ececec、白 #ffffff，亮色只用一种黄 #ffd400；黄色只出现在数据高亮底、页码方块、章节编号的下划线这三处。照片统一转黑白，作品截图保留原色。
+- 配色：黑 #111111、深灰 #3a3a3a、中灰 #8a8a8a、浅灰 #ececec、白 #ffffff，亮色只用一种黄 #ffd400；黄色只出现在数字和关键词的高亮底、页码方块、章节编号的下划线、图表里要强调的那一项、封面的角标和结尾页的一行寄语这六处。照片统一转黑白，作品截图保留原色。
 - 网格与字体：12 栏，边距 14mm，栏间距 5mm；中文标题思源黑体 Heavy 28–40pt，正文思源黑体 Regular 9pt、行距 1.6；英文副标题和编号用开源的 Inter Black Italic，编号 48–60pt。
-- 贯穿元素：每页左上角“姓名 / PORTFOLIO 年份”，右上角“章节编号 + 章名”，7pt 中灰；右下角页码放在黄色小方块里，写“05 / 24”；章节编号的斜体样式、样机的圆角和阴影全本一致。
+- 贯穿元素：每页左上角“姓名 / PORTFOLIO 年份”，右上角“章节编号 + 章名”，7pt 深灰，结尾页黑底上换成 8pt 中灰；右下角页码放在黄色小方块里，写“05 / 24”；章节编号的斜体样式、样机的圆角和阴影全本一致。
 - 封面：黑白照片满版，白色块宽约页面 65%，上下两边做不规则撕纸边并带一层柔和投影；块内依次是“个人作品集”40pt、英文副标题 10pt、细线，再下面姓名、求职方向和联系方式。
 - 目录：5 栏等宽，每栏顶部是斜体大编号，下面一条 1mm 黄色短线、一张 4:3 黑白缩略图、章名 12pt 和一行 8pt 说明，底部写页码范围。
 - 项目页：左 5 栏依次是项目名、背景、我的职责、数据结果（大号数字 24–28pt，下面压黄色底条），右 7 栏放 2–3 台手机或一台电脑加一台手机样机，样机底边对齐同一条水平线，彼此错开 6–10mm 高度。
@@ -55,7 +55,7 @@ order: 40
 .m-set figcaption{color:#b5b5b5;font:500 8px/1 system-ui,"PingFang SC",sans-serif;letter-spacing:.12em}
 .m-pg{position:relative;width:297px;height:167px;overflow:hidden;background:#fff;color:#111;font-family:system-ui,"PingFang SC",sans-serif;box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
 .dg .m-it{font-style:italic;font-weight:900;letter-spacing:-.04em}
-.m-hd{position:absolute;left:14px;right:14px;top:9px;display:flex;justify-content:space-between;color:#8a8a8a;font:600 4px/1 system-ui,"PingFang SC",sans-serif;letter-spacing:.14em}
+.m-hd{position:absolute;left:14px;right:14px;top:9px;display:flex;justify-content:space-between;color:#3a3a3a;font:600 4px/1 system-ui,"PingFang SC",sans-serif;letter-spacing:.14em}
 .m-hd b{color:#111;font-weight:800}
 .m-pn{position:absolute;right:14px;bottom:8px;padding:2px 3px;background:#ffd400;color:#111;font:800 4px/1 system-ui,sans-serif;letter-spacing:.06em}
 .m-hl{background:linear-gradient(transparent 58%,#ffd400 58% 92%,transparent 92%)}
@@ -154,7 +154,7 @@ order: 40
 .m-base{position:absolute;left:4px;bottom:20px;width:140px;height:6px;border-radius:0 0 4px 4px;background:linear-gradient(#cfcfcf,#9d9d9d)}
 /* 结尾页 */
 .m-end{background:#111;color:#fff}
-.m-end .m-hd{color:#8a8a8a}
+.m-end .m-hd{color:#8a8a8a;font-size:4.6px}
 .m-end .m-hd b{color:#fff}
 .m-end .m-big{position:absolute;left:14px;top:30px;font-size:27px;line-height:.95;white-space:nowrap}
 .m-end .m-big small{display:block;margin-top:6px;color:#ffd400;font:800 7px/1 system-ui,"PingFang SC",sans-serif;letter-spacing:.1em;font-style:normal}

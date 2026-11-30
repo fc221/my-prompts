@@ -23,7 +23,7 @@ order: 70
 
 ## 要点
 
-- 页面：A4 竖版，跨页 420×297mm；上下边距 16mm，外侧 14mm，中缝两侧各 14mm 不放人脸。
+- 页面：A4 竖版，跨页 420×297mm；上下边距 16mm，外侧 14mm，内侧 15mm，正好让出中缝两侧各 15mm 的安全区（见「页面尺寸与边距」），人脸和文字都不进去。
 - 网格：每页 2 栏、2 行等高模块，栏间距 10mm、行间距 12mm；跨页时左页第一行整行做页眉，正好占一个模块的高度，左右两页的行线对齐。
 - 模块：照片宽满一栏、高约 82mm（接近 1:1 稍横），下面依次是姓名、职务、两行介绍；姓名和照片间距 6mm，所有模块的文字起点在同一条水平线上。
 - 照片：统一换成同一种浅底色（如 #d9e0da 的淡灰绿），头顶留出照片高度的 12%–16%，肩线在下 1/3 处出框；左页的人身体和视线朝右，右页朝左，拍不到就镜像翻转（有文字的衣服不能翻）。
@@ -33,10 +33,10 @@ order: 70
 
 ## 提示词
 
-为{学校 / 公司}的{手册名称，如 秋季课程手册}做一套带人物介绍页的 PDF（封面 + 人物介绍跨页 + 续页 + 封底），共 {人数} 人，实现方式按{实现方式，如 HTML + 打印 CSS}：
-1. A4 竖版组成 420×297mm 跨页，上下边距 16mm、外侧 14mm、中缝两侧 14mm；每页 2 栏 2 行等高模块，栏间距 10mm、行间距 12mm，左页第一行整行做页眉。
+为{学校 / 公司}的{手册名称，如 秋季课程手册}做一套带人物介绍页的 PDF（封面 + 人物介绍跨页 + 续页 + 封底），共{人数}人，实现方式按{实现方式，如 HTML + 打印 CSS}：
+1. A4 竖版组成 420×297mm 跨页，上下边距 16mm、外侧 14mm、内侧 15mm（中缝两侧的安全区）；每页 2 栏 2 行等高模块，栏间距 10mm、行间距 12mm，左页第一行整行做页眉。
 2. 页眉：一行小字机构名和学期，思源黑体 Heavy 72–80pt 大标题，16pt 副标题，一段两三行说明，底部一条细线。
-3. 每个模块：照片宽满一栏、高约 82mm，下面是姓名（16–18pt 粗体）、职务或学科（9pt 点缀色 {点缀色，如 #3e6b5a}）、两行 9pt 介绍；所有模块文字起点对齐。
+3. 每个模块：照片宽满一栏、高约 82mm，下面是姓名（16–18pt 粗体）、职务或学科（9pt 点缀色{点缀色，如 #3e6b5a}）、两行 9pt 介绍；所有模块文字起点对齐。
 4. 照片统一换成同一种浅底色，头顶留白和肩线高度一致；左页人物朝右、右页朝左，不朝内的镜像翻转。
 5. 介绍每人严格两行，超出的提示我删减，不缩小字号。
 6. 人数超过一个跨页时每页 4 个模块往后排，页眉只在第一页。
@@ -52,8 +52,10 @@ order: 70
 .mock .dg-col{flex:none}
 .m-sp{display:flex;width:420px;height:297px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
 .m-pg{position:relative;width:210px;height:297px;padding:16px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px 10px;background:#f5f3ef;color:#1f1f1f;font-family:system-ui,"PingFang SC",sans-serif;overflow:hidden}
-.m-pg:first-child::after{content:"";position:absolute;inset:0 0 0 auto;width:14px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.08))}
-.m-pg+.m-pg::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.1),transparent)}
+.m-pg:first-child{padding-right:15px}
+.m-pg+.m-pg{padding-left:15px}
+.m-pg:first-child::after{content:"";position:absolute;inset:0 0 0 auto;width:15px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.08))}
+.m-pg+.m-pg::before{content:"";position:absolute;inset:0 auto 0 0;width:15px;background:linear-gradient(90deg,rgba(0,0,0,.1),transparent)}
 .m-head{grid-column:1/-1;display:flex;flex-direction:column;border-bottom:.6px solid #1f1f1f}
 .m-head small{color:#3e6b5a;font:700 5.2px/1 system-ui,"PingFang SC",sans-serif;letter-spacing:.16em}
 .m-head h1{margin:14px 0 0;font:900 36px/1 system-ui,"PingFang SC",sans-serif;letter-spacing:.02em}

@@ -29,7 +29,7 @@ order: 20
 - 单元格内边距上下 3–4pt、左右 4–6pt，行分隔线 0.5pt；表格标题（表 2-1 门店销售明细）加 break-after: avoid，和表头、前两行数据在同一页。
 - 每页小计、“承上页 / 转下页”这类按页计算的内容，HTML 路线算不准；需要时用 Typst / LaTeX，或先按每页行数把数据切好再分页渲染。
 - 列太多放不下：附表章节改横版命名页（A4 landscape）或拆成两张表，字号不压到 8pt 以下。
-- Typst：table.header 默认 repeat: true，表尾用 table.footer；LaTeX：longtable 用 endhead 定义续页表头、endfoot 定义页尾。
+- Typst：table.header 默认 repeat: true，表尾用 table.footer，它默认也每页重复；LaTeX：longtable 用 \endhead 定义每页的表头、\endfoot 定义每页的页尾。合计在 Typst 里放普通末行或 table.footer(repeat: false)，LaTeX 放 \endlastfoot。
 
 ## 提示词
 
@@ -51,8 +51,8 @@ export default function demo(root) {
   draw(root, page({
     margin: true,
     pages: [
-      { head: '门店月度对账单 · 2026 年 9 月', foot: '第 {p} / {n} 页', label: '第 1 页：表头', blocks: ['title:对账明细', 'kv:2', 'table:9'] },
-      { head: '门店月度对账单 · 2026 年 9 月', foot: '第 {p} / {n} 页', label: '第 2 页：表头重复，标“续”', blocks: ['table:6:续', 'total:¥48,260.00', 'sign'] },
+      { head: '门店月度对账单 · 2026 年 9 月', foot: '第 {p} 页 / 共 {n} 页', label: '第 1 页：表头', blocks: ['title:对账明细', 'kv:2', 'table:9'] },
+      { head: '门店月度对账单 · 2026 年 9 月', foot: '第 {p} 页 / 共 {n} 页', label: '第 2 页：表头重复，标“续”', blocks: ['table:6:续', 'total:¥48,260.00', 'sign'] },
     ],
     notes: ['thead 每页重复', '单行不被切断', '合计和签章不单独落到下一页'],
   }), { center: true, min: 0.3 });

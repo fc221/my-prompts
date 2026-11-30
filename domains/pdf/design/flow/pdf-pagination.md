@@ -35,7 +35,7 @@ break-inside: avoid 只对高度不超过一页的块有效。加在整章或整
 ## 提示词
 
 整理{项目}里{文档类型} PDF 的分页规则，按项目现有的生成方式实现：
-1. 换页：{从新页开始的部分，如 每个一级章节、附件} 前强制换页；末尾不留空白页。
+1. 换页：{从新页开始的部分，如 每个一级章节、附件}前强制换页；末尾不留空白页。
 2. 不切断：图和图注、卡片、合计区、签章区加 break-inside: avoid；标题加 break-after: avoid；正文段落 orphans 和 widows 都设 3。只加在高度小于一页的块上。
 3. 把包住整页内容的 flex、grid、绝对定位改成普通块级布局，避免整块挪页或被裁掉。
 4. 准备三组数据（内容很少、刚好超过一页、很多页）分别生成，转成页面图片逐页检查：没有标题落在页底、没有被切开的签章区、没有空白页。
@@ -51,8 +51,8 @@ export default function demo(root) {
   const head = '2026 年 10 月经营报告';
   draw(root, page({
     pages: [
-      { head, foot: '第 {p} / {n} 页', label: '章末强制换页，不留半截标题', blocks: ['title:一、销售概况', 'p:6', 'img', 'text:图 1-1 各门店营业额（图和图注不切开）', 'p:5', 'break'] },
-      { head, foot: '第 {p} / {n} 页', label: '新章从新页开始，签章区整块', blocks: ['title:二、门店分析', 'p:5', 'h:2.1 新开门店', 'p:4', 'total:¥ 1,286,400.00', 'sign'] },
+      { head, foot: '第 {p} 页 / 共 {n} 页', label: '章末强制换页，不留半截标题', blocks: ['title:一、销售概况', 'p:6', 'img', 'text:图 1-1 各门店营业额（图和图注不切开）', 'p:5', 'break'] },
+      { head, foot: '第 {p} 页 / 共 {n} 页', label: '新章从新页开始，签章区整块', blocks: ['title:二、门店分析', 'p:5', 'h:2.1 新开门店', 'p:4', 'total:¥ 1,286,400.00', 'sign'] },
     ],
     notes: ['h1 { break-before: page }', 'figure、签章区 break-inside: avoid', 'p { orphans: 3; widows: 3 }'],
   }), { center: true, min: 0.3 });

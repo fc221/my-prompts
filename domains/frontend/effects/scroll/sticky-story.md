@@ -19,7 +19,7 @@ order: 60
 
 ## 提示词
 
-把{产品介绍区}做成「滚动钉住叙事」：左侧主视觉 position: sticky 钉在视口中间，右侧 3–4 段文字依次滚过；哪一段进入视口中部，主视觉就切换到对应的画面（淡入淡出 300ms）并高亮对应部位；窄屏改为文字和图片上下交替；减少动态效果时直接切换。
+把{产品介绍区}做成「滚动钉住叙事」：左侧主视觉 position: sticky 钉在视口中间，右侧 3–4 段文字依次滚过；哪一段进入视口中部，主视觉就切换到对应的画面（淡入淡出 320ms）并高亮对应部位；窄屏改为文字和图片上下交替；减少动态效果时直接切换。
 
 ## 示例
 
@@ -30,12 +30,12 @@ order: 60
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 16px 0}
 .pin{position:sticky;top:12px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;height:calc(100cqh - 24px);max-height:220px;padding:12px;border-radius:14px;background:#1d2026}
 .cam{width:100%;height:100%;min-height:0}
-.part{opacity:.55;transition:opacity .3s}
+.part{opacity:.55;transition:opacity .32s}
 .part.on{opacity:1}
 .part.on>:first-child{stroke:#fbbf24;stroke-width:3}
-.v{color:#fff;font-size:13px;font-weight:600;text-align:center;transition:opacity .3s}
+.v{color:#fff;font-size:13px;font-weight:600;text-align:center;transition:opacity .32s}
 .steps{padding-bottom:12px}
-.steps p{display:grid;align-content:center;gap:4px;min-height:calc(100cqh - 24px);margin:0;color:#9aa0a6;transition:color .3s}
+.steps p{display:grid;align-content:center;gap:4px;min-height:calc(100cqh - 24px);margin:0;color:#9aa0a6;transition:color .32s}
 .steps b{font-size:15px}
 .steps span{font-size:12px}
 .steps p.on{color:#18181b}

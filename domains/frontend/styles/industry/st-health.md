@@ -23,7 +23,7 @@ order: 20
 
 ## 要点
 
-- 配色：底 #f5f8fa、卡片白，主色医疗蓝 #0a5c99（配白字 7:1）；正文 #1d2b36（14:1）、次要 #4a5a67（7:1），正文对比度按 7:1 要求；大面积不用红色，红色只留给异常和急救提示
+- 配色：底 #f5f8fa、卡片白，主色医疗蓝 #0a5b97（配白字 7.1:1）；正文 #1d2b36（14:1）、次要 #475763（7:1），正文对比度按 7:1 要求；大面积不用红色，红色只留给异常和急救提示
 - 可读性：正文 ≥ 16px、行高 1.6–1.75，面向中老年的页面正文 18px，并提供调大字号的入口；数字用 tabular-nums，单位紧跟数值（6.4 mmol/L）；触控目标 ≥ 44×44px
 - 指标状态：异常同时用颜色、箭头图标和文字表达（“↑ 偏高”），不只靠红绿区分；偏高、偏低用 #b42318 配浅底 #fef3f2，正常用 #067647 配 #ecfdf3；参考范围紧挨着数值写
 - 信任信息：医生卡片写全姓名、职称、科室、执业机构，并能查看执业资质；挂号费、问诊费在支付前完整列出；收集健康数据的页面写明用途，并给出隐私说明入口
@@ -34,7 +34,7 @@ order: 20
 
 ## 提示词
 
-把{产品}的{页面}做成医疗健康基调：底色 #f5f8fa、卡片白，主色医疗蓝 #0a5c99，正文 #1d2b36、次要 #4a5a67，正文对比度达到 7:1，红色只用于异常和急救提示；正文 ≥ 16px、行高 1.7，面向中老年用户时正文改为 18px 并提供调大字号的入口；触控目标 ≥ 44px；指标异常用颜色、箭头和文字三重表达（偏高偏低 #b42318 配 #fef3f2，正常 #067647 配 #ecfdf3），参考范围紧挨数值，数字 tabular-nums、单位紧跟数值；医生信息写全姓名、职称、科室、执业机构并可查资质，费用在支付前完整列出，收集健康数据时写明用途和隐私说明；不写绝对化疗效用语，不用倒计时和限时抢购，问诊入口固定显示 120 急救提示；系统黑体、标题 600，圆角 14px，阴影 0 1px 3px rgba(16,40,60,.08)；动效只做 150–200ms 的操作反馈；窄屏单列、主按钮满宽 48px 放在底部。
+把{产品}的{页面}做成医疗健康基调：底色 #f5f8fa、卡片白，主色医疗蓝 #0a5b97，正文 #1d2b36、次要 #475763，正文对比度达到 7:1，红色只用于异常和急救提示；正文 ≥ 16px、行高 1.7，面向中老年用户时正文改为 18px 并提供调大字号的入口；触控目标 ≥ 44px；指标异常用颜色、箭头和文字三重表达（偏高偏低 #b42318 配 #fef3f2，正常 #067647 配 #ecfdf3），参考范围紧挨数值，数字 tabular-nums、单位紧跟数值；医生信息写全姓名、职称、科室、执业机构并可查资质，费用在支付前完整列出，收集健康数据时写明用途和隐私说明；不写绝对化疗效用语，不用倒计时和限时抢购，问诊入口固定显示 120 急救提示；系统黑体、标题 600，圆角 14px，阴影 0 1px 3px rgba(16,40,60,.08)；动效只做 150–200ms 的操作反馈；窄屏单列、主按钮满宽 48px 放在底部。
 
 ## 示例
 
@@ -45,31 +45,31 @@ order: 20
 header{display:flex;align-items:center;gap:8px;white-space:nowrap}
 header b{font-size:14px;font-weight:600}
 .ic{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e3eef7}
-.ic svg{width:12px;fill:#0a5c99}
-header span{color:#4a5a67}
+.ic svg{width:12px;fill:#0a5b97}
+header span{color:#475763}
 .ok{margin-left:auto;padding:0 8px;border-radius:999px;background:#ecfdf3;color:#067647;font-weight:600}
 ul{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around;margin:0;padding:0;list-style:none}
 li{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;grid-template-areas:"k v st" "r v st";align-items:center;column-gap:10px;padding:2px 0;white-space:nowrap}
 li+li{border-top:1px solid #e6ecf0}
 .k{grid-area:k;font-weight:600}
-.r{grid-area:r;color:#4a5a67;font-size:11px}
+.r{grid-area:r;color:#475763;font-size:11px}
 .v{grid-area:v;font-size:16px;font-weight:600}
-.v small{margin-left:2px;color:#4a5a67;font-size:11px;font-weight:400}
+.v small{margin-left:2px;color:#475763;font-size:11px;font-weight:400}
 .st{grid-area:st;justify-self:end;display:inline-flex;align-items:center;gap:2px;padding:0 6px;border-radius:6px;font-weight:600}
 .hi{background:#fef3f2;color:#b42318}
 .nm{background:#ecfdf3;color:#067647}
 li.more{display:none}
-a{display:flex;align-items:center;justify-content:center;height:34px;border-radius:10px;background:#0a5c99;color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:background-color .15s ease-out}
+a{display:flex;align-items:center;justify-content:center;height:34px;border-radius:10px;background:#0a5b97;color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:background-color .15s ease-out}
 a:hover{background:#084b7d}
-a:focus-visible{outline:3px solid #0a5c99;outline-offset:2px}
+a:focus-visible{outline:3px solid #0a5b97;outline-offset:2px}
 .dr{display:none}
 .dr .who{display:flex;align-items:center;gap:10px}
-.av{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e3eef7;color:#0a5c99;font-size:18px;font-weight:600}
-.dr p{margin:0;color:#4a5a67}
+.av{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e3eef7;color:#0a5b97;font-size:18px;font-weight:600}
+.dr p{margin:0;color:#475763}
 .dr b{color:#1d2b36;font-size:15px;font-weight:600}
 .fee{display:flex;justify-content:space-between;padding:8px 0;border-block:1px solid #e6ecf0}
 .fee b{font-size:14px}
-.dr a{background:#fff;border:1px solid #0a5c99;color:#0a5c99}
+.dr a{background:#fff;border:1px solid #0a5b97;color:#0a5b97}
 .dr a:hover{background:#eef5fb}
 .dr .sos{padding:6px 8px;border-radius:8px;background:#fef3f2;color:#b42318}
 @container (min-height:260px){.s{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);padding:16px;gap:14px;font-size:14px}

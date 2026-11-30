@@ -29,7 +29,7 @@ order: 60
 
 ## 提示词
 
-在{表单的开票日期}加日期选择：用项目组件库自带的日期选择器（Element Plus el-date-picker type="date" value-format="YYYY-MM-DD"；Naive UI n-date-picker type="date"；Ant Design Vue a-date-picker valueFormat="YYYY-MM-DD"），不手写日历。占位写 YYYY-MM-DD，允许直接键入，格式错时在框下提示；默认值{今天或业务默认}；不可选日期用组件的禁用回调置灰并说明原因（“不能晚于今天”）；绑定值用 YYYY-MM-DD 字符串；跨时区写明时区；窄屏改原生 date 输入或底部面板。
+在{表单的开票日期}加日期选择：用项目组件库自带的日期选择器（Element Plus el-date-picker type="date" value-format="YYYY-MM-DD"；Naive UI n-date-picker type="date" v-model:formatted-value value-format="yyyy-MM-dd"；Ant Design Vue a-date-picker valueFormat="YYYY-MM-DD"），不手写日历。占位写 YYYY-MM-DD，允许直接键入，格式错时在框下提示；默认值{今天或业务默认}；不可选日期用组件的禁用回调置灰并说明原因（“不能晚于今天”）；绑定值用 YYYY-MM-DD 字符串；跨时区写明时区；窄屏改原生 date 输入或底部面板。
 
 ## 示例
 

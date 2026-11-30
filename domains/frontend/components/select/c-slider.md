@@ -23,13 +23,13 @@ order: 50
 - 当前值带单位：用 format-tooltip / format-tooltip / tipFormatter 写“¥200”，默认只显示数字；需要精确时旁边配数字输入并双向同步（Element Plus 单值可直接开 show-input，范围滑块三家都要自己配两个数字输入）
 - 拖动中实时预览，松手后才提交请求：Element Plus 用 input 事件预览、change 提交；Naive UI 用 on-update:value 预览、on-dragend 提交；Ant Design Vue 用 change 预览、afterChange 提交
 - 范围滑块两个圆钮不能交叉是组件自带的；最小间距（“至少相隔 ¥100”）三家都没有，在更新回调里夹住
-- 刻度只标关键值（marks）；要吸附到刻度用 Element Plus step="mark"、Naive UI step="mark"、Ant Design Vue dots
+- 刻度只标关键值（marks）；要只停在刻度上用 Element Plus step="mark"、Naive UI step="mark"、Ant Design Vue :step="null" 配 marks（dots 是只停在 step 的格点上）
 - 焦点样式检查一遍：圆钮聚焦要有 2px 实线环，组件默认只有光晕时用 :focus-visible 补 outline
 - 价格区间这类大跨度的值用对数刻度，在 formatter 里换算；拉长、回弹这类手感只在自绘滑块里做，可选，不进默认要求
 
 ## 提示词
 
-在{商品筛选区}加价格区间滑块：用项目组件库自带的滑块（Element Plus el-slider range；Naive UI n-slider range；Ant Design Vue a-slider range），不手写轨道和圆钮。范围 {0} 至 {5000}，step {50}；两钮不能交叉，至少相隔 ¥100，在更新回调里夹住；气泡用 format-tooltip / tipFormatter 显示“¥200”；上方显示“¥200 至 ¥1,500”，旁边两个数字输入与滑块双向同步；拖动时实时预览结果数量（input / on-update:value / change），松手才刷新列表（change / on-dragend / afterChange）；每个圆钮有读屏名称“最低价 / 最高价”（Element Plus range-start-label / range-end-label，另两家没有对应属性，渲染后给圆钮补 aria-label）；圆钮聚焦有 2px 实线环；窄屏滑块撑满。
+在{商品筛选区}加价格区间滑块：用项目组件库自带的滑块（Element Plus el-slider range；Naive UI n-slider range；Ant Design Vue a-slider range），不手写轨道和圆钮。范围{最小值，如 0} 至{最大值，如 5000}，step {步长，如 50}；两钮不能交叉，至少相隔 ¥100，在更新回调里夹住；气泡用 format-tooltip / tipFormatter 显示“¥200”；上方显示“¥200 至 ¥1,500”，旁边两个数字输入与滑块双向同步；拖动时实时预览结果数量（input / on-update:value / change），松手才刷新列表（change / on-dragend / afterChange）；每个圆钮有读屏名称“最低价 / 最高价”（Element Plus range-start-label / range-end-label，另两家没有对应属性，渲染后给圆钮补 aria-label）；圆钮聚焦有 2px 实线环；窄屏滑块撑满。
 
 ## 示例
 
